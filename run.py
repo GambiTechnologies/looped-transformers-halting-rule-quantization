@@ -7,7 +7,7 @@ from time import perf_counter
 import subprocess
 import sys
 
-ROOT = Path("results")
+ROOT = Path("results/extended")
 
 
 def write(file, obj):
@@ -17,16 +17,16 @@ def write(file, obj):
 
 
 def supervise():
-    from data import digest, verify_sources, MANIFEST
+    from data import ADJUDICATION, BLIND, LABELS, PILOT_MANIFEST, digest, verify_sources, MANIFEST
 
     verify_sources()
-    ROOT.mkdir(exist_ok=True)
+    ROOT.mkdir(parents=True, exist_ok=True)
     # An interrupted supervisor leaves its reservation in place. Fail closed on restart.
     attempts = sorted(ROOT.glob("attempt-*"))
     used = sum(json.loads((d / "budget.json").read_text())["seconds"] for d in attempts)
     if any((d / "freeze.json").exists() for d in attempts):
         raise RuntimeError("Test already unlocked. Do not rerun held-out selection.")
-    remaining = int(3550 - used)
+    remaining = int(10 * 3600 - 50 - used)
     if remaining < 60:
         raise TimeoutError("No GPU allocation left for a run")
     out = ROOT / f"attempt-{len(attempts) + 1:02d}"
@@ -36,6 +36,11 @@ def supervise():
     files = [
         *sorted(Path(".").glob("*.py")),
         MANIFEST,
+        PILOT_MANIFEST,
+        BLIND,
+        ADJUDICATION,
+        *LABELS,
+        Path("extended.md"),
         Path("sources.sha256"),
         Path("uv.lock"),
         Path("protocol.md"),
@@ -80,7 +85,7 @@ def experiment():
 
     import checks
     import pilot
-    from data import MANIFEST, SEED, build, digest, windows
+    from data import MANIFEST, SEED, CAL_PER_TASK, TEST_PER_TASK, build, digest, windows
     from quant import make_variant
 
     out = Path(os.environ["OUTPUT"])
@@ -94,7 +99,9 @@ def experiment():
     problems = manifest["problems"]
     debug = [p for p in problems if p["split"] == "debug"]
     cal = [p for p in problems if p["split"] == "cal"]
-    if len(debug) != 4 or len(cal) != 8:
+    if len(debug) != 4 or any(
+        sum(p["task"] == task for p in cal) != CAL_PER_TASK for task in pilot.TASKS
+    ):
         raise ValueError("Incomplete development split")
     if not torch.cuda.is_bf16_supported(including_emulation=False):
         raise RuntimeError("Native BF16 required")
@@ -189,7 +196,7 @@ def experiment():
         test_plans = pilot.test_policies(frozen)
         # Only calibration observations enter the time estimate.
         estimate = sum(
-            8
+            TEST_PER_TASK
             * 3
             * len(set(plans))
             * max(
@@ -213,14 +220,14 @@ def experiment():
                 inputs=digest(out / "inputs.json"),
                 calibration=digest(out / "calibration.jsonl"),
                 weights=digest(out / "weights.json"),
-                n_per_task=8,
+                n_per_task=TEST_PER_TASK,
                 repeats=3,
                 seed=SEED,
                 estimate_s=estimate,
             ),
         )
         test = [p for p in problems if p["split"] == "test"]
-        if any(sum(p["task"] == task for p in test) != 8 for task in pilot.TASKS):
+        if any(sum(p["task"] == task for p in test) != TEST_PER_TASK for task in pilot.TASKS):
             raise ValueError("Missing test problems")
         torch.cuda.synchronize()
         setup_peak = torch.cuda.max_memory_allocated()

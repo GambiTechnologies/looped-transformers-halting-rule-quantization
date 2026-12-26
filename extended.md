@@ -11,3 +11,9 @@ Generate three- and four-digit additions in near-equal strata by digit length an
 ## Decision and reporting
 
 Select fixed depths and thresholds from calibration only, including real generated trajectories, measured times and BF16-derived 20th, 50th and 80th percentiles of each signal. Freeze before the test. Record failed feasibility criteria even if a diagnostic candidate is used. Report same-precision full-depth paired outcomes, full-depth quantization loss, paired refit gains, end-to-end timings and uncertainty separately per task. Only compare as matched when the average request times are within 5% of the reference. Repetitions do not increase the number of independent problems.
+
+## Adjudication before inference
+
+The [training](data/gsm-train.tsv) and [two](data/gsm-a.tsv) [test](data/gsm-b.tsv) solution files record question-only integer answers and short checks. Ten disagreements are preserved in [adjudication.tsv](data/adjudication.tsv) with ID, published integer, blind integer, scoring integer and reason. For ambiguous wording, use the intended benchmark interpretation where defensible. Two test answers differ from the published labels. For test 1309 correct the sum, and for 1042 round the exact $3.50 to $4 for the integer format. These decisions were recorded before running the checkpoint. Report sensitivity to the unmodified published key and to excluding all eight disputed test questions, preserving the frozen policies. The primary sample includes every selected question.
+
+Use seeds 23223, 23224 and 23225 for addition debugging, calibration and testing. Preserve the supervised attempt ledger under results/extended. The bound for scheduling uses the slowest observed calibration time per token per task and variant, at most eight tokens per request and all distinct scheduled policies. A timeout preserves partial logs.

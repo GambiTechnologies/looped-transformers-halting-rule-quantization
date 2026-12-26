@@ -9,7 +9,13 @@ import pyarrow.parquet as pq
 
 SEED = 23123
 RAW = Path(".cache/raw")
-MANIFEST = Path("data/manifest.json")
+PILOT_MANIFEST = Path("data/manifest.json")
+MANIFEST = Path("data/extended.json")
+CAL_PER_TASK = 75
+TEST_PER_TASK = 150
+LABELS = [Path("data/gsm-" + name + ".tsv") for name in ("train", "a", "b")]
+BLIND = Path("data/gsm-blind.jsonl")
+ADJUDICATION = Path("data/adjudication.tsv")
 
 
 def digest(path):
@@ -43,7 +49,7 @@ def column_sum(a, b):
 def additions(split, n, seed, seen):
     rng = Random(seed)
     for i in range(n):
-        digits, want_carry = 2 + (i // 2) % 2, bool(i % 2)
+        digits, want_carry = 3 + (i // 2) % 2, bool(i % 2)
         while True:
             a, b = rng.sample(range(10 ** (digits - 1), 10**digits), 2)
             answer, carry = column_sum(a, b)
@@ -55,7 +61,7 @@ def additions(split, n, seed, seen):
                 break
         yield dict(
             task="add",
-            id=f"add-{split}-{i}",
+            id=f"add-ext-{split}-{i}",
             split=split,
             digits=digits,
             carry=carry,
@@ -65,85 +71,87 @@ def additions(split, n, seed, seen):
         )
 
 
-def gsm():
-    # Independently solved from the questions in file order. Confirm with official labels.
-    answers = {
-        "train": [
-            48 + 24,
-            12 * 50 // 60,
-            100 - 50 - 15 - 30,
-            (120 - 12 - 24) // 2,
-            3 * 2 * 2 * 52,
-            10 + 18 + 7,
-            2 * (16 + 8),
-        ],
-        "test": [
-            (16 - 3 - 4) * 2,
-            2 + 1,
-            80000 * 3 // 2 - 50000,
-            3 * 3 * 60,
-            20 * 3 - 15 - 25,
-            8 * (5 + 3),
-            20 * (8 + 4 + 1),
-            80 // 2 + 20 + 200 // 2,
-        ],
+def gsm(tokenizer):
+    """Reproduce blinded selection without looking at labels, then require agreement."""
+    demo = (
+        "Give only the integer answer.\n"
+        "Q: Natalia sold 48 clips in April and half as many in May. How many in total?\nA: 72\n"
+    )
+    raw = {
+        part: [json.loads(line) for line in (RAW / f"{part}.jsonl").read_text().splitlines()]
+        for part in ("train", "test")
     }
-    demo = "Q: Natalia sold 48 clips in April and half as many in May. How many in total?\nA: 72\n"
-    seen = set()
-    for part, independent in answers.items():
-        with (RAW / f"{part}.jsonl").open() as f:
-            for i, expected in enumerate(independent):
-                row = json.loads(next(f))
-                answer = int(row["answer"].rsplit("#### ", 1)[1].replace(",", ""))
-                q = " ".join(row["question"].split())
-                if answer != expected or q.casefold() in seen:
-                    raise ValueError(f"Duplicate or wrong answer in {part} {i}")
-                seen.add(q.casefold())
-                if part == "train" and i == 0:
-                    continue
-                split = "test" if part == "test" else ("debug" if i < 3 else "cal")
-                yield dict(
-                    task="gsm",
-                    id=f"gsm-{part}-{i}",
-                    split=split,
-                    answer=answer,
-                    prompt=f"{demo}Q: {q}\nA:",
-                )
+    excluded = {"train": 7, "test": 8}
+    seen = {
+        " ".join(r["question"].split()).casefold()
+        for part, n in excluded.items()
+        for r in raw[part][:n]
+    }
+    chosen = []
+    for part, count in (("train", CAL_PER_TASK + 2), ("test", TEST_PER_TASK)):
+        indices = list(range(excluded[part], len(raw[part])))
+        Random(f"q123-expanded-{part}-{SEED}").shuffle(indices)
+        taken = 0
+        for i in indices:
+            row = raw[part][i]
+            question = " ".join(row["question"].split())
+            if question.casefold() in seen:
+                continue
+            seen.add(question.casefold())
+            prompt = f"{demo}Q: {question}\nA:"
+            if len(tokenizer.encode(prompt, add_special_tokens=False)) > 160:
+                continue
+            split = "test" if part == "test" else ("debug" if taken < 2 else "cal")
+            chosen.append((f"gsm-{part}-{i}", question, split, prompt, row))
+            taken += 1
+            if taken == count:
+                break
+        if taken != count:
+            raise ValueError("Insufficient eligible questions")
+    if [dict(id=k, question=q) for k, q, *_ in chosen] != [
+        json.loads(line) for line in BLIND.read_text().splitlines()
+    ]:
+        raise ValueError("Blinded question drift")
+    labels = [s.split("\t", 2) for path in LABELS for s in path.read_text().splitlines()]
+    decisions = {}
+    for line in ADJUDICATION.read_text().splitlines():
+        ident, published, blind, resolved, note = line.split("\t")
+        if ident in decisions or not note:
+            raise ValueError(ident)
+        decisions[ident] = int(published), int(blind), int(resolved)
+    for (key, _, split, prompt, row), (label_id, answer, rationale) in zip(
+        chosen, labels, strict=True
+    ):
+        official = int(row["answer"].rsplit("#### ", 1)[1].replace(",", ""))
+        if key != label_id or not rationale.strip():
+            raise ValueError(f"Independent check failed for {key}")
+        resolved = int(answer)
+        if resolved != official:
+            old, independent, resolved = decisions.pop(key)
+            if (old, independent) != (official, int(answer)):
+                raise ValueError(f"Unexpected disagreement for {key}")
+        yield dict(
+            task="gsm", id=key, split=split, answer=resolved, official=official, prompt=prompt
+        )
+    if decisions:
+        raise ValueError("Stale decisions")
 
 
 def build(tokenizer):
+    pilot = json.loads(PILOT_MANIFEST.read_text())
     seen = {(12, 23)}
-    problems = list(gsm())
-    for i, (split, n) in enumerate([("debug", 2), ("cal", 4), ("test", 8)]):
-        problems.extend(additions(split, n, SEED + i, seen))
+    for p in pilot["problems"]:
+        if p["task"] == "add":
+            a, _, b, _ = p["prompt"].splitlines()[-1].split()
+            seen.add(tuple(sorted((int(a), int(b)))))
+    problems = list(gsm(tokenizer))
+    for i, (split, n) in enumerate([("debug", 2), ("cal", CAL_PER_TASK), ("test", TEST_PER_TASK)]):
+        problems.extend(additions(split, n, SEED + 100 + i, seen))
     for row in problems:
         row["ids"] = tokenizer.encode(row["prompt"], add_special_tokens=False)
         if not 0 < len(row["ids"]) <= 160:
             raise ValueError(row["id"])
-    windows = []
-    # Only store row IDs and hashes for WikiText. Preserve the source attribution.
-    for part, length in [("train", 128), ("validation", 65)]:
-        texts = pq.read_table(RAW / f"{part}.parquet", columns=["text"])["text"]
-        order = list(range(len(texts)))
-        Random(f"{SEED}-{part}").shuffle(order)
-        used = 0
-        for i in order:
-            line = texts[i].as_py()
-            if not line or len(line) < length:
-                continue
-            ids = tokenizer.encode(line, add_special_tokens=False)[:length]
-            if len(ids) < length or tuple(ids[:64]) in seen:
-                continue
-            seen.add(tuple(ids[:64]))
-            windows.append(
-                dict(part=part, row=i, length=length, sha256=sha256(line.encode()).hexdigest())
-            )
-            used += 1
-            if used == 8:
-                break
-        if used != 8:
-            raise ValueError(part)
-    return dict(seed=SEED, problems=problems, wiki=windows)
+    return dict(seed=SEED, problems=problems, wiki=pilot["wiki"])
 
 
 def windows(tokenizer, manifest, part):

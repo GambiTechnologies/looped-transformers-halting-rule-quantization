@@ -7,7 +7,7 @@ from statistics import mean, median
 import sys
 
 from analysis import summarize
-from data import MANIFEST, digest
+from data import CAL_PER_TASK, MANIFEST, PILOT_MANIFEST, TEST_PER_TASK, digest
 from pilot import RULES, calibrate, score, test_policies
 
 
@@ -26,9 +26,13 @@ def report(out):
     ]:
         if digest(out / name) != freeze[k]:
             raise ValueError(f"Hash mismatch {name}")
-    if read("inputs.json")["hashes"][str(MANIFEST)] != digest(MANIFEST):
+    original = freeze["n_per_task"] == 8
+    manifest = PILOT_MANIFEST if original else MANIFEST
+    if freeze["n_per_task"] != (8 if original else TEST_PER_TASK) or freeze["repeats"] != 3:
+        raise ValueError("Unexpected evaluation design")
+    if read("inputs.json")["hashes"][str(manifest)] != digest(manifest):
         raise ValueError("Manifest mismatch")
-    problems = json.loads(MANIFEST.read_text())["problems"]
+    problems = json.loads(manifest.read_text())["problems"]
     frozen = freeze["policies"]
     selected = read("selection.json")
     calibration = rows("calibration.jsonl")
@@ -39,7 +43,7 @@ def report(out):
         }
         for task, variants in selected.items()
     }
-    if calibrate(calibration, grid) != (frozen, selected):
+    if calibrate(calibration, grid, 4 if original else CAL_PER_TASK) != (frozen, selected):
         raise ValueError("Could not reproduce frozen selection")
     test = rows("test.jsonl")
     for split, results, policies, repeats in [

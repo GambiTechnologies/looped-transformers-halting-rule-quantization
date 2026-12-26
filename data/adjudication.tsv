@@ -1,0 +1,10 @@
+gsm-test-835	48	36	48	Treat total as aggregate animal-hours. 4 times twice 18/3 gives 48. Simultaneous crossings would give 36.
+gsm-test-1042	3	4	4	The loss per race is (5-11+16.5)/3 = 3.50. Round half up to a whole dollar for the integer prompt. The published calculation used 10 instead of 11.
+gsm-test-515	160	288	160	Use 4 dollars per bag as intended by the key. (8-4) times 40 gives 160. Per-pack pricing would give 288.
+gsm-test-1309	2280	2180	2180	750+430+700+300 = 2180. The key substitutes 400 for Sarah's 300.
+gsm-test-1048	7400	9861	7400	The intended linear depreciation is 20000 minus three times 4200. Compounded depreciation would give 9860.78.
+gsm-test-255	192	176	192	Conflicting stall counts. Follow the stated initial 10 and the published interpretation, yielding 8 times (20+40/10). This label is conditional.
+gsm-test-242	3	6	3	Only outgoing letters count. 3 times 2 times 5 times 6 divided by 60 gives 3 hours.
+gsm-test-102	26	19	26	Include bedtime water. 5 times 4 plus 2 times 3 gives 26 glasses.
+gsm-train-5481	97	92	97	30+25+25+17=97. The independent total dropped 5 pastries.
+gsm-train-2065	46	4	46	Interpret the wording as three eggs per hen per day as in the published solution. 3 times 3 times 7 minus 12 minus 5 gives 46. A flock rate of three would give 4.

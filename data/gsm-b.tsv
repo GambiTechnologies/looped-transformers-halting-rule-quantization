@@ -1,0 +1,75 @@
+gsm-test-1253	120	6×60÷15×5=120 calls
+gsm-test-1216	20	20+40+30=90; doubled to 180, so 200−180=20
+gsm-test-615	33	10+2×2.50+3×2+20×0.50+2=33
+gsm-test-587	30	Blue=4500÷3=1500; (1.01−0.99)×1500=30
+gsm-test-519	280	2×120+40=280 minutes
+gsm-test-1219	100	4×20+2×10=100
+gsm-test-787	25	40×(1−1/4−1/8)=25
+gsm-test-706	9	6300÷(2100÷3)=9 hours
+gsm-test-1309	2180	(430+320)+430+(300+400)+300=2180
+gsm-test-761	27	6×3×3÷2=27 puppies
+gsm-test-883	25	(65−15)÷2=25 minutes
+gsm-test-196	120	200−40×2=120 pounds
+gsm-test-899	16	(100−4)÷6=16 cookies
+gsm-test-1001	2	20+30+120+10=180 minutes; 5 pm−3 hours=2 pm
+gsm-test-711	6	$6 buys 4 paid scoops, plus 2 free=6 scoops
+gsm-test-1048	9861	20000×0.79³≈9860.78, rounded to nearest dollar
+gsm-test-550	27	(5×1.50+2×0.25+12+10)×0.90=27
+gsm-test-256	45	100×0.01+40×0.05+20×0.10+40=45
+gsm-test-1188	24	John was 8 at release; Jim was 4 then, so 4+20=24
+gsm-test-200	55	(5+6)×5=55 liters
+gsm-test-824	52	8×11−6×6=52 tins
+gsm-test-1240	2	10+10+20+15=55 per case; 110÷55=2
+gsm-test-321	1	4÷2−1=1 dollar
+gsm-test-301	8	32 pages÷4 pages per sheet=8 sheets
+gsm-test-1203	240	7×60−3×60=240 inches remain above first floor
+gsm-test-1111	157	3×9+11×5+25×3=157
+gsm-test-647	10	24÷4+8÷2=10 hours
+gsm-test-492	32	8+3×8=32 dollars
+gsm-test-562	82	32+10×5=82 degrees
+gsm-test-156	1400	(200+400+100)×2=1400 bananas
+gsm-test-1030	24	50%×60%×80%=24%
+gsm-test-744	4	(8+5+3+12)÷7=4 animals/day
+gsm-test-413	25	50000×1%×5%=25 candles
+gsm-test-620	1509	(1000−356)+(1000−135)=1509 plays
+gsm-test-291	2	(8×5−4×6)÷8=2 bars each
+gsm-test-790	108	90÷9×3/5×9×2=108 seashells
+gsm-test-45	104	5+7+14=26 articles; 26×4=104 hours
+gsm-test-130	30	60×2/3−10=30 elves
+gsm-test-1234	12	9÷(3/4)=12 novels
+gsm-test-1233	81	60−24−9=27 sold; 27×3=81 dollars
+gsm-test-1053	55	10+15+24+6=55 dollars
+gsm-test-1238	520	(1+3+6)×52=520
+gsm-test-1081	195	2×90+15=195
+gsm-test-1218	225	40 students make 5 groups; 5×45=225 minutes
+gsm-test-463	18	15+15/5=18 dollars
+gsm-test-379	21	23+42−44=21 cookies
+gsm-test-505	1600	4 boards at $6 each buy 4×400=1600 sticks; the cheapest-per-board choice would yield 1200
+gsm-test-255	176	Each of 20 stalls gets 40÷20=2 new cows; 8×(20+2)=176, assuming the 8 are among the original stalls
+gsm-test-168	18	2×8+2=18 dollars
+gsm-test-62	25000	30−20=10 years at 5% each; 50%×50000=25000
+gsm-test-986	70	5×(3×3+2×2.50)=70 dollars
+gsm-test-940	280	8×7×5=280 children
+gsm-test-627	54	3×10+4×(10−4)=54 cars
+gsm-test-242	6	3 remaining pen pals×2 letters×5 pages×2 directions×6 min=360 min=6 hours; wording about who sends is ambiguous
+gsm-test-122	48	8+6+6+4×7=48 hours
+gsm-test-294	3	15−8−4=3 oranges
+gsm-test-827	11	Refund loss 32−24=8; shipping 4×0.35+20×0.08=3; total loss=11
+gsm-test-239	280	1000−300−(700×3/5)=280 students
+gsm-test-662	7	20−(2×2+8+1)=7 dollars
+gsm-test-313	120000	Noah was 20 six years ago; then population=3000×20=60000, now double=120000
+gsm-test-53	40	Thursday 6×60+4×40=520; Friday 12×40=480; difference=40
+gsm-test-143	16	Food=5; nonfood=10 taxed 10%=11; total=16 dollars
+gsm-test-375	48	(12−6)×8=48 pieces
+gsm-test-739	98	Half gallon costs 5−2=3; 10×5+16×3=98 dollars
+gsm-test-613	93000	1000×3×31=93000 posts (March has 31 days)
+gsm-test-102	19	5×3 weekdays +2×2 weekend days=19 glasses
+gsm-test-862	40	5×2×8×0.50=40 dollars
+gsm-test-124	10	30−60/3=10 letters already stamped initially
+gsm-test-8	45	180 miles homeward; driving covers 0+15+120=135, leaving 45 miles
+gsm-test-270	762	300+(300+12)+150=762 M&Ms
+gsm-test-287	8	(76−3×8−2×6)÷5=8 rows
+gsm-test-920	47	3+9+7+21+7=47 pets
+gsm-test-1079	10	Bought for 1500 and sold for 1800; discount=(2000−1800)/2000=10%
+gsm-test-65	36	(2+1)×3×4=36 hours
+gsm-test-449	112	6×8+4×16=112 colors

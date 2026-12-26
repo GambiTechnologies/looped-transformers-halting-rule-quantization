@@ -1,0 +1,77 @@
+gsm-train-3622	3	18 - 18/3 - 18/2 = 3.
+gsm-train-4310	156	2*70*0.9 + 30 = 156.
+gsm-train-1443	44	125 - (125*0.8 - 10)*0.9 = 44.
+gsm-train-6404	10	(2*0.75 + 4*0.25)*6/1.5 = 10.
+gsm-train-1975	690	1000*1.2/2*1.15 = 690.
+gsm-train-4003	36	8 + 3*8 + 8/2 = 36.
+gsm-train-5481	92	Grace 30; Calvin and Phoebe 25 each; Frank 17; total 92.
+gsm-train-2696	21	Amanda 18/3=6; Kara 3; Patricia 7*3=21.
+gsm-train-6489	30	210 - 3*60 = 30.
+gsm-train-1497	2	Henry has 28; Neil now 28/4=7, initially 2. Ambiguous: '4 times more' taken as four times as many.
+gsm-train-2404	17	3+3+(3+3+5)=17. Ambiguous: five more than their combined cars.
+gsm-train-1781	442	17*18 + 10*25 + 21*22 - 576 = 442.
+gsm-train-1957	550	500*0.8*2 - 500*(2*0.25) = 550.
+gsm-train-993	13	130 - 15 - 8*12 - 2*3 = 13.
+gsm-train-6641	4	2.5*6.4/(8*0.5)=4 ounces per square inch, assuming eight legs share weight equally.
+gsm-train-3745	16	(100-20)/5=16.
+gsm-train-5917	53	80 - 0.4*80 + 5 = 53.
+gsm-train-2195	1600	10*2*80=1600 miles, treating 10 miles as the one-way trip; wording is ambiguous.
+gsm-train-2723	20	80/(1+3)=20 miles.
+gsm-train-2649	100	10*(12-2)=100.
+gsm-train-6434	4	10 - (80/20)*1.5 = 4.
+gsm-train-6586	22	33/3*2=22.
+gsm-train-2027	140	7*60 - 3*40 - 2*80 = 140.
+gsm-train-785	10	25 - 25*3/5 = 10.
+gsm-train-6223	6	2*3*(3-2)=6.
+gsm-train-193	160	192/1.2=160.
+gsm-train-953	13	4*2 - 1 + (10-4)=13.
+gsm-train-7278	1512	378*4=1512.
+gsm-train-3654	60	20 cows + 30 ducks + (20+30)/5 pigs = 60.
+gsm-train-1685	35	(6+1)*5=35.
+gsm-train-4082	33	44/4*3=33.
+gsm-train-5652	142	(518+476)/7=142.
+gsm-train-1387	33	(54+45)/3=33.
+gsm-train-6020	94	(4*8+2*18+2*60)/2=94.
+gsm-train-259	37	Class A 32; B 32-21=11; C 80-32-11=37.
+gsm-train-2431	14	(50-8)/3=14.
+gsm-train-2134	5	150 - 90 - (90/2+10)=5.
+gsm-train-1489	89	17.5 + 3*17.5 + 19 = 89.
+gsm-train-735	30	5/(10/60)=30 mph.
+gsm-train-5624	23	50 - 12 - (12+3)=23.
+gsm-train-4593	4	366/2 washes use 183/4=45.75 ounces; ceiling(45.75/14)=4 bottles.
+gsm-train-2641	80	Three weeks ago 40-10=30; last week 150-40-30=80.
+gsm-train-2978	12	60*0.6/3=12.
+gsm-train-6057	96000	4*10*40*60=96000.
+gsm-train-5055	12	2*2*3=12 cups. Ambiguous: three times larger taken as three times as large.
+gsm-train-2065	4	3*7 - 12 - 5=4.
+gsm-train-5198	80	12+20+20/5+(3*12+8)=80.
+gsm-train-3679	3	(3-1.5)/0.5=3.
+gsm-train-2477	52	160 - 12*9=52.
+gsm-train-3732	27	60-15-18=27.
+gsm-train-5928	108000	3*10*12*5*60=108000.
+gsm-train-4680	56	3*12+2.5*8=56.
+gsm-train-745	2000	500*(2*1+4*0.5)=2000.
+gsm-train-3068	5	20-5-3-7=5.
+gsm-train-6955	60	Thursday 50, Wednesday 55, Tuesday 45, Monday 90; 300-240=60 minutes.
+gsm-train-3156	18	3*12*2/4=18 chips.
+gsm-train-1551	185	5*(5+(5*5-1)+(5*5-1)/3)=185 minutes.
+gsm-train-6080	9	24 - (6+4+2+3)=9 slices.
+gsm-train-1704	32	3*2*4*4/3=32.
+gsm-train-2618	8	20-4-2*4=8.
+gsm-train-3266	6	3600/300/2=6.
+gsm-train-4757	160	(2*15-5-15)*16=160 ounces.
+gsm-train-124	18	27/3*2=18 feet.
+gsm-train-2301	60	(58-10)/4*5=60 minutes.
+gsm-train-4978	80	120*12/18=80.
+gsm-train-5976	13	(81-2*8)/5=13.
+gsm-train-3500	8	12/(90/60)=8 mph.
+gsm-train-4950	8	6*4/3=8 mph.
+gsm-train-929	375	500*0.25+500*0.5=375.
+gsm-train-3151	320	Before DVDs (130+8)/(1-2/5)=230; initially (230+10)/(1-1/4)=320.
+gsm-train-50	5	100*4/(12-4)/10=5 chores per month.
+gsm-train-4777	105	5*(20*0.75)+3*(20*0.75*2/3)=105.
+gsm-train-6474	25	350*3.5 - 300*4=25.
+gsm-train-3667	20	100 - 15 - 30 - 35=20.
+gsm-train-3579	168	7*(8+7+9)=168.
+gsm-train-5177	6	50/5 - 4=6 more correct.
+gsm-train-2167	90	30*10*(0.5-2/10)=90 dollars after gas.

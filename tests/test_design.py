@@ -3,12 +3,12 @@ import json
 import pytest
 
 from analysis import summarize
-from data import MANIFEST, column_sum
+from data import PILOT_MANIFEST, column_sum
 from pilot import test_policies as plans
 
 
 def test_design_is_disjoint_and_balanced():
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(PILOT_MANIFEST.read_text())
     rows = manifest["problems"]
     assert len(set(r["id"] for r in rows)) == len({tuple(r["ids"]) for r in rows}) == 28
     assert len({r["sha256"] for r in manifest["wiki"]}) == 16

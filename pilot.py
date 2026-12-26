@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from data import SEED
+from data import CAL_PER_TASK, SEED
 from engine import predict
 
 RULES = ("native", "margin", "scaled")
@@ -122,12 +122,14 @@ def candidates(models, tok, problems):
     return result
 
 
-def summarize_candidate(rows, value):
+def summarize_candidate(rows, value, n=CAL_PER_TASK):
     groups = {}
     for r in rows:
         groups.setdefault(r["id"], []).append(r)
-    if len(groups) != 4 or any(
-        len(group) != 2 or len({(r["text"], tuple(r["depths"]), r["ended"]) for r in group}) != 1
+    if len(groups) != n or any(
+        len(group) != 2
+        or {r["repeat"] for r in group} != {0, 1}
+        or len({(r["text"], tuple(r["depths"]), r["ended"], r["correct"]) for r in group}) != 1
         for group in groups.values()
     ):
         raise ValueError("Incomplete or unstable calibration")
@@ -138,7 +140,7 @@ def summarize_candidate(rows, value):
     )
 
 
-def calibrate(rows, policies):
+def calibrate(rows, policies, n=CAL_PER_TASK):
     frozen, report = {}, {}
     for task, variants in policies.items():
         measurements = {}
@@ -151,7 +153,7 @@ def calibrate(rows, policies):
                     if (r["task"], r["variant"], r["rule"], r["value"])
                     == (task, variant, rule, value)
                 ]
-                metrics[rule].append(summarize_candidate(subset, value))
+                metrics[rule].append(summarize_candidate(subset, value, n))
             measurements[variant] = metrics
         budget = measurements["bf16"]["fixed"][2]["ms"] * 1.05
         frozen[task], report[task] = {}, {}
