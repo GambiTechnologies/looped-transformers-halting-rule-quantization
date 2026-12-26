@@ -1,6 +1,6 @@
 # Do halting rules survive quantization?
 
-[Extended results on 300 test problems](EXTENDED_RESULTS.md) · [Extended protocol](extended.md) · [Original 16-problem pilot](RESULTS.md)
+[Architecture and data flow](ARCHITECTURE.md) · [Confirmation protocol](confirmation.md) · [Extended results on 300 test problems](EXTENDED_RESULTS.md) · [Extended protocol](extended.md) · [Original 16-problem pilot](RESULTS.md)
 
 This directory implements research question 1.23. See [protocol](protocol.md) for the preregistered choices. Results are local to cache-free greedy inference on one consumer GPU. The inference adapter uses no KV state, so every later token pays for recomputing all its prefix positions to the requested depth.
 
@@ -27,6 +27,10 @@ sha256sum --check sources.sha256
 ```
 
 Run `.venv/bin/python run.py` only in a fresh experiment checkout with no previous results and its own authorized budget. One supervising process charges the whole child wall time, including setup and failed attempts. This extended runner reserves a safety margin against the 36,000-second allocation and rejects another attempt once thresholds have been frozen. Use `.venv/bin/python report.py results/extended/attempt-01` for the extension or `.venv/bin/python report.py results/attempt-01` for the pilot to recheck scoring, reproduce selection and regenerate summaries offline without GPU work. Raw fixed-prefix logits are stored locally in the attempt folder and excluded from Git. Prefix signals, target losses and request-level logs are versioned.
+
+### Confirmation
+
+The confirmation uses the earlier extension's weights digest, threshold, manifest and budget records. Its inference revision is `1d95bd7`. With the pinned inputs available, `.venv/bin/python confirm_data.py` regenerates the confirmation manifest. The GPU entry point is `.venv/bin/python confirm.py`. It requires the extended run and an unused confirmation test set. Preserve completed attempts. Use the offline report to recheck a frozen result.
 
 ## Provenance and design
 
