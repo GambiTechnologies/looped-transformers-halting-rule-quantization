@@ -7,7 +7,7 @@ from statistics import mean, median
 import sys
 
 from analysis import summarize
-from data import CAL_PER_TASK, MANIFEST, PILOT_MANIFEST, TEST_PER_TASK, digest
+from data import ADJUDICATION, CAL_PER_TASK, MANIFEST, PILOT_MANIFEST, TEST_PER_TASK, digest
 from pilot import RULES, calibrate, score, test_policies
 
 
@@ -94,6 +94,32 @@ def report(out):
         writer = csv.DictWriter(f, list(stats[0]))
         writer.writeheader()
         writer.writerows(stats)
+    if not original:
+        if digest(ADJUDICATION) != read("inputs.json")["hashes"][str(ADJUDICATION)]:
+            raise ValueError("Adjudication mismatch")
+        # Same logged generations and thresholds, varying only the scoring key or inclusion.
+        disputed = {line.split()[0] for line in ADJUDICATION.read_text().splitlines()}
+        official = {p["id"]: p["official"] for p in problems if p["task"] == "gsm"}
+        gsm = [r for r in test if r["task"] == "gsm"]
+        published = [dict(r, correct=score(r["text"], r["ended"], official[r["id"]])) for r in gsm]
+        undisputed = [r for r in gsm if r["id"] not in disputed]
+        with (out / "sensitivity.csv").open("w") as f:
+            fields = [
+                "key",
+                "variant",
+                "arm",
+                "n",
+                "accuracy",
+                "harmful",
+                "beneficial",
+                "regret",
+                "refit_gain",
+            ]
+            writer = csv.DictWriter(f, fields, extrasaction="ignore", lineterminator="\n")
+            writer.writeheader()
+            for key, sample in (("published", published), ("undisputed", undisputed)):
+                for item in summarize(sample, frozen):
+                    writer.writerow(dict(item, key=key))
     # Forced-four overhead is paired per debug problem including termination.
     probes = rows("overhead.jsonl")
     details = []
