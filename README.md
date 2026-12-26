@@ -1,5 +1,7 @@
 # Do halting rules survive quantization?
 
+[Read the completed pilot and its limitations](RESULTS.md).
+
 This directory implements research question 1.23. See [protocol](protocol.md) for the preregistered choices. Results are local to cache-free greedy inference on one consumer GPU. The inference adapter uses no KV state, so every later token pays for recomputing all its prefix positions to the requested depth.
 
 ## Reproduction
