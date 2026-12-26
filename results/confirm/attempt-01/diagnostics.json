@@ -1,0 +1,57 @@
+{
+  "prompts": {
+    "baseline": {
+      "n": 40,
+      "correct": 7,
+      "ended": 40
+    },
+    "examples": {
+      "n": 40,
+      "correct": 14,
+      "ended": 40
+    },
+    "compact": {
+      "n": 40,
+      "correct": 13,
+      "ended": 40
+    }
+  },
+  "calibration_counts": {
+    "bf16": 4480,
+    "loop": 7040
+  },
+  "probe": {
+    "n": 100,
+    "changed": 14,
+    "bf16_ms": 47.56361868174281,
+    "loop_ms": 79.11249980737921,
+    "execution_ms": 26.99314239784144,
+    "decision_ms": 4.478251479449682,
+    "residual_ms": 0.0774872483452782,
+    "delta_ms": 31.5488811256364,
+    "bf16_fixed_ms": [
+      24.988359257695265,
+      44.88474998855963,
+      64.76754402508959,
+      84.59298384899739
+    ],
+    "bf16_forced_overhead_ms": {
+      "native": 1.2005521275568753,
+      "margin": 13.866215864254627,
+      "scaled": 12.217753763252404
+    },
+    "loop_fixed_ms": [
+      37.53315141657367,
+      70.11905492574442,
+      102.72519211051986,
+      135.36772591702174
+    ],
+    "loop_forced_overhead_ms": {
+      "native": 3.8387476524803787,
+      "margin": 10.481371136847883,
+      "scaled": 16.835953007102944
+    }
+  },
+  "test_hash": "adbaad29ee0c0faa7a88f5897b777dcbee12a9180dc2a69819c38370ba2db5eb",
+  "freeze_hash": "206fe85f99cc15b742266c86fa1b3474a3f3b7f60a1003c5199863b2f2ca7d68"
+}
