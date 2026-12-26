@@ -7,3 +7,4 @@ __pycache__/
 
 results/*/logits.pt
 results/extended/*/logits.pt
+results/confirm/*/logits.pt

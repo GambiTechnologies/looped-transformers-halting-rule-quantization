@@ -1,0 +1,68 @@
+gsm-train-1452	300	1000/50=20h; Alice takes 25h after 1h later start; 5h=300 min
+gsm-train-5228	50	42*12-4=500; 500/10=50 boxes
+gsm-train-4907	7520	4000+1600+1920=7520 units
+gsm-train-4639	42	24/4=6 rounds; 6*(2*2+3)=42 points
+gsm-train-1288	12	3+3*3=12 hours
+gsm-train-5348	14400	(10*12)^2=14400 square inches
+gsm-train-3669	38	50*2/5 + 54*1/3 = 20+18=38 unsold
+gsm-train-4097	110	400-120-(120+50)=110 singers
+gsm-test-112	24	4*2*3=24 cleanings
+gsm-test-190	360	3*60*2=360 peaches
+gsm-test-1217	165	First 15 visits*$2=30; next 9 visits*$5 (150% increase)=135; total 165
+gsm-test-304	3200	Assume April is 4 workweeks: 4*(10*5*10+300)=$3200
+gsm-test-681	298	Max=73, Cookie Monster=61, Summer=96; total 68+73+61+96=298
+gsm-test-254	84	30*70%=21; 21*4=84
+gsm-test-43	48	200/250 of a serving * 300/5 grams=48g
+gsm-test-99	58	18+40*2-40=58 plants
+gsm-test-545	30	3*2*5=30 miles
+gsm-test-333	100	1350+6*350=3450; 1100+9*250=3350; difference=100
+gsm-test-756	22	33 votes split 2:1; in favor=22
+gsm-test-258	6	8*$0.50+$2=$6; interpret “0.50 cents” as $0.50 each
+gsm-test-1272	296	3*80+7*(0.10*80)=296
+gsm-test-96	3	9-(2/3*9)=3 hours
+gsm-test-1267	40	(10*2+15*4)/2=40 pairs
+gsm-test-1114	8	21+11-5-19=8 dollars
+gsm-test-691	25	$40 is 40% of bill, so bill=$100; $125-$100=$25
+gsm-test-914	3	100*30/1000=3 tune-ups
+gsm-test-246	27000	250*6*4*5*90%=$27000
+gsm-test-1023	77	(5+4+2)*7=77 sandwiches
+gsm-test-1028	200	(3000-1000)*10%=$200 per month
+gsm-test-879	575	400+100+75=$575
+gsm-test-534	300	20/2=10 girls; boys=600; girls total=600+4*600=3000; each=300
+gsm-test-873	12	12.48-16*0.03=$12
+gsm-test-412	5	30*2=60 cookies; 60/12=5 dozens
+gsm-test-583	120	Judy 12+24=36; friend 40+44=84; total=120
+gsm-test-896	250	10*3*25-500=$250 profit
+gsm-test-11	694	3*68+2*80+6*55=$694
+gsm-test-518	32	Total $160; half left $80; spend 3/5=$48; remain $32
+gsm-test-1172	93	3+6+12+24+48=93 clouds
+gsm-test-1013	2	Downpayment=$2000; weekly earnings=40*25=$1000; 2 weeks
+gsm-test-77	100	Raymond=200, David=100; difference=100 pounds
+gsm-test-890	25	Remaining after indoor=75; outdoor=50; flowering=25 of 100 =25%
+gsm-test-1087	12	(5-3)*6=12 bales left
+gsm-test-1223	8	16*0.25+20*0.20=$8
+gsm-test-526	21	2*1.50*7=$21 weekly difference
+gsm-test-146	2125	Assume “3 times more” means 3 times as many: 500+1500+125=2125 blocks
+gsm-test-431	1	6+11+2-2-16=$1 more needed
+gsm-test-1297	60	Per jar cost=2*6+1.5*8+2*10=$44; profit 10*($50-$44)=$60
+gsm-test-16	230	80+150=230 miles per train
+gsm-test-279	6	Let Sam=x: 6x+9=3(x+9), so x=6
+gsm-test-569	21	21*4-63=$21 more
+gsm-test-1162	3	26/2-10=3 years
+gsm-test-117	360	2*3*60=$360
+gsm-test-973	79	US 50 states; India=50/2+4=29; total=79
+gsm-test-1263	500	50+70+140+4*60=500 people
+gsm-test-340	6	3+4=7 balls; 1 lost, so 6 remain
+gsm-test-1171	3160	4*(20*12)+5*(20*12)+1000=3160 sq ft
+gsm-test-612	30	6+8+16=30 ounces
+gsm-test-874	132	33/3*12=$132
+gsm-test-151	5	(5*2+3*3+1)*$0.25=$5
+gsm-test-886	10	80% of 50=40 microphones; 40/2=20 pairs
+gsm-test-676	240	$1200-480-(2/3*720)=$240
+gsm-test-895	74	55+16+8-5=74 kg
+gsm-test-1239	50	80*15=1200 min total /5=240 min/day; 240/480=50%
+gsm-test-1006	826	14*25*4*5.9*0.10=$826
+gsm-test-718	2	100*30%*20%/3=2 people
+gsm-test-906	10	7-3=4 blue; 9-3=6 red; total=10
+gsm-test-653	80	Expected $300 wage; received $420-$200=$220; withheld $80
+gsm-test-971	100	2*(2*(15+10))=100 slats

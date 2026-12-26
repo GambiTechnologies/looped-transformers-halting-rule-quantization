@@ -1,0 +1,18 @@
+gsm-train-5476	64	62	64	Use benchmark interpretation of a surcharge per distant pizza. 5*12+2*2=64.
+gsm-train-3304	50	13	13	The key reverses the ratio. (15+15/4)*2/3=12.5. Round half up for integer scoring, with ambiguous discrete quantities.
+gsm-train-1452	360	300	360	Include the delayed start. (25+1-20)*60=360.
+gsm-test-1217	75	165	75	15*2+9*5=75.
+gsm-test-340	4	6	4	Three balls leave the stage and no returns are specified. 7-3=4.
+gsm-test-886	20	10	20	40 microphones fit, forming 20 pairs.
+gsm-test-153	48	49	48	14+7+9+3*(5+1)=48.
+gsm-test-768	675	600	675	Apply the benchmark's continued 2:1 reading ratio to all 450 books. Timing ambiguous.
+gsm-test-984	342	168	342	Use the benchmark's 1.5 foot pitch. (111/1.5-17)*6=342. Clear gaps would differ.
+gsm-test-823	14	18	18	Sasha scored 14 in game one. 14+(14-4-6)=18. The key adds Julie's first score.
+gsm-test-1288	34	2040	34	2040 minutes is 34 hours, the benchmark unit.
+gsm-test-12	13	9	13	Subtract annual cost of 3. Net 7.5 breaks even after 12, first profit year 13.
+gsm-test-368	18	10	18	Use three times more in the additive sense in the key. 8+24-14=18.
+gsm-test-252	73	48	73	Both days count. 25+48=73.
+gsm-test-988	6	12	6	The benchmark unit is pairs. 12*500/1000=6.
+gsm-test-1119	18	19	18	Underdetermined phrase well over. Retain the benchmark lower bound 4+6+8=18 and flag for exclusion sensitivity.
+gsm-test-675	33	21	21	Use the solution's own doubled head count of 24. Three dogs leave so 21 toys are needed. The key double counts the original twelve.
+gsm-test-814	11	17	17	The key misses one slower friend. (12+24+24+8)/4=17.
