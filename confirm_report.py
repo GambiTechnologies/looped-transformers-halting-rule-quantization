@@ -37,6 +37,7 @@ def validate(row, problem):
         or any(type(d) is not int or not 1 <= d <= 4 for d in depths)
         or (row["rule"] == "fixed" and set(depths) != {row["value"]})
         or row["correct"] is not score(row["text"], row["ended"], problem["answer"])
+        or isinstance(row["ms"], bool)
         or not isfinite(row["ms"])
         or row["ms"] <= 0
     ):
@@ -183,6 +184,14 @@ def diagnostic(out, by_split):
     return result
 
 
+def matched(a, b, target):
+    """Both costs must meet the transfer target and be within 5% of each other."""
+    return (
+        max(abs(a - target), abs(b - target)) <= 0.05 * target + 1e-12
+        and abs(a - b) <= 0.05 * min(a, b) + 1e-12
+    )
+
+
 def task_results(task, groups, chosen, policies, problems, disputes):
     summary, contrasts, results = [], {}, {}
     budget = chosen["bf16"][task]["budget"]
@@ -226,8 +235,14 @@ def task_results(task, groups, chosen, policies, problems, disputes):
             if spec["mix"]:
                 add(f"{rule}_mix", "mix", spec["mix"])
 
-    def contrast(a, b):
-        contrasts[f"{a} minus {b}"] = compare(results[a], results[b], SEED)
+    costs = {f"{s['variant']}/{s['arm']}": s["ms"] for s in summary}
+
+    def contrast(a, b, target=None):
+        stats = compare(results[a], results[b], SEED)
+        stats["within_5pct_of_reference"] = stats.pop("matched")
+        stats["target_ms"] = costs[target or b]
+        stats["matched"] = matched(costs[a], costs[b], stats["target_ms"])
+        contrasts[f"{a} minus {b}"] = stats
 
     contrast("bf16/full", "loop/full")
     for rule in RULES:
@@ -239,7 +254,7 @@ def task_results(task, groups, chosen, policies, problems, disputes):
         for comparator in ("loop/selected", prefix + "nearest", prefix + "mix"):
             if comparator in results:
                 for name in (transfer, prefix + "refit"):
-                    contrast(name, comparator)
+                    contrast(name, comparator, transfer)
         contrast(f"bf16/{rule}", "bf16/selected")
     return summary, contrasts
 

@@ -26,6 +26,7 @@ def test_panel_requires_all_repeats_labels_and_fixed_depths():
         dict(text="3"),
         dict(text="02"),
         dict(ms=0),
+        dict(ms=True),
         dict(task="add"),
     ]:
         with pytest.raises(ValueError):
@@ -72,3 +73,12 @@ def test_mixture_uses_assigned_generation_and_time():
     assert (mix["accuracy"], mix["ms"], mix["regret"]) == (0.5, 25, -0.5)
     assert pairs["loop/native_refit minus loop/native_transfer"]["gain"] == 0
     assert pairs["loop/native_refit minus loop/native_mix"]["losses"] == 1
+
+
+def test_pair_must_also_meet_transfer_target_and_mutual_tolerance():
+    from confirm_report import matched
+
+    assert matched(100, 105, 102)
+    assert not matched(95, 100, 100)
+    assert not matched(104, 106, 100)
+    assert not matched(106, 104, 100)
