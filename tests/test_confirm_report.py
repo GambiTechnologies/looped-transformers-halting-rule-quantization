@@ -73,6 +73,11 @@ def test_mixture_uses_assigned_generation_and_time():
     assert (mix["accuracy"], mix["ms"], mix["regret"]) == (0.5, 25, -0.5)
     assert pairs["loop/native_refit minus loop/native_transfer"]["gain"] == 0
     assert pairs["loop/native_refit minus loop/native_mix"]["losses"] == 1
+    for comparator in ("mix", "nearest"):
+        result = pairs[f"loop/native_refit minus loop/native_{comparator}"]
+        assert result["target_ms"] == 10
+        assert result["within_5pct_of_reference"] is False
+        assert result["matched"] is False
 
 
 def test_pair_must_also_meet_transfer_target_and_mutual_tolerance():
