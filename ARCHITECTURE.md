@@ -4,6 +4,8 @@ This project runs one language model on one local GPU and measures how quickly i
 
 The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
 
+In the [confirmation](CONFIRMATION_RESULTS.md), full-depth accuracy was 14.75% in BF16 and 13.00% in INT4 on 400 GSM8K questions. The INT4 native gate scored 12.75% with the original threshold and 12.50% with a matched refit. On 160 additions, both thresholds were identical and scored 92.50%.
+
 ## Data flow and responsibilities
 
 ```text
