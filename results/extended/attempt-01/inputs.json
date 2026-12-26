@@ -1,0 +1,26 @@
+{
+  "commit": "fce2162781510b2b91a37312608e4e43d0e4e4d0",
+  "hashes": {
+    "analysis.py": "f6670f030abc469eb78c8b696f6e5fd7d651adca76307b63be6ec58a7139150a",
+    "checks.py": "89051e1b3ab149441a33671f1163ba907cb303a513991efe3dc4af97e6f2023a",
+    "data.py": "6696dea777108bc583f325f9daa2e8641a37225d4123e3f512b3257b3b0e5ffc",
+    "engine.py": "12c54a23f2287dab1929799689171b5b6560563ee696e86d67561557979b8ac6",
+    "pilot.py": "ea4c215b276bb00455063f48a6c423f6ea9248bd8e71ffff11fc9c8ace76badc",
+    "quant.py": "d8aa82377926cfb3d7bca62a807aeb601fb70838aa81d54cdea89118ae04b416",
+    "report.py": "cbc13cc678a64b8070a52225ee5524acaeeef804256d44a355d59421d265dd6f",
+    "run.py": "a8fc78fb2c0006b94ec17c82321608d884c8e4d212492674e494a1a731f14fa1",
+    "data/extended.json": "6763bcb95bbd82a293efb4951da429361c1a7b4595788a2eb040073c10fb2b80",
+    "data/manifest.json": "19d489887f5ae29174692fcb0935d544a6183f2fdb94fce9f997fbef02f18a7a",
+    "data/gsm-blind.jsonl": "a1670be312a4615f9f6178010ebfc5847c5c9de44bc10537688768c44891bddf",
+    "data/adjudication.tsv": "2f66b1ab0e83ba3d9bbbc5e8dbb300d0d2f5f36c3c77e830628b0666eec56a63",
+    "data/gsm-train.tsv": "42fc1e31ff50fb38e07845f54c580f4c1dc14859a9e0981afdbbfaa7b3a416c9",
+    "data/gsm-a.tsv": "2793154705d07d98bfa2a78f79bf66e862703cd4da2aa5c5b2e68dc1b8f95103",
+    "data/gsm-b.tsv": "96394958fe3645151c4c873e5723b78bd41ec51d813a01eb3cadabeec02fe6be",
+    "extended.md": "7372fa550c53e7436a24e34455e675a4b3aea3e697b29f23368dc85b6af02c9f",
+    "sources.sha256": "01174ba718475147eab95b097e121f955fbaf23b133ceeaaa45bbbb34ca975eb",
+    "uv.lock": "c199f260d7a83afaf7269ff4fd836b69383de958ec1e41baf5309c89826216e5",
+    "protocol.md": "3f167559ecea26b03aa16e924e3b1537970b97859b6ef27875ce918408698f12",
+    "pyproject.toml": "032f3121dd6980d79733ddd008afc1ca025085dda82fa8b8887ad4669a9f9ffc"
+  },
+  "remaining": 35950
+}

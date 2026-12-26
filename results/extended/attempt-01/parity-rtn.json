@@ -1,0 +1,66 @@
+[
+  {
+    "id": "gsm-train-3622",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_3": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      216,
+      33,
+      34
+    ]
+  },
+  {
+    "id": "gsm-train-4310",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_3": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      216,
+      33,
+      32
+    ]
+  },
+  {
+    "id": "add-ext-debug-0",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_3": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      216,
+      40,
+      40
+    ]
+  },
+  {
+    "id": "add-ext-debug-1",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_3": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      216,
+      38,
+      32
+    ]
+  }
+]

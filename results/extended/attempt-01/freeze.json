@@ -1,0 +1,57 @@
+{
+  "policies": {
+    "add": {
+      "bf16": {
+        "budget": 386.73426847095834,
+        "fixed": 3,
+        "native": 0.07373046875,
+        "margin": 4.75,
+        "scaled": 2.3930734426162568
+      },
+      "rtn": {
+        "budget": 386.73426847095834,
+        "fixed": 3,
+        "native": 0.07373046875,
+        "margin": 4.75,
+        "scaled": 2.3930734426162568
+      },
+      "loop": {
+        "budget": 386.73426847095834,
+        "fixed": 3,
+        "native": 0.07373046875,
+        "margin": 4.75,
+        "scaled": 2.3930734426162568
+      }
+    },
+    "gsm": {
+      "bf16": {
+        "budget": 301.1273960508989,
+        "fixed": 3,
+        "native": 0.1748046875,
+        "margin": 1.5,
+        "scaled": 0.7244579503281372
+      },
+      "rtn": {
+        "budget": 301.1273960508989,
+        "fixed": 1,
+        "native": 0.007110595703125,
+        "margin": 0.375,
+        "scaled": 0.22770933842473476
+      },
+      "loop": {
+        "budget": 301.1273960508989,
+        "fixed": 1,
+        "native": 0.007110595703125,
+        "margin": 0.375,
+        "scaled": 0.22770933842473476
+      }
+    }
+  },
+  "inputs": "193e51bfdf004278544bcf2cd6be3cfcd0d74d5da27c88eb66d8fbb12992542a",
+  "calibration": "93083c164d91402d26d375f0dd67c12ee273f2bddf2d022cbcffb1e2fa676374",
+  "weights": "58e4dfb0327331f7e79d49e249a06f94a90edab854e6a4e947694df838f2f270",
+  "n_per_task": 150,
+  "repeats": 3,
+  "seed": 23123,
+  "estimate_s": 18816.61812827806
+}
