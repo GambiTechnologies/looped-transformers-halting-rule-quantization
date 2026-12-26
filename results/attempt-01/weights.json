@@ -1,0 +1,17 @@
+{
+  "bf16": {
+    "bytes": 2869305346,
+    "packed": 0,
+    "packed_hash": null
+  },
+  "rtn": {
+    "bytes": 1058152450,
+    "packed": 168,
+    "packed_hash": "28d7309d7ef9bcf92c1e15b4b356c67f631106b927e4df12812fdea4ef56e0ec"
+  },
+  "loop": {
+    "bytes": 1058152450,
+    "packed": 168,
+    "packed_hash": "19a10c66ba2218ccd6d994d55e967390f51d1230ebdf3a30590da92f514a6317"
+  }
+}
