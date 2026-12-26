@@ -66,18 +66,33 @@ def test_mixture_uses_assigned_generation_and_time():
                 for k in problems
             }
     spec = dict(transfer=1, refit=1, common=1, nearest=2, mix={"a": 2, "b": 3})
+    # The margin refit is close to both the transfer and the mixture, but the
+    # mixture just misses the transfer target. Native keeps its threshold.
+    for threshold, ms in [(1, 23.8), (2, 24.5)]:
+        groups["gsm", "loop", "margin", threshold] = {
+            k: [dict(ms=ms, correct=False, depths=[2], ended=True)] for k in problems
+        }
     stats, pairs = task_results(
-        "gsm", groups, chosen, {"gsm": dict(native=spec, margin=spec)}, problems, set()
+        "gsm",
+        groups,
+        chosen,
+        {"gsm": dict(native=spec, margin=dict(spec, refit=2))},
+        problems,
+        set(),
     )
     mix = next(s for s in stats if s["arm"] == "native_mix")
     assert (mix["accuracy"], mix["ms"], mix["regret"]) == (0.5, 25, -0.5)
     assert pairs["loop/native_refit minus loop/native_transfer"]["gain"] == 0
     assert pairs["loop/native_refit minus loop/native_mix"]["losses"] == 1
-    for comparator in ("mix", "nearest"):
-        result = pairs[f"loop/native_refit minus loop/native_{comparator}"]
-        assert result["target_ms"] == 10
-        assert result["within_5pct_of_reference"] is False
-        assert result["matched"] is False
+    for rule, target in [("native", 10), ("margin", 23.8)]:
+        for arm in ("transfer", "refit"):
+            for comparator in ("mix", "nearest"):
+                result = pairs[f"loop/{rule}_{arm} minus loop/{rule}_{comparator}"]
+                assert result["target_ms"] == target
+                assert result["within_5pct_of_reference"] == (
+                    rule == "margin" and comparator == "mix"
+                )
+                assert result["matched"] is False
 
 
 def test_pair_must_also_meet_transfer_target_and_mutual_tolerance():
