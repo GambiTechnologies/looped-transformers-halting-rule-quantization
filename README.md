@@ -8,7 +8,7 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
-**Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [The hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) covers memory and time. Electricity savings remain unknown because [the energy readings disagreed under load](ENERGY2_RESULTS.md).
+**Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [The hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) covers memory and time. We [traced a large energy discrepancy to frequent counter queries](ENERGY3_RESULTS.md). Two throughput checks still failed, so electricity savings remain unknown.
 
 **Earlier arithmetic study.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
 
@@ -172,6 +172,8 @@ The [hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) uses the
 
 The [energy protocol](energy_protocol.md) defines the gates. The original command was `systemd-run --user --scope --quiet .venv/bin/python -u energy_budget.py probe`. Keep that single-use directory intact. No comparison was admitted.
 
+The [second probe](ENERGY2_RESULTS.md) stopped when the GPU counter and sampled power disagreed under load. Our [polling study](energy3_protocol.md) reproduced the discrepancy in all four blocks. With only start and end queries, both readings agreed within 0.3% in each loaded block. The [validation report](ENERGY3_RESULTS.md) explains why the method still failed on real inference and how to check the archived results on CPU. All 480 reserved questions remain unused.
+
 ## Provenance and design
 
 The [first pilot's protocol](protocol.md) records the initial design. The pilot is preserved on branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.
@@ -181,7 +183,3 @@ The [first pilot's protocol](protocol.md) records the initial design. The pilot 
 * [WikiText-2 raw](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1) derives from Wikipedia under CC BY-SA. The manifest records shuffled row IDs and hashes for training windows and held-out validation prefixes. Only the latter's next token is scored. This diagnostic is separate from autoregressive problem solving.
 * PyTorch's [CUDA kernel](https://github.com/pytorch/pytorch/blob/v2.11.0/aten/src/ATen/native/cuda/int4mm.cu) takes packed 4-bit codes and BF16 scales and offsets. The seven projections per block are q, k, v, o, gate, up and down. All output embeddings, the input embedding, the native halting gate and normalization parameters retain BF16. Internal FP32 normalization is preserved. The second recipe weights squared reconstruction error by input-channel second moments pooled over loops. No model parameters are trained. This is a small approximation inspired by [Li](https://arxiv.org/abs/2609.30820), distinct from full GPTQ and [LoopQuant](https://github.com/Kishon-zzx/LoopQuant).
 * [Popescu et al.](https://arxiv.org/abs/2607.20519) evaluate gate and confidence readouts. [QuEE](https://arxiv.org/abs/2406.14404) combines precision and exiting for classifiers. [LoopQ Appendix C.3](https://arxiv.org/html/2605.16343v2#A3.SS3) sweeps quantized Ouro thresholds. [ASH](https://github.com/itsflownium/ash/tree/a4b3d992ffa02b8cbebafd472c24fd91e3710ed1) supports calibration and GPTQ export. [Compressed puzzle models](https://arxiv.org/html/2609.39277v1#A8) already compare frozen and tuned stopping thresholds. This pilot examines paired transfer and recalibration on actual language-model outputs under a measured budget. Priority remains uncertain.
-
-The [follow-up protocol](energy2_protocol.md) reserved 480 unused questions to compare short and long prompts and test whether the gate could spend an energy budget more effectively than random depth assignments. The new idle check passed. During one synthetic load the counter recorded 1,104 J while integrated power gave 2,588 J. We stopped before running the questions. The [measurement audit](ENERGY2_RESULTS.md) explains the discrepancy and how to reproduce it on CPU.
-
-The [polling study](energy3_protocol.md) tests whether repeatedly reading the GPU energy counter changes the number it reports. It then checks a measurement method on the original debug prompts. The 480 reserved questions stay separate.
