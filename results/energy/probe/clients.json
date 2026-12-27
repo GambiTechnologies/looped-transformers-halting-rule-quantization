@@ -1,0 +1,19 @@
+{
+  "Compute": [
+    "xdg-desktop-por",
+    "snapd-desktop-i",
+    "chrome",
+    "chrome",
+    "nautilus"
+  ],
+  "Graphics": [
+    "gnome-shell",
+    "Xwayland",
+    "xdg-desktop-por",
+    "snapd-desktop-i",
+    "chrome",
+    "chrome",
+    "nautilus",
+    "chrome"
+  ]
+}

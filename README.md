@@ -8,6 +8,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
+**Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [See the hardware comparison and energy break-even calculation](ARC2_RESULTS.md#is-quantization-cheaper-here).
+
 **Earlier arithmetic study.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
 
 [Arithmetic results](CONFIRMATION_RESULTS.md) · [Arithmetic protocol](confirmation.md)
@@ -159,6 +161,16 @@ The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pin
 ```
 
 The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. After validation qualified and the verifier produced a receipt, we used the same command with `test` to collect held-out requests. Keep the original feasibility artifacts and all completed successor stages in place.
+
+### Energy and hardware costs
+
+The [hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) uses the historical 600-question controls. The [initial GPU energy probe](ARC2_RESULTS.md#what-the-energy-probe-established) stopped when idle power varied beyond the preset limit. Energy savings remain unknown from that run. With the local inputs rebuilt above, verify the saved decision on CPU using the following command.
+
+```bash
+.venv/bin/python energy_report.py probe
+```
+
+The [energy protocol](energy_protocol.md) defines the gates. The original command was `systemd-run --user --scope --quiet .venv/bin/python -u energy_budget.py probe`. Keep that single-use directory intact. No comparison was admitted.
 
 ## Provenance and design
 

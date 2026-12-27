@@ -1,0 +1,19 @@
+{
+  "windows": {
+    "idle-before": {
+      "seconds": 30.103343816590495,
+      "j": 1136.023,
+      "w": 37.73743564573439,
+      "temperature": 57,
+      "peak_c": 57,
+      "integral": 1153.8277572779498,
+      "gap": 0.015672884508456164,
+      "util": 0,
+      "sigma": 7.271991335482604
+    }
+  },
+  "overhead": {},
+  "go": false,
+  "failed": "idle-before",
+  "reason": "Unstable idle power"
+}

@@ -1,0 +1,9 @@
+{
+  "warmup_s": 2.245655458071269,
+  "calls": 24,
+  "phase_wall_s": 40.35818283201661,
+  "phase_cpu_s": 2.4494570000000024,
+  "streams": [],
+  "peak_allocated": 3534891008,
+  "peak_reserved": 3997171712
+}
