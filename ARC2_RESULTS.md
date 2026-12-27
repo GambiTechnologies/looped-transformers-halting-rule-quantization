@@ -124,6 +124,14 @@ The [model-state audit](results/arc2/test/weights.json) counted 2.869 GB of BF16
 
 **Pricing.** At an hourly GPU rate of *h*, estimated occupied GPU time costs *h* × milliseconds / 3.6 per million requests. For one million correct answers substitute milliseconds per correct answer. At an electricity tariff of *p* per kWh, GPU electricity costs *p* × joules / 3.6 per million units using the matching energy denominator. These are separate scenarios. A rental may include electricity. Real costs also depend on idle time, batching, host power and billing terms. No price, tariff or invoice was assumed.
 
+### What the energy probe established
+
+**The initial energy study stopped before comparing the models.** After eight seconds of rest, we recorded 151 instantaneous power samples over 30.10 seconds of idle time with both models resident. Their standard deviation was **7.27 W**. The [preregistered limit](energy_protocol.md) was 5 W. The [decision](results/energy/probe/decision.json) prevented admission to the 9,600-request energy comparison. This stop leaves all earlier timing and accuracy results intact.
+
+Reported GPU utilization was zero throughout. About 9.64 seconds into the idle interval, the recorded memory clock fell from 6,801 to 810 MHz. Mean instantaneous power was 48.75 W over seconds 0–8 and 33.06 W over seconds 12–30. These intervals were selected afterward to describe the transition. We used **all** readings to decide whether the probe passed. The clock change is consistent with the GPU entering a lower-power state after warmup. It cannot establish the cause of the change on a shared desktop.
+
+The counter recorded **1,136.02 J during idle** (37.74 W). Integrating sampled power gave 1,153.83 J, a 1.57% difference. This agreement at idle says nothing about consistency under inference load. No per-model energy or electricity saving can be estimated from these readings. The run used [81.42 GPU-wall seconds and 42.99 CPU core-seconds](results/energy/probe/budget.json), including setup. [Raw readings](results/energy/probe/windows.jsonl) and [artifact hashes](results/energy/probe/freeze.json) are retained.
+
 ## Audit and limitations
 
 - [Pinned inputs](README.md#provenance-and-design) and the [ARC audit](data/arc2_audit.json) reproduce 5,562 source questions and their key positions. We found no cross-split question pairs at word-trigram Jaccard ≥0.90. The one text heuristic flag, `Mercury_7014123`, refers to “Both a change of state…” in an answer. It does not refer to option A. This audit checks source fidelity. It cannot validate every science fact, exclude paraphrases or rule out pretraining exposure.

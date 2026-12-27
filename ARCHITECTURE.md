@@ -129,3 +129,5 @@ energy_budget.py -> energy_study.py <----------- energy_meter.py
 ```
 
 For example, a counter increase of 6,000,000 millijoules over 600 requests would be 6,000 joules, or 10 J/request. If 500 were correct the same window would cost 12 J/correct. These example readings are illustrative. Monitoring first runs on debug questions. Only a verified pass allows access to the prescheduled control panel. A failed check leaves the raw measurements and reason for stopping. All logs remain separate from the original accuracy and timing results.
+
+The [initial probe](ARC2_RESULTS.md#what-the-energy-probe-established) recorded idle power variability of 7.27 W against a maximum standard deviation of 5 W. The verifier reproduced the negative decision. No panel receipt or per-model energy estimate was issued.

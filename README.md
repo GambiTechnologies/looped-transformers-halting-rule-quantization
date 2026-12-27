@@ -162,6 +162,16 @@ The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pin
 
 The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. After validation qualified and the verifier produced a receipt, we used the same command with `test` to collect held-out requests. Keep the original feasibility artifacts and all completed successor stages in place.
 
+### Energy and hardware costs
+
+The [hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) uses the historical 600-question controls. The [initial GPU energy probe](ARC2_RESULTS.md#what-the-energy-probe-established) stopped when idle power varied beyond the preset limit. Energy savings remain unknown from that run. With the local inputs rebuilt above, verify the saved decision on CPU using the following command.
+
+```bash
+.venv/bin/python energy_report.py probe
+```
+
+The [energy protocol](energy_protocol.md) defines the gates. The original command was `systemd-run --user --scope --quiet .venv/bin/python -u energy_budget.py probe`. Keep that single-use directory intact. No comparison was admitted.
+
 ## Provenance and design
 
 The [first pilot's protocol](protocol.md) records the initial design. The pilot is preserved on branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.
