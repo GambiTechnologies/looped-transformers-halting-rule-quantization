@@ -48,11 +48,16 @@ def predict(model, ids, rule, value, trace=None):
             pdfs.append(survival if step == 3 else gate * survival)
             survival = survival * (1.0 - gate)
             native = torch.stack(pdfs, dim=2).cumsum(dim=2)[0, -1, -1].item()
+        exit_gate = False
+        if rule == "native":
+            exit_gate = step == 3 or native >= (
+                value[step] if isinstance(value, (list, tuple)) else value
+            )
         need_logits = (
             trace is not None
             or rule in ("margin", "scaled")
             or (rule == "fixed" and step + 1 == value)
-            or (rule == "native" and (native >= value or step == 3))
+            or exit_gate
         )
         if need_logits:
             logits = model.lm_head(x[:, -1:, :])[0, 0]
@@ -76,7 +81,7 @@ def predict(model, ids, rule, value, trace=None):
             )
         stop = (
             (rule == "fixed" and step + 1 == value)
-            or (rule == "native" and native >= value)
+            or exit_gate
             or (rule == "margin" and margin >= value)
             or (rule == "scaled" and scaled >= value)
         )

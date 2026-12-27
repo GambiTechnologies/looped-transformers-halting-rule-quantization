@@ -1,11 +1,13 @@
 """Reconstruct calibration and validate the held-out confirmation without a GPU."""
 
 import csv
+from hashlib import sha256
 import json
 from collections import defaultdict
 from math import isfinite
 from pathlib import Path
 from statistics import mean, median
+import subprocess
 import sys
 
 import numpy as np
@@ -114,8 +116,17 @@ def reconstruct(out, by_split):
     freeze = read(out / "freeze.json")
     for base, hashes in [(out, freeze["hashes"]), (Path("."), read(out / "inputs.json")["hashes"])]:
         for path, h in hashes.items():
-            if digest(base / path) != h:
-                raise ValueError(f"Input drift in {path}")
+            if digest(base / path) == h:
+                continue
+            # Only inference used the pre-ARC engine. Validate its exact original
+            # Git blob when replaying the completed study from a newer checkout.
+            if base == Path(".") and path == "engine.py":
+                original = subprocess.check_output(
+                    ["git", "show", "1d95bd76d65ad4d9875446b4890e032052b95506:engine.py"]
+                )
+                if sha256(original).hexdigest() == h:
+                    continue
+            raise ValueError(f"Input drift in {path}")
     screen = {k: [] for k in PROMPTS}
     expected = {(key, k) for key in by_split["prompt"] for k in PROMPTS}
     for r in lines(out / "prompts.jsonl"):
