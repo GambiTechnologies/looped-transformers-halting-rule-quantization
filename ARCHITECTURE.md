@@ -148,9 +148,11 @@ energy2_budget.py -> energy2_study.py + energy_meter.py -> results/energy2/<stag
                           |
                  energy2_verify.py -> stop or admission for the next stage
                           |
-                 after both sessions only -> scoring with keys and energy2_stats.py
+                 observed stop -> energy2_diagnostic.py -> results/energy2/probe.svg
 ```
 
 For example, the [manifest](data/energy2.json) assigns `Mercury_7114083` to session one. During calibration the runner reads its masked prompt and traces all four loops once per precision. A gate exit at three would run 72 layers. During evaluation each measured choice has to match the corresponding trace before scoring. A control assigns fixed depths from calibration costs without consulting the correct answers. The second session repeats the comparison on different questions. This checks whether one panel drove the result.
 
 The GPU counter includes desktop activity. For illustration, a 6,000 J window with 600 requests and 500 correct answers costs 10 J per request and 12 J per correct answer. The second denominator charges the cost of wrong answers. A failed sensor or replay check blocks later stages, so the study can end without either estimate. The 45-second passive rest addresses the earlier clock transition while preserving the idle stability requirement.
+
+The [observed stop](ENERGY2_RESULTS.md) came during the first synthetic load. The counter and integrated power disagreed by 134.31% against a limit of 5%. No new ARC question entered inference. The standalone diagnostic reconstructs the disagreement and checks the plot from the archived log. The paired inference routines in [energy2_stats.py](energy2_stats.py) have CPU fixtures. Scoring, key joining and plotting a model frontier remain conditional on a future valid study.
