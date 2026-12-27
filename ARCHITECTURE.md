@@ -131,3 +131,26 @@ energy_budget.py -> energy_study.py <----------- energy_meter.py
 For example, a counter increase of 6,000,000 millijoules over 600 requests would be 6,000 joules, or 10 J/request. If 500 were correct the same window would cost 12 J/correct. These example readings are illustrative. Monitoring first runs on debug questions. Only a verified pass allows access to the prescheduled control panel. A failed check leaves the raw measurements and reason for stopping. All logs remain separate from the original accuracy and timing results.
 
 The [initial probe](ARC2_RESULTS.md#what-the-energy-probe-established) recorded idle power variability of 7.27 W against a maximum standard deviation of 5 W. The verifier reproduced the negative decision. No panel receipt or per-model energy estimate was issued.
+
+## From an ARC question to GPU energy
+
+The [second energy study](energy2_protocol.md) asks whether four-bit weights can save energy for short or long prompts and whether the gate can choose which questions deserve more work. It reuses the same frozen ByteDance/Ouro-1.4B base checkpoint, tokenizer, PyTorch 2.11.0+cu128 and Transformers 4.54.1 on the RTX 3070. No additional model or hosted inference is involved. Both weight formats stay resident. The original failed study remains separate.
+
+```text
+Pinned ARC files + history -> energy2_data.py -> schedule metadata, masked prompts, separate keys
+                                      |
+                        energy2_design.py -> blocks and assigned depths
+                                      |
+energy2_budget.py -> energy2_study.py + energy_meter.py -> results/energy2/<stage>/
+    caps and             |                                  traces, windows, charges
+    watchdog             v                                              |
+                 energy2_audit.py <-------------------------------------+
+                          |
+                 energy2_verify.py -> stop or admission for the next stage
+                          |
+                 after both sessions only -> scoring with keys and energy2_stats.py
+```
+
+For example, the [manifest](data/energy2.json) assigns `Mercury_7114083` to session one. During calibration the runner reads its masked prompt and traces all four loops once per precision. A gate exit at three would run 72 layers. During evaluation each measured choice has to match the corresponding trace before scoring. A control assigns fixed depths from calibration costs without consulting the correct answers. The second session repeats the comparison on different questions. This checks whether one panel drove the result.
+
+The GPU counter includes desktop activity. For illustration, a 6,000 J window with 600 requests and 500 correct answers costs 10 J per request and 12 J per correct answer. The second denominator charges the cost of wrong answers. A failed sensor or replay check blocks later stages, so the study can end without either estimate. The 45-second passive rest addresses the earlier clock transition while preserving the idle stability requirement.
