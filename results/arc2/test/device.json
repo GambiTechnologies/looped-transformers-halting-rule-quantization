@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.54.1",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "cuda": "12.8",
+  "kernel_s": 0.3627504319883883,
+  "load_s": 0.8926110350294039,
+  "moments_s": 1.1936369959730655,
+  "pack_s": 2.1569197790231556,
+  "setup_s": 31.539269155997317,
+  "peak": 3572527616,
+  "resident": 3536610816,
+  "cache": false,
+  "compile": false
+}

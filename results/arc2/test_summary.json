@@ -1,0 +1,2626 @@
+{
+  "closest": "d3",
+  "primary": {
+    "all": {
+      "contrast": {
+        "n": 3000,
+        "wins": 16,
+        "losses": 14,
+        "gain": 0.0006666666666666666,
+        "gain_ci": [
+          -0.0026666666666666666,
+          0.004333333333333333
+        ],
+        "p": 0.855535551905632,
+        "ratio": 0.9963266652237001,
+        "ratio_ci": [
+          0.9934084839794269,
+          0.9991768332654511
+        ],
+        "matched": true,
+        "sparse_interval": null,
+        "interpretation": "within two points"
+      },
+      "crossed": {
+        "n": 3000,
+        "depth_changed": 1645,
+        "recoverable": 306,
+        "interaction": 0.146,
+        "gate_on_loop": {
+          "wins": 494,
+          "losses": 66,
+          "gain": 0.14266666666666666,
+          "both_correct": 1957,
+          "both_wrong": 483,
+          "changed_options": 585,
+          "conditional_harm": 0.03262481463173505
+        },
+        "gate_on_bf16": {
+          "wins": 22,
+          "losses": 32,
+          "gain": -0.0033333333333333335,
+          "both_correct": 2657,
+          "both_wrong": 289,
+          "changed_options": 65,
+          "conditional_harm": 0.01190033469691335
+        },
+        "weight_at_b": {
+          "wins": 66,
+          "losses": 732,
+          "gain": -0.222,
+          "both_correct": 1957,
+          "both_wrong": 245,
+          "changed_options": 867,
+          "conditional_harm": 0.2722201561918929
+        },
+        "weight_at_t": {
+          "wins": 68,
+          "losses": 296,
+          "gain": -0.076,
+          "both_correct": 2383,
+          "both_wrong": 253,
+          "changed_options": 435,
+          "conditional_harm": 0.1104889884285181
+        },
+        "overall": {
+          "wins": 60,
+          "losses": 298,
+          "gain": -0.07933333333333334,
+          "both_correct": 2391,
+          "both_wrong": 251,
+          "changed_options": 430,
+          "conditional_harm": 0.11082186686500557
+        },
+        "refit": {
+          "wins": 16,
+          "losses": 14,
+          "gain": 0.0006666666666666666,
+          "both_correct": 2437,
+          "both_wrong": 533,
+          "changed_options": 35,
+          "conditional_harm": 0.005711954304365565
+        },
+        "stopping": {
+          "wins": 60,
+          "losses": 215,
+          "gain": -0.051666666666666666,
+          "both_correct": 2391,
+          "both_wrong": 334,
+          "changed_options": 329,
+          "conditional_harm": 0.08250191864927091
+        },
+        "quantization": {
+          "wins": 73,
+          "losses": 172,
+          "gain": -0.033,
+          "both_correct": 2533,
+          "both_wrong": 222,
+          "changed_options": 284,
+          "conditional_harm": 0.06358595194085027
+        }
+      },
+      "arms": {
+        "transfer": {
+          "n": 3000,
+          "correct": 2451,
+          "accuracy": 0.817,
+          "harmful": 215,
+          "beneficial": 60,
+          "regret": 0.051666666666666666,
+          "conditional_harm": 0.08250191864927091,
+          "greedy_valid": 2976,
+          "greedy_correct": 2442,
+          "changed_options": 329,
+          "depths": [
+            0,
+            27,
+            2700,
+            273
+          ],
+          "mean_depth": 3.082,
+          "ms": 82.48077034007292
+        },
+        "refit": {
+          "n": 3000,
+          "correct": 2453,
+          "accuracy": 0.8176666666666667,
+          "harmful": 208,
+          "beneficial": 55,
+          "regret": 0.051,
+          "conditional_harm": 0.07981580966999233,
+          "greedy_valid": 2977,
+          "greedy_correct": 2444,
+          "changed_options": 318,
+          "depths": [
+            0,
+            138,
+            2530,
+            332
+          ],
+          "mean_depth": 3.0646666666666667,
+          "ms": 82.17779085800673
+        },
+        "d1": {
+          "n": 3000,
+          "correct": 860,
+          "accuracy": 0.2866666666666667,
+          "harmful": 1846,
+          "beneficial": 100,
+          "regret": 0.582,
+          "conditional_harm": 0.7083653108211819,
+          "greedy_valid": 2941,
+          "greedy_correct": 848,
+          "changed_options": 2120,
+          "depths": [
+            3000,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": null
+        },
+        "d2": {
+          "n": 3000,
+          "correct": 1301,
+          "accuracy": 0.43366666666666664,
+          "harmful": 1388,
+          "beneficial": 83,
+          "regret": 0.435,
+          "conditional_harm": 0.5326170376055257,
+          "greedy_valid": 2525,
+          "greedy_correct": 1201,
+          "changed_options": 1624,
+          "depths": [
+            0,
+            3000,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": null
+        },
+        "d3": {
+          "n": 3000,
+          "correct": 2389,
+          "accuracy": 0.7963333333333333,
+          "harmful": 286,
+          "beneficial": 69,
+          "regret": 0.07233333333333333,
+          "conditional_harm": 0.10974673829623945,
+          "greedy_valid": 2968,
+          "greedy_correct": 2374,
+          "changed_options": 418,
+          "depths": [
+            0,
+            0,
+            3000,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": null
+        },
+        "d4": {
+          "n": 3000,
+          "correct": 2606,
+          "accuracy": 0.8686666666666667,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 2992,
+          "greedy_correct": 2605,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            3000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_full": {
+          "n": 3000,
+          "correct": 2705,
+          "accuracy": 0.9016666666666666,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 2884,
+          "greedy_correct": 2612,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            3000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_native": {
+          "n": 3000,
+          "correct": 2689,
+          "accuracy": 0.8963333333333333,
+          "harmful": 49,
+          "beneficial": 33,
+          "regret": 0.005333333333333333,
+          "conditional_harm": 0.01811460258780037,
+          "greedy_valid": 2924,
+          "greedy_correct": 2630,
+          "changed_options": 89,
+          "depths": [
+            0,
+            1162,
+            1390,
+            448
+          ],
+          "mean_depth": 2.762,
+          "ms": null
+        },
+        "scalar_transfer": {
+          "n": 3000,
+          "correct": 2444,
+          "accuracy": 0.8146666666666667,
+          "harmful": 226,
+          "beneficial": 64,
+          "regret": 0.054,
+          "conditional_harm": 0.08672294704528012,
+          "greedy_valid": 2977,
+          "greedy_correct": 2433,
+          "changed_options": 345,
+          "depths": [
+            0,
+            28,
+            2756,
+            216
+          ],
+          "mean_depth": 3.062666666666667,
+          "ms": null
+        },
+        "scalar_refit": {
+          "n": 3000,
+          "correct": 2444,
+          "accuracy": 0.8146666666666667,
+          "harmful": 226,
+          "beneficial": 64,
+          "regret": 0.054,
+          "conditional_harm": 0.08672294704528012,
+          "greedy_valid": 2977,
+          "greedy_correct": 2433,
+          "changed_options": 345,
+          "depths": [
+            0,
+            28,
+            2756,
+            216
+          ],
+          "mean_depth": 3.062666666666667,
+          "ms": null
+        },
+        "margin_transfer": {
+          "n": 3000,
+          "correct": 2606,
+          "accuracy": 0.8686666666666667,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 2992,
+          "greedy_correct": 2605,
+          "changed_options": 0,
+          "depths": [
+            0,
+            122,
+            595,
+            2283
+          ],
+          "mean_depth": 3.7203333333333335,
+          "ms": null
+        },
+        "margin_refit": {
+          "n": 3000,
+          "correct": 2606,
+          "accuracy": 0.8686666666666667,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 2992,
+          "greedy_correct": 2605,
+          "changed_options": 0,
+          "depths": [
+            0,
+            122,
+            595,
+            2283
+          ],
+          "mean_depth": 3.7203333333333335,
+          "ms": null
+        },
+        "mix": {
+          "n": 3000,
+          "correct": 2420,
+          "accuracy": 0.8066666666666666,
+          "harmful": 243,
+          "beneficial": 57,
+          "regret": 0.062,
+          "conditional_harm": 0.09324635456638526,
+          "greedy_valid": 2970,
+          "greedy_correct": 2410,
+          "changed_options": 350,
+          "depths": [
+            0,
+            0,
+            2552,
+            448
+          ],
+          "mean_depth": 3.1493333333333333,
+          "ms": null
+        }
+      }
+    },
+    "Easy": {
+      "contrast": {
+        "n": 2000,
+        "wins": 10,
+        "losses": 10,
+        "gain": 0.0,
+        "gain_ci": [
+          -0.0045,
+          0.0045
+        ],
+        "p": 1.0,
+        "ratio": 0.9956625900560733,
+        "ratio_ci": [
+          0.9917632774602331,
+          0.9994225158503116
+        ],
+        "matched": true,
+        "sparse_interval": null,
+        "interpretation": "within two points"
+      },
+      "crossed": {
+        "n": 2000,
+        "depth_changed": 1146,
+        "recoverable": 170,
+        "interaction": 0.153,
+        "gate_on_loop": {
+          "wins": 343,
+          "losses": 45,
+          "gain": 0.149,
+          "both_correct": 1372,
+          "both_wrong": 240,
+          "changed_options": 398,
+          "conditional_harm": 0.03175723359209598
+        },
+        "gate_on_bf16": {
+          "wins": 11,
+          "losses": 19,
+          "gain": -0.004,
+          "both_correct": 1846,
+          "both_wrong": 124,
+          "changed_options": 35,
+          "conditional_harm": 0.010187667560321715
+        },
+        "weight_at_b": {
+          "wins": 27,
+          "losses": 475,
+          "gain": -0.224,
+          "both_correct": 1390,
+          "both_wrong": 108,
+          "changed_options": 528,
+          "conditional_harm": 0.2546916890080429
+        },
+        "weight_at_t": {
+          "wins": 29,
+          "losses": 171,
+          "gain": -0.071,
+          "both_correct": 1686,
+          "both_wrong": 114,
+          "changed_options": 232,
+          "conditional_harm": 0.09208400646203554
+        },
+        "overall": {
+          "wins": 23,
+          "losses": 173,
+          "gain": -0.075,
+          "both_correct": 1692,
+          "both_wrong": 112,
+          "changed_options": 227,
+          "conditional_harm": 0.09276139410187667
+        },
+        "refit": {
+          "wins": 10,
+          "losses": 10,
+          "gain": 0.0,
+          "both_correct": 1705,
+          "both_wrong": 275,
+          "changed_options": 23,
+          "conditional_harm": 0.0058309037900874635
+        },
+        "stopping": {
+          "wins": 31,
+          "losses": 129,
+          "gain": -0.049,
+          "both_correct": 1684,
+          "both_wrong": 156,
+          "changed_options": 183,
+          "conditional_harm": 0.07115278543849972
+        },
+        "quantization": {
+          "wins": 37,
+          "losses": 92,
+          "gain": -0.0275,
+          "both_correct": 1776,
+          "both_wrong": 95,
+          "changed_options": 143,
+          "conditional_harm": 0.04925053533190578
+        }
+      },
+      "arms": {
+        "transfer": {
+          "n": 2000,
+          "correct": 1715,
+          "accuracy": 0.8575,
+          "harmful": 129,
+          "beneficial": 31,
+          "regret": 0.049,
+          "conditional_harm": 0.07115278543849972,
+          "greedy_valid": 1984,
+          "greedy_correct": 1709,
+          "changed_options": 183,
+          "depths": [
+            0,
+            21,
+            1831,
+            148
+          ],
+          "mean_depth": 3.0635,
+          "ms": 78.97898563471972
+        },
+        "refit": {
+          "n": 2000,
+          "correct": 1715,
+          "accuracy": 0.8575,
+          "harmful": 125,
+          "beneficial": 27,
+          "regret": 0.049,
+          "conditional_harm": 0.06894649751792609,
+          "greedy_valid": 1984,
+          "greedy_correct": 1709,
+          "changed_options": 176,
+          "depths": [
+            0,
+            100,
+            1714,
+            186
+          ],
+          "mean_depth": 3.043,
+          "ms": 78.63642139706644
+        },
+        "d1": {
+          "n": 2000,
+          "correct": 584,
+          "accuracy": 0.292,
+          "harmful": 1275,
+          "beneficial": 46,
+          "regret": 0.6145,
+          "conditional_harm": 0.7032542746828461,
+          "greedy_valid": 1957,
+          "greedy_correct": 576,
+          "changed_options": 1402,
+          "depths": [
+            2000,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": null
+        },
+        "d2": {
+          "n": 2000,
+          "correct": 905,
+          "accuracy": 0.4525,
+          "harmful": 945,
+          "beneficial": 37,
+          "regret": 0.454,
+          "conditional_harm": 0.5212355212355212,
+          "greedy_valid": 1724,
+          "greedy_correct": 854,
+          "changed_options": 1056,
+          "depths": [
+            0,
+            2000,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": null
+        },
+        "d3": {
+          "n": 2000,
+          "correct": 1677,
+          "accuracy": 0.8385,
+          "harmful": 171,
+          "beneficial": 35,
+          "regret": 0.068,
+          "conditional_harm": 0.0943188086045229,
+          "greedy_valid": 1981,
+          "greedy_correct": 1671,
+          "changed_options": 231,
+          "depths": [
+            0,
+            0,
+            2000,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": null
+        },
+        "d4": {
+          "n": 2000,
+          "correct": 1813,
+          "accuracy": 0.9065,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 1995,
+          "greedy_correct": 1813,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            2000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_full": {
+          "n": 2000,
+          "correct": 1868,
+          "accuracy": 0.934,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 1927,
+          "greedy_correct": 1807,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            2000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_native": {
+          "n": 2000,
+          "correct": 1865,
+          "accuracy": 0.9325,
+          "harmful": 23,
+          "beneficial": 20,
+          "regret": 0.0015,
+          "conditional_harm": 0.012312633832976445,
+          "greedy_valid": 1951,
+          "greedy_correct": 1825,
+          "changed_options": 45,
+          "depths": [
+            0,
+            832,
+            858,
+            310
+          ],
+          "mean_depth": 2.739,
+          "ms": null
+        },
+        "scalar_transfer": {
+          "n": 2000,
+          "correct": 1711,
+          "accuracy": 0.8555,
+          "harmful": 134,
+          "beneficial": 32,
+          "regret": 0.051,
+          "conditional_harm": 0.07391064533921676,
+          "greedy_valid": 1984,
+          "greedy_correct": 1705,
+          "changed_options": 189,
+          "depths": [
+            0,
+            22,
+            1860,
+            118
+          ],
+          "mean_depth": 3.048,
+          "ms": null
+        },
+        "scalar_refit": {
+          "n": 2000,
+          "correct": 1711,
+          "accuracy": 0.8555,
+          "harmful": 134,
+          "beneficial": 32,
+          "regret": 0.051,
+          "conditional_harm": 0.07391064533921676,
+          "greedy_valid": 1984,
+          "greedy_correct": 1705,
+          "changed_options": 189,
+          "depths": [
+            0,
+            22,
+            1860,
+            118
+          ],
+          "mean_depth": 3.048,
+          "ms": null
+        },
+        "margin_transfer": {
+          "n": 2000,
+          "correct": 1813,
+          "accuracy": 0.9065,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 1995,
+          "greedy_correct": 1813,
+          "changed_options": 0,
+          "depths": [
+            0,
+            99,
+            453,
+            1448
+          ],
+          "mean_depth": 3.6745,
+          "ms": null
+        },
+        "margin_refit": {
+          "n": 2000,
+          "correct": 1813,
+          "accuracy": 0.9065,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 1995,
+          "greedy_correct": 1813,
+          "changed_options": 0,
+          "depths": [
+            0,
+            99,
+            453,
+            1448
+          ],
+          "mean_depth": 3.6745,
+          "ms": null
+        },
+        "mix": {
+          "n": 2000,
+          "correct": 1694,
+          "accuracy": 0.847,
+          "harmful": 148,
+          "beneficial": 29,
+          "regret": 0.0595,
+          "conditional_harm": 0.08163265306122448,
+          "greedy_valid": 1981,
+          "greedy_correct": 1690,
+          "changed_options": 196,
+          "depths": [
+            0,
+            0,
+            1701,
+            299
+          ],
+          "mean_depth": 3.1495,
+          "ms": null
+        }
+      }
+    },
+    "Challenge": {
+      "contrast": {
+        "n": 1000,
+        "wins": 6,
+        "losses": 4,
+        "gain": 0.002,
+        "gain_ci": [
+          -0.004,
+          0.008
+        ],
+        "p": 0.75390625,
+        "ratio": 0.9974988923032191,
+        "ratio_ci": [
+          0.9928783016807524,
+          1.0018086295551338
+        ],
+        "matched": true,
+        "sparse_interval": [
+          -0.011238134876521977,
+          0.014152705976363256
+        ],
+        "interpretation": "within two points"
+      },
+      "crossed": {
+        "n": 1000,
+        "depth_changed": 499,
+        "recoverable": 136,
+        "interaction": 0.132,
+        "gate_on_loop": {
+          "wins": 151,
+          "losses": 21,
+          "gain": 0.13,
+          "both_correct": 585,
+          "both_wrong": 243,
+          "changed_options": 187,
+          "conditional_harm": 0.034653465346534656
+        },
+        "gate_on_bf16": {
+          "wins": 11,
+          "losses": 13,
+          "gain": -0.002,
+          "both_correct": 811,
+          "both_wrong": 165,
+          "changed_options": 30,
+          "conditional_harm": 0.015776699029126214
+        },
+        "weight_at_b": {
+          "wins": 39,
+          "losses": 257,
+          "gain": -0.218,
+          "both_correct": 567,
+          "both_wrong": 137,
+          "changed_options": 339,
+          "conditional_harm": 0.3118932038834951
+        },
+        "weight_at_t": {
+          "wins": 39,
+          "losses": 125,
+          "gain": -0.086,
+          "both_correct": 697,
+          "both_wrong": 139,
+          "changed_options": 203,
+          "conditional_harm": 0.15206812652068127
+        },
+        "overall": {
+          "wins": 37,
+          "losses": 125,
+          "gain": -0.088,
+          "both_correct": 699,
+          "both_wrong": 139,
+          "changed_options": 203,
+          "conditional_harm": 0.15169902912621358
+        },
+        "refit": {
+          "wins": 6,
+          "losses": 4,
+          "gain": 0.002,
+          "both_correct": 732,
+          "both_wrong": 258,
+          "changed_options": 12,
+          "conditional_harm": 0.005434782608695652
+        },
+        "stopping": {
+          "wins": 29,
+          "losses": 86,
+          "gain": -0.057,
+          "both_correct": 707,
+          "both_wrong": 178,
+          "changed_options": 146,
+          "conditional_harm": 0.10844892812105927
+        },
+        "quantization": {
+          "wins": 36,
+          "losses": 80,
+          "gain": -0.044,
+          "both_correct": 757,
+          "both_wrong": 127,
+          "changed_options": 141,
+          "conditional_harm": 0.0955794504181601
+        }
+      },
+      "arms": {
+        "transfer": {
+          "n": 1000,
+          "correct": 736,
+          "accuracy": 0.736,
+          "harmful": 86,
+          "beneficial": 29,
+          "regret": 0.057,
+          "conditional_harm": 0.10844892812105927,
+          "greedy_valid": 992,
+          "greedy_correct": 733,
+          "changed_options": 146,
+          "depths": [
+            0,
+            6,
+            869,
+            125
+          ],
+          "mean_depth": 3.119,
+          "ms": 89.48433975077933
+        },
+        "refit": {
+          "n": 1000,
+          "correct": 738,
+          "accuracy": 0.738,
+          "harmful": 83,
+          "beneficial": 28,
+          "regret": 0.055,
+          "conditional_harm": 0.10466582597730138,
+          "greedy_valid": 993,
+          "greedy_correct": 735,
+          "changed_options": 142,
+          "depths": [
+            0,
+            38,
+            816,
+            146
+          ],
+          "mean_depth": 3.108,
+          "ms": 89.26052977988729
+        },
+        "d1": {
+          "n": 1000,
+          "correct": 276,
+          "accuracy": 0.276,
+          "harmful": 571,
+          "beneficial": 54,
+          "regret": 0.517,
+          "conditional_harm": 0.7200504413619168,
+          "greedy_valid": 984,
+          "greedy_correct": 272,
+          "changed_options": 718,
+          "depths": [
+            1000,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": null
+        },
+        "d2": {
+          "n": 1000,
+          "correct": 396,
+          "accuracy": 0.396,
+          "harmful": 443,
+          "beneficial": 46,
+          "regret": 0.397,
+          "conditional_harm": 0.5586380832282472,
+          "greedy_valid": 801,
+          "greedy_correct": 347,
+          "changed_options": 568,
+          "depths": [
+            0,
+            1000,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": null
+        },
+        "d3": {
+          "n": 1000,
+          "correct": 712,
+          "accuracy": 0.712,
+          "harmful": 115,
+          "beneficial": 34,
+          "regret": 0.081,
+          "conditional_harm": 0.1450189155107188,
+          "greedy_valid": 987,
+          "greedy_correct": 703,
+          "changed_options": 187,
+          "depths": [
+            0,
+            0,
+            1000,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": null
+        },
+        "d4": {
+          "n": 1000,
+          "correct": 793,
+          "accuracy": 0.793,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 997,
+          "greedy_correct": 792,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            1000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_full": {
+          "n": 1000,
+          "correct": 837,
+          "accuracy": 0.837,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 957,
+          "greedy_correct": 805,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            1000
+          ],
+          "mean_depth": 4,
+          "ms": null
+        },
+        "bf16_native": {
+          "n": 1000,
+          "correct": 824,
+          "accuracy": 0.824,
+          "harmful": 26,
+          "beneficial": 13,
+          "regret": 0.013,
+          "conditional_harm": 0.03106332138590203,
+          "greedy_valid": 973,
+          "greedy_correct": 805,
+          "changed_options": 44,
+          "depths": [
+            0,
+            330,
+            532,
+            138
+          ],
+          "mean_depth": 2.808,
+          "ms": null
+        },
+        "scalar_transfer": {
+          "n": 1000,
+          "correct": 733,
+          "accuracy": 0.733,
+          "harmful": 92,
+          "beneficial": 32,
+          "regret": 0.06,
+          "conditional_harm": 0.11601513240857503,
+          "greedy_valid": 993,
+          "greedy_correct": 728,
+          "changed_options": 156,
+          "depths": [
+            0,
+            6,
+            896,
+            98
+          ],
+          "mean_depth": 3.092,
+          "ms": null
+        },
+        "scalar_refit": {
+          "n": 1000,
+          "correct": 733,
+          "accuracy": 0.733,
+          "harmful": 92,
+          "beneficial": 32,
+          "regret": 0.06,
+          "conditional_harm": 0.11601513240857503,
+          "greedy_valid": 993,
+          "greedy_correct": 728,
+          "changed_options": 156,
+          "depths": [
+            0,
+            6,
+            896,
+            98
+          ],
+          "mean_depth": 3.092,
+          "ms": null
+        },
+        "margin_transfer": {
+          "n": 1000,
+          "correct": 793,
+          "accuracy": 0.793,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 997,
+          "greedy_correct": 792,
+          "changed_options": 0,
+          "depths": [
+            0,
+            23,
+            142,
+            835
+          ],
+          "mean_depth": 3.812,
+          "ms": null
+        },
+        "margin_refit": {
+          "n": 1000,
+          "correct": 793,
+          "accuracy": 0.793,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 997,
+          "greedy_correct": 792,
+          "changed_options": 0,
+          "depths": [
+            0,
+            23,
+            142,
+            835
+          ],
+          "mean_depth": 3.812,
+          "ms": null
+        },
+        "mix": {
+          "n": 1000,
+          "correct": 726,
+          "accuracy": 0.726,
+          "harmful": 95,
+          "beneficial": 28,
+          "regret": 0.067,
+          "conditional_harm": 0.11979823455233292,
+          "greedy_valid": 989,
+          "greedy_correct": 720,
+          "changed_options": 154,
+          "depths": [
+            0,
+            0,
+            851,
+            149
+          ],
+          "mean_depth": 3.149,
+          "ms": null
+        }
+      }
+    }
+  },
+  "secondary": {
+    "all": {
+      "arms": {
+        "transfer": {
+          "n": 600,
+          "correct": 490,
+          "accuracy": 0.8166666666666667,
+          "harmful": 40,
+          "beneficial": 15,
+          "regret": 0.041666666666666664,
+          "conditional_harm": 0.07766990291262135,
+          "greedy_valid": 596,
+          "greedy_correct": 487,
+          "changed_options": 66,
+          "depths": [
+            0,
+            4,
+            545,
+            51
+          ],
+          "mean_depth": 3.078333333333333,
+          "ms": 81.62973800906911
+        },
+        "refit": {
+          "n": 600,
+          "correct": 492,
+          "accuracy": 0.82,
+          "harmful": 36,
+          "beneficial": 13,
+          "regret": 0.03833333333333333,
+          "conditional_harm": 0.06990291262135923,
+          "greedy_valid": 597,
+          "greedy_correct": 489,
+          "changed_options": 59,
+          "depths": [
+            0,
+            22,
+            511,
+            67
+          ],
+          "mean_depth": 3.075,
+          "ms": 81.5974082162332
+        },
+        "d1": {
+          "n": 600,
+          "correct": 188,
+          "accuracy": 0.31333333333333335,
+          "harmful": 347,
+          "beneficial": 20,
+          "regret": 0.545,
+          "conditional_harm": 0.6737864077669903,
+          "greedy_valid": 591,
+          "greedy_correct": 182,
+          "changed_options": 402,
+          "depths": [
+            600,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": 29.511155736011762
+        },
+        "d2": {
+          "n": 600,
+          "correct": 284,
+          "accuracy": 0.47333333333333333,
+          "harmful": 246,
+          "beneficial": 15,
+          "regret": 0.385,
+          "conditional_harm": 0.47766990291262135,
+          "greedy_valid": 508,
+          "greedy_correct": 266,
+          "changed_options": 295,
+          "depths": [
+            0,
+            600,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": 53.881722780060954
+        },
+        "d3": {
+          "n": 600,
+          "correct": 477,
+          "accuracy": 0.795,
+          "harmful": 55,
+          "beneficial": 17,
+          "regret": 0.06333333333333334,
+          "conditional_harm": 0.10679611650485436,
+          "greedy_valid": 595,
+          "greedy_correct": 475,
+          "changed_options": 83,
+          "depths": [
+            0,
+            0,
+            600,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": 78.30210039799567
+        },
+        "d4": {
+          "n": 600,
+          "correct": 515,
+          "accuracy": 0.8583333333333333,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 598,
+          "greedy_correct": 513,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            600
+          ],
+          "mean_depth": 4,
+          "ms": 102.67366631121452
+        },
+        "bf16_full": {
+          "n": 600,
+          "correct": 534,
+          "accuracy": 0.89,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 581,
+          "greedy_correct": 519,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            600
+          ],
+          "mean_depth": 4,
+          "ms": 80.61577764873316
+        },
+        "bf16_native": {
+          "n": 600,
+          "correct": 538,
+          "accuracy": 0.8966666666666666,
+          "harmful": 7,
+          "beneficial": 11,
+          "regret": -0.006666666666666667,
+          "conditional_harm": 0.013108614232209739,
+          "greedy_valid": 589,
+          "greedy_correct": 529,
+          "changed_options": 19,
+          "depths": [
+            0,
+            218,
+            301,
+            81
+          ],
+          "mean_depth": 2.7716666666666665,
+          "ms": 58.10327239567414
+        },
+        "scalar_transfer": {
+          "n": 600,
+          "correct": 487,
+          "accuracy": 0.8116666666666666,
+          "harmful": 43,
+          "beneficial": 15,
+          "regret": 0.04666666666666667,
+          "conditional_harm": 0.08349514563106795,
+          "greedy_valid": 596,
+          "greedy_correct": 484,
+          "changed_options": 69,
+          "depths": [
+            0,
+            4,
+            554,
+            42
+          ],
+          "mean_depth": 3.0633333333333335,
+          "ms": 81.19689130233989
+        },
+        "scalar_refit": {
+          "n": 600,
+          "correct": 487,
+          "accuracy": 0.8116666666666666,
+          "harmful": 43,
+          "beneficial": 15,
+          "regret": 0.04666666666666667,
+          "conditional_harm": 0.08349514563106795,
+          "greedy_valid": 596,
+          "greedy_correct": 484,
+          "changed_options": 69,
+          "depths": [
+            0,
+            4,
+            554,
+            42
+          ],
+          "mean_depth": 3.0633333333333335,
+          "ms": 81.199185186609
+        },
+        "margin_transfer": {
+          "n": 600,
+          "correct": 515,
+          "accuracy": 0.8583333333333333,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 598,
+          "greedy_correct": 513,
+          "changed_options": 0,
+          "depths": [
+            0,
+            25,
+            124,
+            451
+          ],
+          "mean_depth": 3.71,
+          "ms": 98.29381019430002
+        },
+        "margin_refit": {
+          "n": 600,
+          "correct": 515,
+          "accuracy": 0.8583333333333333,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 598,
+          "greedy_correct": 513,
+          "changed_options": 0,
+          "depths": [
+            0,
+            25,
+            124,
+            451
+          ],
+          "mean_depth": 3.71,
+          "ms": 98.30385361836913
+        },
+        "mix": {
+          "n": 600,
+          "correct": 481,
+          "accuracy": 0.8016666666666666,
+          "harmful": 48,
+          "beneficial": 14,
+          "regret": 0.056666666666666664,
+          "conditional_harm": 0.09320388349514563,
+          "greedy_valid": 595,
+          "greedy_correct": 480,
+          "changed_options": 72,
+          "depths": [
+            0,
+            0,
+            510,
+            90
+          ],
+          "mean_depth": 3.15,
+          "ms": 81.93479855515761
+        }
+      },
+      "vs_transfer": {
+        "refit": {
+          "n": 600,
+          "wins": 4,
+          "losses": 2,
+          "gain": 0.0033333333333333335,
+          "gain_ci": [
+            -0.005,
+            0.011666666666666667
+          ],
+          "p": 0.6875,
+          "ratio": 0.9996039458949101,
+          "ratio_ci": [
+            0.9930494783864979,
+            1.0059841489856876
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.020657864681611297,
+            0.026588777065548616
+          ],
+          "interpretation": "uncertain"
+        },
+        "d1": {
+          "n": 600,
+          "wins": 22,
+          "losses": 324,
+          "gain": -0.5033333333333333,
+          "gain_ci": [
+            -0.5483333333333333,
+            -0.4583333333333333
+          ],
+          "p": 4.8723947063797286e-70,
+          "ratio": 0.3615245675875262,
+          "ratio_ci": [
+            0.3538484274078911,
+            0.3693085585194944
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d2": {
+          "n": 600,
+          "wins": 12,
+          "losses": 218,
+          "gain": -0.3433333333333333,
+          "gain_ci": [
+            -0.38333333333333336,
+            -0.3016666666666667
+          ],
+          "p": 4.1891066906281007e-50,
+          "ratio": 0.6600746749190186,
+          "ratio_ci": [
+            0.6490815156289549,
+            0.6710384161270372
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d3": {
+          "n": 600,
+          "wins": 2,
+          "losses": 15,
+          "gain": -0.021666666666666667,
+          "gain_ci": [
+            -0.035,
+            -0.008333333333333333
+          ],
+          "p": 0.002349853515625,
+          "ratio": 0.9592349835705251,
+          "ratio_ci": [
+            0.9445935914069198,
+            0.9737137430619974
+          ],
+          "matched": false,
+          "sparse_interval": [
+            -0.05347751992484376,
+            0.02059506769610096
+          ],
+          "interpretation": "unmatched"
+        },
+        "d4": {
+          "n": 600,
+          "wins": 40,
+          "losses": 15,
+          "gain": 0.041666666666666664,
+          "gain_ci": [
+            0.016666666666666666,
+            0.06666666666666667
+          ],
+          "p": 0.0010158471941252856,
+          "ratio": 1.2577973274863068,
+          "ratio_ci": [
+            1.2393130924999618,
+            1.2756504648532478
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "bf16_full": {
+          "n": 600,
+          "wins": 58,
+          "losses": 14,
+          "gain": 0.07333333333333333,
+          "gain_ci": [
+            0.04666666666666667,
+            0.1
+          ],
+          "p": 1.6464300115968573e-07,
+          "ratio": 0.9875785420232108,
+          "ratio_ci": [
+            0.9242613364304849,
+            1.0580975741452303
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "bf16_native": {
+          "n": 600,
+          "wins": 58,
+          "losses": 10,
+          "gain": 0.08,
+          "gain_ci": [
+            0.05333333333333334,
+            0.10666666666666667
+          ],
+          "p": 2.361627111046021e-09,
+          "ratio": 0.7117905044509494,
+          "ratio_ci": [
+            0.6631300037870047,
+            0.7661184873348494
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "scalar_transfer": {
+          "n": 600,
+          "wins": 0,
+          "losses": 3,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.011666666666666667,
+            0.0
+          ],
+          "p": 0.25,
+          "ratio": 0.9946974384913359,
+          "ratio_ci": [
+            0.9903644141413308,
+            0.9983485862952504
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.023926847236958097,
+            0.014487468798872326
+          ],
+          "interpretation": "gain below two points"
+        },
+        "scalar_refit": {
+          "n": 600,
+          "wins": 0,
+          "losses": 3,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.011666666666666667,
+            0.0
+          ],
+          "p": 0.25,
+          "ratio": 0.9947255395771052,
+          "ratio_ci": [
+            0.9903442900787022,
+            0.9983903169106407
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.023926847236958097,
+            0.014487468798872326
+          ],
+          "interpretation": "gain below two points"
+        },
+        "margin_transfer": {
+          "n": 600,
+          "wins": 40,
+          "losses": 15,
+          "gain": 0.041666666666666664,
+          "gain_ci": [
+            0.016666666666666666,
+            0.06666666666666667
+          ],
+          "p": 0.0010158471941252856,
+          "ratio": 1.2041421740613638,
+          "ratio_ci": [
+            1.1863668242173775,
+            1.2219807375879432
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "margin_refit": {
+          "n": 600,
+          "wins": 40,
+          "losses": 15,
+          "gain": 0.041666666666666664,
+          "gain_ci": [
+            0.016666666666666666,
+            0.06666666666666667
+          ],
+          "p": 0.0010158471941252856,
+          "ratio": 1.2042652103997626,
+          "ratio_ci": [
+            1.186553927865289,
+            1.2220418101345902
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "mix": {
+          "n": 600,
+          "wins": 8,
+          "losses": 17,
+          "gain": -0.015,
+          "gain_ci": [
+            -0.03166666666666667,
+            0.0016666666666666668
+          ],
+          "p": 0.10775214433670044,
+          "ratio": 1.003737125140039,
+          "ratio_ci": [
+            0.9863833585309157,
+            1.0207451436230905
+          ],
+          "matched": true,
+          "sparse_interval": null,
+          "interpretation": "gain below two points"
+        }
+      }
+    },
+    "Easy": {
+      "arms": {
+        "transfer": {
+          "n": 400,
+          "correct": 341,
+          "accuracy": 0.8525,
+          "harmful": 28,
+          "beneficial": 8,
+          "regret": 0.05,
+          "conditional_harm": 0.07756232686980609,
+          "greedy_valid": 397,
+          "greedy_correct": 339,
+          "changed_options": 41,
+          "depths": [
+            0,
+            3,
+            368,
+            29
+          ],
+          "mean_depth": 3.065,
+          "ms": 79.28363300932688
+        },
+        "refit": {
+          "n": 400,
+          "correct": 342,
+          "accuracy": 0.855,
+          "harmful": 25,
+          "beneficial": 6,
+          "regret": 0.0475,
+          "conditional_harm": 0.06925207756232687,
+          "greedy_valid": 398,
+          "greedy_correct": 340,
+          "changed_options": 36,
+          "depths": [
+            0,
+            19,
+            342,
+            39
+          ],
+          "mean_depth": 3.05,
+          "ms": 78.98658898600843
+        },
+        "d1": {
+          "n": 400,
+          "correct": 136,
+          "accuracy": 0.34,
+          "harmful": 234,
+          "beneficial": 9,
+          "regret": 0.5625,
+          "conditional_harm": 0.6481994459833795,
+          "greedy_valid": 393,
+          "greedy_correct": 131,
+          "changed_options": 259,
+          "depths": [
+            400,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": 28.945278161554597
+        },
+        "d2": {
+          "n": 400,
+          "correct": 207,
+          "accuracy": 0.5175,
+          "harmful": 160,
+          "beneficial": 6,
+          "regret": 0.385,
+          "conditional_harm": 0.44321329639889195,
+          "greedy_valid": 342,
+          "greedy_correct": 195,
+          "changed_options": 181,
+          "depths": [
+            0,
+            400,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": 52.74602214893093
+        },
+        "d3": {
+          "n": 400,
+          "correct": 332,
+          "accuracy": 0.83,
+          "harmful": 37,
+          "beneficial": 8,
+          "regret": 0.0725,
+          "conditional_harm": 0.10249307479224377,
+          "greedy_valid": 396,
+          "greedy_correct": 331,
+          "changed_options": 50,
+          "depths": [
+            0,
+            0,
+            400,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": 76.57715714667575
+        },
+        "d4": {
+          "n": 400,
+          "correct": 361,
+          "accuracy": 0.9025,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 399,
+          "greedy_correct": 360,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            400
+          ],
+          "mean_depth": 4,
+          "ms": 100.38744006291381
+        },
+        "bf16_full": {
+          "n": 400,
+          "correct": 369,
+          "accuracy": 0.9225,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 386,
+          "greedy_correct": 357,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            400
+          ],
+          "mean_depth": 4,
+          "ms": 80.09264587730286
+        },
+        "bf16_native": {
+          "n": 400,
+          "correct": 373,
+          "accuracy": 0.9325,
+          "harmful": 2,
+          "beneficial": 6,
+          "regret": -0.01,
+          "conditional_harm": 0.005420054200542005,
+          "greedy_valid": 392,
+          "greedy_correct": 366,
+          "changed_options": 8,
+          "depths": [
+            0,
+            165,
+            176,
+            59
+          ],
+          "mean_depth": 2.735,
+          "ms": 57.02683292911388
+        },
+        "scalar_transfer": {
+          "n": 400,
+          "correct": 339,
+          "accuracy": 0.8475,
+          "harmful": 30,
+          "beneficial": 8,
+          "regret": 0.055,
+          "conditional_harm": 0.08310249307479224,
+          "greedy_valid": 397,
+          "greedy_correct": 337,
+          "changed_options": 43,
+          "depths": [
+            0,
+            3,
+            373,
+            24
+          ],
+          "mean_depth": 3.0525,
+          "ms": 78.95612364663975
+        },
+        "scalar_refit": {
+          "n": 400,
+          "correct": 339,
+          "accuracy": 0.8475,
+          "harmful": 30,
+          "beneficial": 8,
+          "regret": 0.055,
+          "conditional_harm": 0.08310249307479224,
+          "greedy_valid": 397,
+          "greedy_correct": 337,
+          "changed_options": 43,
+          "depths": [
+            0,
+            3,
+            373,
+            24
+          ],
+          "mean_depth": 3.0525,
+          "ms": 78.93994668542291
+        },
+        "margin_transfer": {
+          "n": 400,
+          "correct": 361,
+          "accuracy": 0.9025,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 399,
+          "greedy_correct": 360,
+          "changed_options": 0,
+          "depths": [
+            0,
+            21,
+            94,
+            285
+          ],
+          "mean_depth": 3.66,
+          "ms": 94.90561187980347
+        },
+        "margin_refit": {
+          "n": 400,
+          "correct": 361,
+          "accuracy": 0.9025,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 399,
+          "greedy_correct": 360,
+          "changed_options": 0,
+          "depths": [
+            0,
+            21,
+            94,
+            285
+          ],
+          "mean_depth": 3.66,
+          "ms": 94.91122142673703
+        },
+        "mix": {
+          "n": 400,
+          "correct": 336,
+          "accuracy": 0.84,
+          "harmful": 32,
+          "beneficial": 7,
+          "regret": 0.0625,
+          "conditional_harm": 0.0886426592797784,
+          "greedy_valid": 396,
+          "greedy_correct": 336,
+          "changed_options": 44,
+          "depths": [
+            0,
+            0,
+            340,
+            60
+          ],
+          "mean_depth": 3.15,
+          "ms": 80.13596048098407
+        }
+      },
+      "vs_transfer": {
+        "refit": {
+          "n": 400,
+          "wins": 3,
+          "losses": 2,
+          "gain": 0.0025,
+          "gain_ci": [
+            -0.0075,
+            0.015
+          ],
+          "p": 1.0,
+          "ratio": 0.9962534004555076,
+          "ratio_ci": [
+            0.9870512563790567,
+            1.0052990978730592
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.020150872195962736,
+            0.024143766938848513
+          ],
+          "interpretation": "uncertain"
+        },
+        "d1": {
+          "n": 400,
+          "wins": 11,
+          "losses": 216,
+          "gain": -0.5125,
+          "gain_ci": [
+            -0.5675,
+            -0.4575
+          ],
+          "p": 1.5773908142028352e-50,
+          "ratio": 0.36508516402306507,
+          "ratio_ci": [
+            0.3574514451776604,
+            0.3724906250612921
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d2": {
+          "n": 400,
+          "wins": 7,
+          "losses": 141,
+          "gain": -0.335,
+          "gain_ci": [
+            -0.385,
+            -0.285
+          ],
+          "p": 1.574818612869224e-33,
+          "ratio": 0.6652826081106289,
+          "ratio_ci": [
+            0.6548255850193694,
+            0.6752627660857794
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d3": {
+          "n": 400,
+          "wins": 0,
+          "losses": 9,
+          "gain": -0.0225,
+          "gain_ci": [
+            -0.0375,
+            -0.01
+          ],
+          "p": 0.00390625,
+          "ratio": 0.9658633723011565,
+          "ratio_ci": [
+            0.9521164052553378,
+            0.9790358382089398
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.04541323370736311,
+            0.010895278371854278
+          ],
+          "interpretation": "gain below two points"
+        },
+        "d4": {
+          "n": 400,
+          "wins": 28,
+          "losses": 8,
+          "gain": 0.05,
+          "gain_ci": [
+            0.0225,
+            0.08
+          ],
+          "p": 0.0011932429624721408,
+          "ratio": 1.2661811303614745,
+          "ratio_ci": [
+            1.2491481226435024,
+            1.2825877348668175
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "bf16_full": {
+          "n": 400,
+          "wins": 35,
+          "losses": 7,
+          "gain": 0.07,
+          "gain_ci": [
+            0.04,
+            0.1025
+          ],
+          "p": 1.5097200957825407e-05,
+          "ratio": 1.010204033761682,
+          "ratio_ci": [
+            0.9341038435825944,
+            1.0887175526617467
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "bf16_native": {
+          "n": 400,
+          "wins": 35,
+          "losses": 3,
+          "gain": 0.08,
+          "gain_ci": [
+            0.0525,
+            0.11
+          ],
+          "p": 6.677873898297548e-08,
+          "ratio": 0.7192762334996087,
+          "ratio_ci": [
+            0.6617566352109359,
+            0.780386778404558
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "scalar_transfer": {
+          "n": 400,
+          "wins": 0,
+          "losses": 2,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.0125,
+            0.0
+          ],
+          "p": 0.5,
+          "ratio": 0.9958691428450486,
+          "ratio_ci": [
+            0.9913502476902483,
+            0.9995216384011397
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.020150872195962736,
+            0.010895278371854278
+          ],
+          "interpretation": "gain below two points"
+        },
+        "scalar_refit": {
+          "n": 400,
+          "wins": 0,
+          "losses": 2,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.0125,
+            0.0
+          ],
+          "p": 0.5,
+          "ratio": 0.995665103743877,
+          "ratio_ci": [
+            0.9911272574379828,
+            0.9992784893998033
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.020150872195962736,
+            0.010895278371854278
+          ],
+          "interpretation": "gain below two points"
+        },
+        "margin_transfer": {
+          "n": 400,
+          "wins": 28,
+          "losses": 8,
+          "gain": 0.05,
+          "gain_ci": [
+            0.0225,
+            0.08
+          ],
+          "p": 0.0011932429624721408,
+          "ratio": 1.1970391400787452,
+          "ratio_ci": [
+            1.1784950669860161,
+            1.2150859573342119
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "margin_refit": {
+          "n": 400,
+          "wins": 28,
+          "losses": 8,
+          "gain": 0.05,
+          "gain_ci": [
+            0.0225,
+            0.08
+          ],
+          "p": 0.0011932429624721408,
+          "ratio": 1.1971098929784376,
+          "ratio_ci": [
+            1.1786836589588792,
+            1.2150956389895837
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "mix": {
+          "n": 400,
+          "wins": 5,
+          "losses": 10,
+          "gain": -0.0125,
+          "gain_ci": [
+            -0.0325,
+            0.0075
+          ],
+          "p": 0.3017578125,
+          "ratio": 1.010750358419586,
+          "ratio_ci": [
+            0.9954066057415007,
+            1.0269407114435394
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.048723732251660434,
+            0.031604373746635224
+          ],
+          "interpretation": "uncertain"
+        }
+      }
+    },
+    "Challenge": {
+      "arms": {
+        "transfer": {
+          "n": 200,
+          "correct": 149,
+          "accuracy": 0.745,
+          "harmful": 12,
+          "beneficial": 7,
+          "regret": 0.025,
+          "conditional_harm": 0.07792207792207792,
+          "greedy_valid": 199,
+          "greedy_correct": 148,
+          "changed_options": 25,
+          "depths": [
+            0,
+            1,
+            177,
+            22
+          ],
+          "mean_depth": 3.105,
+          "ms": 86.32194800855359
+        },
+        "refit": {
+          "n": 200,
+          "correct": 150,
+          "accuracy": 0.75,
+          "harmful": 11,
+          "beneficial": 7,
+          "regret": 0.02,
+          "conditional_harm": 0.07142857142857142,
+          "greedy_valid": 199,
+          "greedy_correct": 149,
+          "changed_options": 23,
+          "depths": [
+            0,
+            3,
+            169,
+            28
+          ],
+          "mean_depth": 3.125,
+          "ms": 86.81904667668277
+        },
+        "d1": {
+          "n": 200,
+          "correct": 52,
+          "accuracy": 0.26,
+          "harmful": 113,
+          "beneficial": 11,
+          "regret": 0.51,
+          "conditional_harm": 0.7337662337662337,
+          "greedy_valid": 198,
+          "greedy_correct": 51,
+          "changed_options": 143,
+          "depths": [
+            200,
+            0,
+            0,
+            0
+          ],
+          "mean_depth": 1,
+          "ms": 30.642910884926096
+        },
+        "d2": {
+          "n": 200,
+          "correct": 77,
+          "accuracy": 0.385,
+          "harmful": 86,
+          "beneficial": 9,
+          "regret": 0.385,
+          "conditional_harm": 0.5584415584415584,
+          "greedy_valid": 166,
+          "greedy_correct": 71,
+          "changed_options": 114,
+          "depths": [
+            0,
+            200,
+            0,
+            0
+          ],
+          "mean_depth": 2,
+          "ms": 56.153124042321
+        },
+        "d3": {
+          "n": 200,
+          "correct": 145,
+          "accuracy": 0.725,
+          "harmful": 18,
+          "beneficial": 9,
+          "regret": 0.045,
+          "conditional_harm": 0.11688311688311688,
+          "greedy_valid": 199,
+          "greedy_correct": 144,
+          "changed_options": 33,
+          "depths": [
+            0,
+            0,
+            200,
+            0
+          ],
+          "mean_depth": 3,
+          "ms": 81.75198690063553
+        },
+        "d4": {
+          "n": 200,
+          "correct": 154,
+          "accuracy": 0.77,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 199,
+          "greedy_correct": 153,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            200
+          ],
+          "mean_depth": 4,
+          "ms": 107.24611880781595
+        },
+        "bf16_full": {
+          "n": 200,
+          "correct": 165,
+          "accuracy": 0.825,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 195,
+          "greedy_correct": 162,
+          "changed_options": 0,
+          "depths": [
+            0,
+            0,
+            0,
+            200
+          ],
+          "mean_depth": 4,
+          "ms": 81.66204119159374
+        },
+        "bf16_native": {
+          "n": 200,
+          "correct": 165,
+          "accuracy": 0.825,
+          "harmful": 5,
+          "beneficial": 5,
+          "regret": 0.0,
+          "conditional_harm": 0.030303030303030304,
+          "greedy_valid": 197,
+          "greedy_correct": 163,
+          "changed_options": 11,
+          "depths": [
+            0,
+            53,
+            125,
+            22
+          ],
+          "mean_depth": 2.845,
+          "ms": 60.25615132879466
+        },
+        "scalar_transfer": {
+          "n": 200,
+          "correct": 148,
+          "accuracy": 0.74,
+          "harmful": 13,
+          "beneficial": 7,
+          "regret": 0.03,
+          "conditional_harm": 0.08441558441558442,
+          "greedy_valid": 199,
+          "greedy_correct": 147,
+          "changed_options": 26,
+          "depths": [
+            0,
+            1,
+            181,
+            18
+          ],
+          "mean_depth": 3.085,
+          "ms": 85.67842661374016
+        },
+        "scalar_refit": {
+          "n": 200,
+          "correct": 148,
+          "accuracy": 0.74,
+          "harmful": 13,
+          "beneficial": 7,
+          "regret": 0.03,
+          "conditional_harm": 0.08441558441558442,
+          "greedy_valid": 199,
+          "greedy_correct": 147,
+          "changed_options": 26,
+          "depths": [
+            0,
+            1,
+            181,
+            18
+          ],
+          "mean_depth": 3.085,
+          "ms": 85.7176621889812
+        },
+        "margin_transfer": {
+          "n": 200,
+          "correct": 154,
+          "accuracy": 0.77,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 199,
+          "greedy_correct": 153,
+          "changed_options": 0,
+          "depths": [
+            0,
+            4,
+            30,
+            166
+          ],
+          "mean_depth": 3.81,
+          "ms": 105.07020682329312
+        },
+        "margin_refit": {
+          "n": 200,
+          "correct": 154,
+          "accuracy": 0.77,
+          "harmful": 0,
+          "beneficial": 0,
+          "regret": 0.0,
+          "conditional_harm": 0.0,
+          "greedy_valid": 199,
+          "greedy_correct": 153,
+          "changed_options": 0,
+          "depths": [
+            0,
+            4,
+            30,
+            166
+          ],
+          "mean_depth": 3.81,
+          "ms": 105.08911800163332
+        },
+        "mix": {
+          "n": 200,
+          "correct": 145,
+          "accuracy": 0.725,
+          "harmful": 16,
+          "beneficial": 7,
+          "regret": 0.045,
+          "conditional_harm": 0.1038961038961039,
+          "greedy_valid": 199,
+          "greedy_correct": 144,
+          "changed_options": 28,
+          "depths": [
+            0,
+            0,
+            170,
+            30
+          ],
+          "mean_depth": 3.15,
+          "ms": 85.5324747035047
+        }
+      },
+      "vs_transfer": {
+        "refit": {
+          "n": 200,
+          "wins": 1,
+          "losses": 0,
+          "gain": 0.005,
+          "gain_ci": [
+            0.0,
+            0.015
+          ],
+          "p": 1.0,
+          "ratio": 1.005758659061771,
+          "ratio_ci": [
+            0.9975206533008917,
+            1.0137484578766318
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.02167184965290842,
+            0.03147879731894882
+          ],
+          "interpretation": "uncertain"
+        },
+        "d1": {
+          "n": 200,
+          "wins": 11,
+          "losses": 108,
+          "gain": -0.485,
+          "gain_ci": [
+            -0.565,
+            -0.4
+          ],
+          "p": 3.5244459526876745e-21,
+          "ratio": 0.3549840057118464,
+          "ratio_ci": [
+            0.33921772593189087,
+            0.37162795222716527
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d2": {
+          "n": 200,
+          "wins": 5,
+          "losses": 77,
+          "gain": -0.36,
+          "gain_ci": [
+            -0.435,
+            -0.29
+          ],
+          "p": 1.2046380153120002e-17,
+          "ratio": 0.6505080728340007,
+          "ratio_ci": [
+            0.6275412156910131,
+            0.673919875586755
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "d3": {
+          "n": 200,
+          "wins": 2,
+          "losses": 6,
+          "gain": -0.02,
+          "gain_ci": [
+            -0.05,
+            0.005
+          ],
+          "p": 0.2890625,
+          "ratio": 0.9470591059012567,
+          "ratio_ci": [
+            0.9162255137911313,
+            0.97802567480737
+          ],
+          "matched": false,
+          "sparse_interval": [
+            -0.06960609235980504,
+            0.03999464634459432
+          ],
+          "interpretation": "unmatched"
+        },
+        "d4": {
+          "n": 200,
+          "wins": 12,
+          "losses": 7,
+          "gain": 0.025,
+          "gain_ci": [
+            -0.015,
+            0.07
+          ],
+          "p": 0.359283447265625,
+          "ratio": 1.2423968791481512,
+          "ratio_ci": [
+            1.2038407538697147,
+            1.2807703717658865
+          ],
+          "matched": false,
+          "sparse_interval": [
+            -0.07645115283144549,
+            0.1090087509015148
+          ],
+          "interpretation": "unmatched"
+        },
+        "bf16_full": {
+          "n": 200,
+          "wins": 23,
+          "losses": 7,
+          "gain": 0.08,
+          "gain_ci": [
+            0.03,
+            0.1301249999999982
+          ],
+          "p": 0.005222879350185394,
+          "ratio": 0.946017126299118,
+          "ratio_ci": [
+            0.8318034067124984,
+            1.084516164292147
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "bf16_native": {
+          "n": 200,
+          "wins": 23,
+          "losses": 7,
+          "gain": 0.08,
+          "gain_ci": [
+            0.03,
+            0.135
+          ],
+          "p": 0.005222879350185394,
+          "ratio": 0.6980397537231656,
+          "ratio_ci": [
+            0.6068583714729866,
+            0.8084764635064905
+          ],
+          "matched": false,
+          "sparse_interval": null,
+          "interpretation": "unmatched"
+        },
+        "scalar_transfer": {
+          "n": 200,
+          "wins": 0,
+          "losses": 1,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.015,
+            0.0
+          ],
+          "p": 1.0,
+          "ratio": 0.9925451011051133,
+          "ratio_ci": [
+            0.9832258121442278,
+            0.9994413003097203
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.03147879731894882,
+            0.02167184965290842
+          ],
+          "interpretation": "uncertain"
+        },
+        "scalar_refit": {
+          "n": 200,
+          "wins": 0,
+          "losses": 1,
+          "gain": -0.005,
+          "gain_ci": [
+            -0.015,
+            0.0
+          ],
+          "p": 1.0,
+          "ratio": 0.992999627168834,
+          "ratio_ci": [
+            0.9835938541054883,
+            0.9999545947195798
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.03147879731894882,
+            0.02167184965290842
+          ],
+          "interpretation": "uncertain"
+        },
+        "margin_transfer": {
+          "n": 200,
+          "wins": 12,
+          "losses": 7,
+          "gain": 0.025,
+          "gain_ci": [
+            -0.015,
+            0.07
+          ],
+          "p": 0.359283447265625,
+          "ratio": 1.2171899412288723,
+          "ratio_ci": [
+            1.1806579187351376,
+            1.2574706169119565
+          ],
+          "matched": false,
+          "sparse_interval": [
+            -0.07645115283144549,
+            0.1090087509015148
+          ],
+          "interpretation": "unmatched"
+        },
+        "margin_refit": {
+          "n": 200,
+          "wins": 12,
+          "losses": 7,
+          "gain": 0.025,
+          "gain_ci": [
+            -0.015,
+            0.07
+          ],
+          "p": 0.359283447265625,
+          "ratio": 1.2174090185177482,
+          "ratio_ci": [
+            1.1808763314619588,
+            1.2575832927438364
+          ],
+          "matched": false,
+          "sparse_interval": [
+            -0.07645115283144549,
+            0.1090087509015148
+          ],
+          "interpretation": "unmatched"
+        },
+        "mix": {
+          "n": 200,
+          "wins": 3,
+          "losses": 7,
+          "gain": -0.02,
+          "gain_ci": [
+            -0.05,
+            0.01
+          ],
+          "p": 0.34375,
+          "ratio": 0.9908543154636564,
+          "ratio_ci": [
+            0.9541859745677584,
+            1.0276795824243758
+          ],
+          "matched": true,
+          "sparse_interval": [
+            -0.07645115283144549,
+            0.047882113483401934
+          ],
+          "interpretation": "uncertain"
+        }
+      }
+    }
+  }
+}
