@@ -1,0 +1,7 @@
+{
+  "wall_s": 1800,
+  "cpu_s": 1800,
+  "prior_wall_s": 264.35148250090424,
+  "prior_cpu_s": 113.31016,
+  "offline_cpu_reserve_s": 3600
+}
