@@ -1,0 +1,20 @@
+{
+  "n": 150,
+  "scores": {
+    "bf16": {
+      "full": 142,
+      "rotated": 142,
+      "valid": 145,
+      "depth_changes": 15,
+      "option_changes": 12
+    },
+    "loop": {
+      "full": 134,
+      "rotated": 130,
+      "valid": 148,
+      "depth_changes": 83,
+      "option_changes": 17
+    }
+  },
+  "go": false
+}
