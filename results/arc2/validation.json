@@ -1,0 +1,1338 @@
+{
+  "bf16": {
+    "all": {
+      "g1038": {
+        "n": 600,
+        "correct": 533,
+        "accuracy": 0.8883333333333333,
+        "harmful": 17,
+        "beneficial": 8,
+        "regret": 0.015,
+        "conditional_harm": 0.03136531365313653,
+        "greedy_valid": 586,
+        "greedy_correct": 524,
+        "changed_options": 30,
+        "depths": [
+          0,
+          378,
+          108,
+          114
+        ],
+        "mean_depth": 2.56,
+        "ms": 56.027568483987125
+      },
+      "g1292": {
+        "n": 600,
+        "correct": 539,
+        "accuracy": 0.8983333333333333,
+        "harmful": 10,
+        "beneficial": 7,
+        "regret": 0.005,
+        "conditional_harm": 0.01845018450184502,
+        "greedy_valid": 584,
+        "greedy_correct": 528,
+        "changed_options": 22,
+        "depths": [
+          0,
+          309,
+          159,
+          132
+        ],
+        "mean_depth": 2.705,
+        "ms": 58.94143266530591
+      },
+      "g1343": {
+        "n": 600,
+        "correct": 540,
+        "accuracy": 0.9,
+        "harmful": 9,
+        "beneficial": 7,
+        "regret": 0.0033333333333333335,
+        "conditional_harm": 0.016605166051660517,
+        "greedy_valid": 584,
+        "greedy_correct": 529,
+        "changed_options": 21,
+        "depths": [
+          0,
+          292,
+          170,
+          138
+        ],
+        "mean_depth": 2.743333333333333,
+        "ms": 59.692250854132
+      },
+      "g1589": {
+        "n": 600,
+        "correct": 541,
+        "accuracy": 0.9016666666666666,
+        "harmful": 9,
+        "beneficial": 8,
+        "regret": 0.0016666666666666668,
+        "conditional_harm": 0.016605166051660517,
+        "greedy_valid": 588,
+        "greedy_correct": 532,
+        "changed_options": 23,
+        "depths": [
+          0,
+          222,
+          310,
+          68
+        ],
+        "mean_depth": 2.743333333333333,
+        "ms": 59.6972623100252
+      },
+      "g1890": {
+        "n": 600,
+        "correct": 541,
+        "accuracy": 0.9016666666666666,
+        "harmful": 10,
+        "beneficial": 9,
+        "regret": 0.0016666666666666668,
+        "conditional_harm": 0.01845018450184502,
+        "greedy_valid": 587,
+        "greedy_correct": 531,
+        "changed_options": 25,
+        "depths": [
+          0,
+          154,
+          420,
+          26
+        ],
+        "mean_depth": 2.7866666666666666,
+        "ms": 60.51522459883321
+      },
+      "margin": {
+        "n": 600,
+        "correct": 540,
+        "accuracy": 0.9,
+        "harmful": 3,
+        "beneficial": 1,
+        "regret": 0.0033333333333333335,
+        "conditional_harm": 0.005535055350553505,
+        "greedy_valid": 582,
+        "greedy_correct": 527,
+        "changed_options": 4,
+        "depths": [
+          59,
+          280,
+          15,
+          246
+        ],
+        "mean_depth": 2.7466666666666666,
+        "ms": 60.614667468422944
+      },
+      "scalar": {
+        "n": 600,
+        "correct": 540,
+        "accuracy": 0.9,
+        "harmful": 11,
+        "beneficial": 9,
+        "regret": 0.0033333333333333335,
+        "conditional_harm": 0.02029520295202952,
+        "greedy_valid": 587,
+        "greedy_correct": 530,
+        "changed_options": 26,
+        "depths": [
+          4,
+          227,
+          322,
+          47
+        ],
+        "mean_depth": 2.6866666666666665,
+        "ms": 58.451755388086895
+      },
+      "full": {
+        "n": 600,
+        "correct": 542,
+        "accuracy": 0.9033333333333333,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 577,
+        "greedy_correct": 524,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          600
+        ],
+        "mean_depth": 4,
+        "ms": 83.47150456999468
+      }
+    },
+    "Easy": {
+      "g1038": {
+        "n": 400,
+        "correct": 374,
+        "accuracy": 0.935,
+        "harmful": 7,
+        "beneficial": 6,
+        "regret": 0.0025,
+        "conditional_harm": 0.018666666666666668,
+        "greedy_valid": 392,
+        "greedy_correct": 367,
+        "changed_options": 16,
+        "depths": [
+          0,
+          279,
+          53,
+          68
+        ],
+        "mean_depth": 2.4725,
+        "ms": 54.08759202124202
+      },
+      "g1292": {
+        "n": 400,
+        "correct": 377,
+        "accuracy": 0.9425,
+        "harmful": 3,
+        "beneficial": 5,
+        "regret": -0.005,
+        "conditional_harm": 0.008,
+        "greedy_valid": 391,
+        "greedy_correct": 369,
+        "changed_options": 11,
+        "depths": [
+          0,
+          233,
+          84,
+          83
+        ],
+        "mean_depth": 2.625,
+        "ms": 57.094733388803434
+      },
+      "g1343": {
+        "n": 400,
+        "correct": 377,
+        "accuracy": 0.9425,
+        "harmful": 3,
+        "beneficial": 5,
+        "regret": -0.005,
+        "conditional_harm": 0.008,
+        "greedy_valid": 391,
+        "greedy_correct": 369,
+        "changed_options": 11,
+        "depths": [
+          0,
+          223,
+          90,
+          87
+        ],
+        "mean_depth": 2.66,
+        "ms": 57.927714139805175
+      },
+      "g1589": {
+        "n": 400,
+        "correct": 379,
+        "accuracy": 0.9475,
+        "harmful": 2,
+        "beneficial": 6,
+        "regret": -0.01,
+        "conditional_harm": 0.005333333333333333,
+        "greedy_valid": 393,
+        "greedy_correct": 372,
+        "changed_options": 11,
+        "depths": [
+          0,
+          164,
+          190,
+          46
+        ],
+        "mean_depth": 2.705,
+        "ms": 58.771078091231175
+      },
+      "g1890": {
+        "n": 400,
+        "correct": 379,
+        "accuracy": 0.9475,
+        "harmful": 2,
+        "beneficial": 6,
+        "regret": -0.01,
+        "conditional_harm": 0.005333333333333333,
+        "greedy_valid": 391,
+        "greedy_correct": 370,
+        "changed_options": 11,
+        "depths": [
+          0,
+          110,
+          275,
+          15
+        ],
+        "mean_depth": 2.7625,
+        "ms": 59.87707092019264
+      },
+      "margin": {
+        "n": 400,
+        "correct": 373,
+        "accuracy": 0.9325,
+        "harmful": 3,
+        "beneficial": 1,
+        "regret": 0.005,
+        "conditional_harm": 0.008,
+        "greedy_valid": 390,
+        "greedy_correct": 364,
+        "changed_options": 4,
+        "depths": [
+          54,
+          197,
+          5,
+          144
+        ],
+        "mean_depth": 2.5975,
+        "ms": 57.442438297730405
+      },
+      "scalar": {
+        "n": 400,
+        "correct": 379,
+        "accuracy": 0.9475,
+        "harmful": 2,
+        "beneficial": 6,
+        "regret": -0.01,
+        "conditional_harm": 0.005333333333333333,
+        "greedy_valid": 392,
+        "greedy_correct": 371,
+        "changed_options": 11,
+        "depths": [
+          4,
+          168,
+          198,
+          30
+        ],
+        "mean_depth": 2.635,
+        "ms": 57.194614539985196
+      },
+      "full": {
+        "n": 400,
+        "correct": 375,
+        "accuracy": 0.9375,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 385,
+        "greedy_correct": 361,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "mean_depth": 4,
+        "ms": 83.01787152537145
+      }
+    },
+    "Challenge": {
+      "g1038": {
+        "n": 200,
+        "correct": 159,
+        "accuracy": 0.795,
+        "harmful": 10,
+        "beneficial": 2,
+        "regret": 0.04,
+        "conditional_harm": 0.059880239520958084,
+        "greedy_valid": 194,
+        "greedy_correct": 157,
+        "changed_options": 14,
+        "depths": [
+          0,
+          99,
+          55,
+          46
+        ],
+        "mean_depth": 2.735,
+        "ms": 59.90752140947734
+      },
+      "g1292": {
+        "n": 200,
+        "correct": 162,
+        "accuracy": 0.81,
+        "harmful": 7,
+        "beneficial": 2,
+        "regret": 0.025,
+        "conditional_harm": 0.041916167664670656,
+        "greedy_valid": 193,
+        "greedy_correct": 159,
+        "changed_options": 11,
+        "depths": [
+          0,
+          76,
+          75,
+          49
+        ],
+        "mean_depth": 2.865,
+        "ms": 62.634831218310865
+      },
+      "g1343": {
+        "n": 200,
+        "correct": 163,
+        "accuracy": 0.815,
+        "harmful": 6,
+        "beneficial": 2,
+        "regret": 0.02,
+        "conditional_harm": 0.03592814371257485,
+        "greedy_valid": 193,
+        "greedy_correct": 160,
+        "changed_options": 10,
+        "depths": [
+          0,
+          69,
+          80,
+          51
+        ],
+        "mean_depth": 2.91,
+        "ms": 63.221324282785645
+      },
+      "g1589": {
+        "n": 200,
+        "correct": 162,
+        "accuracy": 0.81,
+        "harmful": 7,
+        "beneficial": 2,
+        "regret": 0.025,
+        "conditional_harm": 0.041916167664670656,
+        "greedy_valid": 195,
+        "greedy_correct": 160,
+        "changed_options": 12,
+        "depths": [
+          0,
+          58,
+          120,
+          22
+        ],
+        "mean_depth": 2.82,
+        "ms": 61.549630747613264
+      },
+      "g1890": {
+        "n": 200,
+        "correct": 162,
+        "accuracy": 0.81,
+        "harmful": 8,
+        "beneficial": 3,
+        "regret": 0.025,
+        "conditional_harm": 0.04790419161676647,
+        "greedy_valid": 196,
+        "greedy_correct": 161,
+        "changed_options": 14,
+        "depths": [
+          0,
+          44,
+          145,
+          11
+        ],
+        "mean_depth": 2.835,
+        "ms": 61.79153195611434
+      },
+      "margin": {
+        "n": 200,
+        "correct": 167,
+        "accuracy": 0.835,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 192,
+        "greedy_correct": 163,
+        "changed_options": 0,
+        "depths": [
+          5,
+          83,
+          10,
+          102
+        ],
+        "mean_depth": 3.045,
+        "ms": 66.95912580980803
+      },
+      "scalar": {
+        "n": 200,
+        "correct": 161,
+        "accuracy": 0.805,
+        "harmful": 9,
+        "beneficial": 3,
+        "regret": 0.03,
+        "conditional_harm": 0.05389221556886228,
+        "greedy_valid": 195,
+        "greedy_correct": 159,
+        "changed_options": 15,
+        "depths": [
+          0,
+          59,
+          124,
+          17
+        ],
+        "mean_depth": 2.79,
+        "ms": 60.96603708429029
+      },
+      "full": {
+        "n": 200,
+        "correct": 167,
+        "accuracy": 0.835,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 192,
+        "greedy_correct": 163,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          200
+        ],
+        "mean_depth": 4,
+        "ms": 84.37877065924113
+      }
+    }
+  },
+  "loop": {
+    "all": {
+      "g1561": {
+        "n": 600,
+        "correct": 444,
+        "accuracy": 0.74,
+        "harmful": 85,
+        "beneficial": 11,
+        "regret": 0.12333333333333334,
+        "conditional_harm": 0.1640926640926641,
+        "greedy_valid": 591,
+        "greedy_correct": 440,
+        "changed_options": 114,
+        "depths": [
+          0,
+          259,
+          67,
+          274
+        ],
+        "mean_depth": 3.025,
+        "ms": 82.3214872389993
+      },
+      "g1805": {
+        "n": 600,
+        "correct": 467,
+        "accuracy": 0.7783333333333333,
+        "harmful": 59,
+        "beneficial": 8,
+        "regret": 0.085,
+        "conditional_harm": 0.1138996138996139,
+        "greedy_valid": 595,
+        "greedy_correct": 464,
+        "changed_options": 80,
+        "depths": [
+          0,
+          181,
+          204,
+          215
+        ],
+        "mean_depth": 3.0566666666666666,
+        "ms": 83.18831433323794
+      },
+      "g2054": {
+        "n": 600,
+        "correct": 482,
+        "accuracy": 0.8033333333333333,
+        "harmful": 44,
+        "beneficial": 8,
+        "regret": 0.06,
+        "conditional_harm": 0.08494208494208494,
+        "greedy_valid": 598,
+        "greedy_correct": 481,
+        "changed_options": 62,
+        "depths": [
+          0,
+          121,
+          307,
+          172
+        ],
+        "mean_depth": 3.085,
+        "ms": 83.75708593472761
+      },
+      "g2253": {
+        "n": 600,
+        "correct": 492,
+        "accuracy": 0.82,
+        "harmful": 36,
+        "beneficial": 10,
+        "regret": 0.043333333333333335,
+        "conditional_harm": 0.0694980694980695,
+        "greedy_valid": 598,
+        "greedy_correct": 493,
+        "changed_options": 54,
+        "depths": [
+          0,
+          67,
+          417,
+          116
+        ],
+        "mean_depth": 3.0816666666666666,
+        "ms": 83.67036810702605
+      },
+      "g2454": {
+        "n": 600,
+        "correct": 498,
+        "accuracy": 0.83,
+        "harmful": 31,
+        "beneficial": 11,
+        "regret": 0.03333333333333333,
+        "conditional_harm": 0.059845559845559844,
+        "greedy_valid": 599,
+        "greedy_correct": 500,
+        "changed_options": 53,
+        "depths": [
+          0,
+          19,
+          509,
+          72
+        ],
+        "mean_depth": 3.0883333333333334,
+        "ms": 83.31107608799357
+      },
+      "margin": {
+        "n": 600,
+        "correct": 518,
+        "accuracy": 0.8633333333333333,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 600,
+        "greedy_correct": 519,
+        "changed_options": 0,
+        "depths": [
+          0,
+          19,
+          146,
+          435
+        ],
+        "mean_depth": 3.6933333333333334,
+        "ms": 99.47133409460851
+      },
+      "scalar": {
+        "n": 600,
+        "correct": 493,
+        "accuracy": 0.8216666666666667,
+        "harmful": 36,
+        "beneficial": 11,
+        "regret": 0.041666666666666664,
+        "conditional_harm": 0.0694980694980695,
+        "greedy_valid": 597,
+        "greedy_correct": 494,
+        "changed_options": 59,
+        "depths": [
+          0,
+          5,
+          555,
+          40
+        ],
+        "mean_depth": 3.058333333333333,
+        "ms": 82.26287291113597
+      },
+      "transfer_native": {
+        "n": 600,
+        "correct": 497,
+        "accuracy": 0.8283333333333334,
+        "harmful": 32,
+        "beneficial": 11,
+        "regret": 0.035,
+        "conditional_harm": 0.06177606177606178,
+        "greedy_valid": 597,
+        "greedy_correct": 498,
+        "changed_options": 54,
+        "depths": [
+          0,
+          5,
+          532,
+          63
+        ],
+        "mean_depth": 3.0966666666666667,
+        "ms": 83.4575878555188
+      },
+      "transfer_scalar": {
+        "n": 600,
+        "correct": 495,
+        "accuracy": 0.825,
+        "harmful": 34,
+        "beneficial": 11,
+        "regret": 0.03833333333333333,
+        "conditional_harm": 0.06563706563706563,
+        "greedy_valid": 597,
+        "greedy_correct": 496,
+        "changed_options": 56,
+        "depths": [
+          0,
+          5,
+          547,
+          48
+        ],
+        "mean_depth": 3.0716666666666668,
+        "ms": 82.90245744685915
+      },
+      "transfer_margin": {
+        "n": 600,
+        "correct": 518,
+        "accuracy": 0.8633333333333333,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 600,
+        "greedy_correct": 519,
+        "changed_options": 0,
+        "depths": [
+          0,
+          9,
+          120,
+          471
+        ],
+        "mean_depth": 3.77,
+        "ms": 101.40267701834091
+      },
+      "d1": {
+        "n": 600,
+        "correct": 160,
+        "accuracy": 0.26666666666666666,
+        "harmful": 375,
+        "beneficial": 17,
+        "regret": 0.5966666666666667,
+        "conditional_harm": 0.7239382239382239,
+        "greedy_valid": 589,
+        "greedy_correct": 157,
+        "changed_options": 436,
+        "depths": [
+          600,
+          0,
+          0,
+          0
+        ],
+        "mean_depth": 1,
+        "ms": 30.45420849889827
+      },
+      "d2": {
+        "n": 600,
+        "correct": 257,
+        "accuracy": 0.42833333333333334,
+        "harmful": 282,
+        "beneficial": 21,
+        "regret": 0.435,
+        "conditional_harm": 0.5444015444015444,
+        "greedy_valid": 506,
+        "greedy_correct": 230,
+        "changed_options": 339,
+        "depths": [
+          0,
+          600,
+          0,
+          0
+        ],
+        "mean_depth": 2,
+        "ms": 54.94135920588936
+      },
+      "d3": {
+        "n": 600,
+        "correct": 480,
+        "accuracy": 0.8,
+        "harmful": 49,
+        "beneficial": 11,
+        "regret": 0.06333333333333334,
+        "conditional_harm": 0.0945945945945946,
+        "greedy_valid": 594,
+        "greedy_correct": 480,
+        "changed_options": 77,
+        "depths": [
+          0,
+          0,
+          600,
+          0
+        ],
+        "mean_depth": 3,
+        "ms": 79.77925111384441
+      },
+      "d4": {
+        "n": 600,
+        "correct": 518,
+        "accuracy": 0.8633333333333333,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 600,
+        "greedy_correct": 519,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          600
+        ],
+        "mean_depth": 4,
+        "ms": 104.4239925640674
+      }
+    },
+    "Easy": {
+      "g1561": {
+        "n": 400,
+        "correct": 310,
+        "accuracy": 0.775,
+        "harmful": 56,
+        "beneficial": 5,
+        "regret": 0.1275,
+        "conditional_harm": 0.15512465373961218,
+        "greedy_valid": 394,
+        "greedy_correct": 307,
+        "changed_options": 69,
+        "depths": [
+          0,
+          178,
+          48,
+          174
+        ],
+        "mean_depth": 2.99,
+        "ms": 79.46232022892218
+      },
+      "g1805": {
+        "n": 400,
+        "correct": 331,
+        "accuracy": 0.8275,
+        "harmful": 35,
+        "beneficial": 5,
+        "regret": 0.075,
+        "conditional_harm": 0.09695290858725762,
+        "greedy_valid": 397,
+        "greedy_correct": 329,
+        "changed_options": 46,
+        "depths": [
+          0,
+          127,
+          140,
+          133
+        ],
+        "mean_depth": 3.015,
+        "ms": 80.0359690674668
+      },
+      "g2054": {
+        "n": 400,
+        "correct": 338,
+        "accuracy": 0.845,
+        "harmful": 27,
+        "beneficial": 4,
+        "regret": 0.0575,
+        "conditional_harm": 0.07479224376731301,
+        "greedy_valid": 398,
+        "greedy_correct": 336,
+        "changed_options": 34,
+        "depths": [
+          0,
+          84,
+          211,
+          105
+        ],
+        "mean_depth": 3.0525,
+        "ms": 80.87414681409427
+      },
+      "g2253": {
+        "n": 400,
+        "correct": 345,
+        "accuracy": 0.8625,
+        "harmful": 22,
+        "beneficial": 6,
+        "regret": 0.04,
+        "conditional_harm": 0.060941828254847646,
+        "greedy_valid": 398,
+        "greedy_correct": 344,
+        "changed_options": 31,
+        "depths": [
+          0,
+          52,
+          279,
+          69
+        ],
+        "mean_depth": 3.0425,
+        "ms": 80.48359167056333
+      },
+      "g2454": {
+        "n": 400,
+        "correct": 353,
+        "accuracy": 0.8825,
+        "harmful": 15,
+        "beneficial": 7,
+        "regret": 0.02,
+        "conditional_harm": 0.04155124653739612,
+        "greedy_valid": 399,
+        "greedy_correct": 353,
+        "changed_options": 27,
+        "depths": [
+          0,
+          10,
+          349,
+          41
+        ],
+        "mean_depth": 3.0775,
+        "ms": 80.82357998515363
+      },
+      "margin": {
+        "n": 400,
+        "correct": 361,
+        "accuracy": 0.9025,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 400,
+        "greedy_correct": 362,
+        "changed_options": 0,
+        "depths": [
+          0,
+          14,
+          109,
+          277
+        ],
+        "mean_depth": 3.6575,
+        "ms": 96.10859562082624
+      },
+      "scalar": {
+        "n": 400,
+        "correct": 350,
+        "accuracy": 0.875,
+        "harmful": 17,
+        "beneficial": 6,
+        "regret": 0.0275,
+        "conditional_harm": 0.04709141274238227,
+        "greedy_valid": 399,
+        "greedy_correct": 350,
+        "changed_options": 28,
+        "depths": [
+          0,
+          2,
+          378,
+          20
+        ],
+        "mean_depth": 3.045,
+        "ms": 79.64989104097185
+      },
+      "transfer_native": {
+        "n": 400,
+        "correct": 352,
+        "accuracy": 0.88,
+        "harmful": 15,
+        "beneficial": 6,
+        "regret": 0.0225,
+        "conditional_harm": 0.04155124653739612,
+        "greedy_valid": 399,
+        "greedy_correct": 352,
+        "changed_options": 26,
+        "depths": [
+          0,
+          2,
+          363,
+          35
+        ],
+        "mean_depth": 3.0825,
+        "ms": 80.67418665377772
+      },
+      "transfer_scalar": {
+        "n": 400,
+        "correct": 351,
+        "accuracy": 0.8775,
+        "harmful": 16,
+        "beneficial": 6,
+        "regret": 0.025,
+        "conditional_harm": 0.0443213296398892,
+        "greedy_valid": 399,
+        "greedy_correct": 351,
+        "changed_options": 27,
+        "depths": [
+          0,
+          2,
+          374,
+          24
+        ],
+        "mean_depth": 3.055,
+        "ms": 80.12542091448267
+      },
+      "transfer_margin": {
+        "n": 400,
+        "correct": 361,
+        "accuracy": 0.9025,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 400,
+        "greedy_correct": 362,
+        "changed_options": 0,
+        "depths": [
+          0,
+          6,
+          91,
+          303
+        ],
+        "mean_depth": 3.7425,
+        "ms": 98.20103798148921
+      },
+      "d1": {
+        "n": 400,
+        "correct": 104,
+        "accuracy": 0.26,
+        "harmful": 262,
+        "beneficial": 5,
+        "regret": 0.6425,
+        "conditional_harm": 0.7257617728531855,
+        "greedy_valid": 392,
+        "greedy_correct": 102,
+        "changed_options": 288,
+        "depths": [
+          400,
+          0,
+          0,
+          0
+        ],
+        "mean_depth": 1,
+        "ms": 29.717512197530596
+      },
+      "d2": {
+        "n": 400,
+        "correct": 182,
+        "accuracy": 0.455,
+        "harmful": 189,
+        "beneficial": 10,
+        "regret": 0.4475,
+        "conditional_harm": 0.5235457063711911,
+        "greedy_valid": 347,
+        "greedy_correct": 164,
+        "changed_options": 216,
+        "depths": [
+          0,
+          400,
+          0,
+          0
+        ],
+        "mean_depth": 2,
+        "ms": 53.5637640193454
+      },
+      "d3": {
+        "n": 400,
+        "correct": 342,
+        "accuracy": 0.855,
+        "harmful": 25,
+        "beneficial": 6,
+        "regret": 0.0475,
+        "conditional_harm": 0.06925207756232687,
+        "greedy_valid": 397,
+        "greedy_correct": 342,
+        "changed_options": 38,
+        "depths": [
+          0,
+          0,
+          400,
+          0
+        ],
+        "mean_depth": 3,
+        "ms": 77.60807075508637
+      },
+      "d4": {
+        "n": 400,
+        "correct": 361,
+        "accuracy": 0.9025,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 400,
+        "greedy_correct": 362,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "mean_depth": 4,
+        "ms": 101.72075892725843
+      }
+    },
+    "Challenge": {
+      "g1561": {
+        "n": 200,
+        "correct": 134,
+        "accuracy": 0.67,
+        "harmful": 29,
+        "beneficial": 6,
+        "regret": 0.115,
+        "conditional_harm": 0.18471337579617833,
+        "greedy_valid": 197,
+        "greedy_correct": 133,
+        "changed_options": 45,
+        "depths": [
+          0,
+          81,
+          19,
+          100
+        ],
+        "mean_depth": 3.095,
+        "ms": 88.03982125915354
+      },
+      "g1805": {
+        "n": 200,
+        "correct": 136,
+        "accuracy": 0.68,
+        "harmful": 24,
+        "beneficial": 3,
+        "regret": 0.105,
+        "conditional_harm": 0.15286624203821655,
+        "greedy_valid": 198,
+        "greedy_correct": 135,
+        "changed_options": 34,
+        "depths": [
+          0,
+          54,
+          64,
+          82
+        ],
+        "mean_depth": 3.14,
+        "ms": 89.49300486478023
+      },
+      "g2054": {
+        "n": 200,
+        "correct": 144,
+        "accuracy": 0.72,
+        "harmful": 17,
+        "beneficial": 4,
+        "regret": 0.065,
+        "conditional_harm": 0.10828025477707007,
+        "greedy_valid": 200,
+        "greedy_correct": 145,
+        "changed_options": 28,
+        "depths": [
+          0,
+          37,
+          96,
+          67
+        ],
+        "mean_depth": 3.15,
+        "ms": 89.52296417599428
+      },
+      "g2253": {
+        "n": 200,
+        "correct": 147,
+        "accuracy": 0.735,
+        "harmful": 14,
+        "beneficial": 4,
+        "regret": 0.05,
+        "conditional_harm": 0.08917197452229299,
+        "greedy_valid": 200,
+        "greedy_correct": 149,
+        "changed_options": 23,
+        "depths": [
+          0,
+          15,
+          138,
+          47
+        ],
+        "mean_depth": 3.16,
+        "ms": 90.04392097995151
+      },
+      "g2454": {
+        "n": 200,
+        "correct": 145,
+        "accuracy": 0.725,
+        "harmful": 16,
+        "beneficial": 4,
+        "regret": 0.06,
+        "conditional_harm": 0.10191082802547771,
+        "greedy_valid": 200,
+        "greedy_correct": 147,
+        "changed_options": 26,
+        "depths": [
+          0,
+          9,
+          160,
+          31
+        ],
+        "mean_depth": 3.11,
+        "ms": 88.28606829367345
+      },
+      "margin": {
+        "n": 200,
+        "correct": 157,
+        "accuracy": 0.785,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 200,
+        "greedy_correct": 157,
+        "changed_options": 0,
+        "depths": [
+          0,
+          5,
+          37,
+          158
+        ],
+        "mean_depth": 3.765,
+        "ms": 106.19681104217307
+      },
+      "scalar": {
+        "n": 200,
+        "correct": 143,
+        "accuracy": 0.715,
+        "harmful": 19,
+        "beneficial": 5,
+        "regret": 0.07,
+        "conditional_harm": 0.12101910828025478,
+        "greedy_valid": 198,
+        "greedy_correct": 144,
+        "changed_options": 31,
+        "depths": [
+          0,
+          3,
+          177,
+          20
+        ],
+        "mean_depth": 3.085,
+        "ms": 87.48883665146423
+      },
+      "transfer_native": {
+        "n": 200,
+        "correct": 145,
+        "accuracy": 0.725,
+        "harmful": 17,
+        "beneficial": 5,
+        "regret": 0.06,
+        "conditional_harm": 0.10828025477707007,
+        "greedy_valid": 198,
+        "greedy_correct": 146,
+        "changed_options": 28,
+        "depths": [
+          0,
+          3,
+          169,
+          28
+        ],
+        "mean_depth": 3.125,
+        "ms": 89.02439025900094
+      },
+      "transfer_scalar": {
+        "n": 200,
+        "correct": 144,
+        "accuracy": 0.72,
+        "harmful": 18,
+        "beneficial": 5,
+        "regret": 0.065,
+        "conditional_harm": 0.11464968152866242,
+        "greedy_valid": 198,
+        "greedy_correct": 145,
+        "changed_options": 29,
+        "depths": [
+          0,
+          3,
+          173,
+          24
+        ],
+        "mean_depth": 3.105,
+        "ms": 88.45653051161207
+      },
+      "transfer_margin": {
+        "n": 200,
+        "correct": 157,
+        "accuracy": 0.785,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 200,
+        "greedy_correct": 157,
+        "changed_options": 0,
+        "depths": [
+          0,
+          3,
+          29,
+          168
+        ],
+        "mean_depth": 3.825,
+        "ms": 107.80595509204431
+      },
+      "d1": {
+        "n": 200,
+        "correct": 56,
+        "accuracy": 0.28,
+        "harmful": 113,
+        "beneficial": 12,
+        "regret": 0.505,
+        "conditional_harm": 0.7197452229299363,
+        "greedy_valid": 197,
+        "greedy_correct": 55,
+        "changed_options": 148,
+        "depths": [
+          200,
+          0,
+          0,
+          0
+        ],
+        "mean_depth": 1,
+        "ms": 31.927601101633627
+      },
+      "d2": {
+        "n": 200,
+        "correct": 75,
+        "accuracy": 0.375,
+        "harmful": 93,
+        "beneficial": 11,
+        "regret": 0.41,
+        "conditional_harm": 0.5923566878980892,
+        "greedy_valid": 159,
+        "greedy_correct": 66,
+        "changed_options": 123,
+        "depths": [
+          0,
+          200,
+          0,
+          0
+        ],
+        "mean_depth": 2,
+        "ms": 57.69654957897728
+      },
+      "d3": {
+        "n": 200,
+        "correct": 138,
+        "accuracy": 0.69,
+        "harmful": 24,
+        "beneficial": 5,
+        "regret": 0.095,
+        "conditional_harm": 0.15286624203821655,
+        "greedy_valid": 197,
+        "greedy_correct": 138,
+        "changed_options": 39,
+        "depths": [
+          0,
+          0,
+          200,
+          0
+        ],
+        "mean_depth": 3,
+        "ms": 84.1216118313605
+      },
+      "d4": {
+        "n": 200,
+        "correct": 157,
+        "accuracy": 0.785,
+        "harmful": 0,
+        "beneficial": 0,
+        "regret": 0.0,
+        "conditional_harm": 0.0,
+        "greedy_valid": 200,
+        "greedy_correct": 157,
+        "changed_options": 0,
+        "depths": [
+          0,
+          0,
+          0,
+          200
+        ],
+        "mean_depth": 4,
+        "ms": 109.83045983768534
+      }
+    }
+  }
+}

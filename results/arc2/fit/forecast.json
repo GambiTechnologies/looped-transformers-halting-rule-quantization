@@ -1,0 +1,8 @@
+{
+  "remaining_wall_s": 31249.803290222015,
+  "remaining_cpu_s": 23750.292577,
+  "cost": {
+    "wall_s": 18552.0,
+    "cpu_s": 10392.0
+  }
+}

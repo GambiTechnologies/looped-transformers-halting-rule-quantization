@@ -1,0 +1,187 @@
+[
+  {
+    "id": "Mercury_7008435",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      422,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "Mercury_SC_415396",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      330,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "Mercury_182420",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      340,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "Mercury_7027318",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      330,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_SC_401599",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      422,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_SC_407391",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      389,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_7182980",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      422,
+      0
+    ]
+  },
+  {
+    "id": "MDSA_2011_8_43",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      389,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_185255",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      422,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_7042805",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      330,
+      30,
+      14653
+    ]
+  },
+  {
+    "id": "MCAS_2002_8_15",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      340,
+      0
+    ]
+  },
+  {
+    "id": "Mercury_7112753",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      389,
+      1116,
+      198
+    ]
+  }
+]
