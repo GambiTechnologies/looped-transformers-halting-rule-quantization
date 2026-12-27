@@ -1,10 +1,90 @@
 # Do halting rules survive quantization?
 
-[Architecture and data flow](ARCHITECTURE.md) · [560-problem confirmation](CONFIRMATION_RESULTS.md) · [Confirmation protocol](confirmation.md) · [300-problem extension](EXTENDED_RESULTS.md) · [Extended protocol](extended.md) · [16-problem pilot](RESULTS.md)
+A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 
-On 400 fresh GSM8K questions, the transferred native gate scored 51/400 on INT4 and the matched recalibration scored 50/400 at 2.6% higher latency. Full depth scored 59/400 in BF16 and 52/400 in INT4. Recalibration showed no accuracy benefit at similar cost. The separate addition replication used 160 fresh sums.
+Research question 1.23 asks what happens to that decision when we **quantize** the model, storing many of its learned numbers (its **weights**) with fewer bits. Can we reuse the original stopping rule? Would adjusting it for the quantized model give better answers in the same amount of time?
 
-This directory implements research question 1.23. See [protocol](protocol.md) for the preregistered choices. Results are local to cache-free greedy inference on one consumer GPU. The inference adapter uses no KV state, so every later token pays for recomputing all its prefix positions to the requested depth.
+**What we found.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
+
+[Full results](CONFIRMATION_RESULTS.md) · [Experiment design](confirmation.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
+
+## What happens inside a loop?
+
+In a typical transformer, each prediction goes through a fixed sequence of layers. Each layer takes a numerical representation of the text so far and updates it. The model we used, ByteDance's Ouro-1.4B, can feed the result of its 24 layers back through those same layers. One trip through the stack is a **loop**. Ouro can run up to four loops per token, reusing the same weights each time.
+
+After each loop, a **halting rule** decides whether to take another pass or choose the highest-scoring token. We call the number of passes taken the **exit depth**. The model must stop by loop four. Halting ends work on **one token**. The decision starts over for the next token.
+
+### One answer, five decisions
+
+Here is an [actual addition problem](data/confirm/manifest.json#L5688-L5695) from the test set. The first line shows the model the desired answer format.
+
+```text
+12 + 23 = 35
+243 + 587 =
+```
+
+Both versions generated a space followed by `830` and finished. The table shows how many loops each prediction took. **BF16** is the original 16-bit weight format. **INT4** is the version with most layer weights stored as 4-bit integers. The **gate** is Ouro's built-in stopping rule.
+
+| Policy | Space | `8` | `3` | `0` | End of answer | Total loops |
+|---|---:|---:|---:|---:|---:|---:|
+| BF16, original gate threshold | 1 | 1 | 2 | 2 | 2 | 8 |
+| INT4, same gate threshold | 1 | 2 | 3 | 2 | 2 | 10 |
+| INT4, always use four loops | 4 | 4 | 4 | 4 | 4 | 20 |
+
+The INT4 gate cut the loop count from 20 to 10 on this problem. That alone doesn't tell us whether the answer took half as long. Each check costs time, and later tokens have more text to process. You can find all three runs under `add-confirm-test-69` in the [request log](results/confirm/attempt-01/test.jsonl).
+
+## How does the model decide to stop?
+
+We tested two rules. Each compares a score with a cutoff called a **threshold**. The model exits as soon as the score reaches the threshold. If the score stays below it, the model uses all four loops.
+
+| Rule | What the model checks after each loop |
+|---|---|
+| Native gate | Ouro has a small learned component that estimates when to exit. We track the cumulative probability of exiting by the current loop. A high score means the gate favors stopping, even if the answer is wrong. |
+| Margin | The model scores all possible next tokens. We subtract the runner-up's score from the top score. A large gap means the model strongly prefers one token. Computing these scores at every loop takes time. |
+
+Consider the moment just after the model wrote `8`. Both versions processed the prompt and the answer so far with a gate threshold of about 0.0783. The BF16 gate reached that cutoff on loop two, so the model emitted its highest-scoring token, `3`. The INT4 gate stayed below the cutoff for two loops. After a third pass, it reached the cutoff and the model chose the same digit.
+
+Why might that happen? Quantization rounds groups of weights to a smaller set of possible values. We compressed the attention and feed-forward layers while keeping the gate, the final token scoring layer and the values passed between layers at their original precision. The gate can still receive different inputs because the compressed layers produce slightly different numbers. Reusing those layers can carry the differences into later loops. A small change near the threshold can trigger an extra pass or an earlier exit.
+
+## How we tested transfer
+
+**Calibration** means trying several thresholds on practice problems and choosing one using measured accuracy and time. The model's learned weights stay fixed during this search. We calibrated each rule separately for word problems and addition.
+
+1. **Choose the original threshold.** On BF16, we chose the most accurate threshold that took at most 5% longer than always running three loops.
+2. **Transfer it.** Apply that exact threshold to INT4 and measure how long answers take.
+3. **Recalibrate it.** Try thresholds on INT4. For the main comparison, select the most accurate one within 3% of the transfer time on calibration problems. Keep the original threshold in a tie.
+4. **Freeze and test.** Lock the prompt, thresholds and fixed-depth comparisons before evaluating fresh problems. We considered transfer and recalibration matched in cost only if their average times were within 5% of each other on the test set. This prevents a rule from getting credit for accuracy simply by spending much longer.
+
+We used separate data for each decision. WikiText passages guided weight rounding across all four loops. Forty training questions helped select the prompt. Then 100 word problems and 60 sums served as threshold practice. The final test contained **400 fresh GSM8K word problems and 160 fresh additions**. We independently checked the answer keys. The model had eight tokens to return a complete integer answer. Unfinished and malformed answers counted as wrong.
+
+## What changed on the word problems?
+
+Each row answers the same 400 questions. **Latency** is the time to produce a whole answer, including the work of checking whether to stop.
+
+| Weights and policy | Correct | Accuracy | Latency per answer |
+|---|---:|---:|---:|
+| BF16, always four loops | 59 | 14.75% | 556 ms |
+| BF16, original gate | 57 | 14.25% | 362 ms |
+| INT4, always four loops | 52 | 13.00% | 963 ms |
+| INT4, transferred gate | 51 | 12.75% | 667 ms |
+| INT4, recalibrated gate at similar latency | 50 | 12.50% | 685 ms |
+| INT4, transferred margin | 52 | 13.00% | 750 ms |
+
+Three comparisons separate the effects.
+
+* **What did quantization cost?** Holding depth at four loops, accuracy fell from 59 to 52 correct, a loss of 1.75 percentage points.
+* **What did stopping early cost?** Within INT4, the transferred gate spoiled six answers that were correct at full depth and fixed five that were wrong. Those are **harmful** and **beneficial** exits. The net loss, called **regret**, was one answer out of 400, or 0.25 percentage points. The transferred margin preserved every full-depth correctness outcome.
+* **Did recalibration help?** Compared with transfer, recalibrating the gate fixed one answer and spoiled two. The estimated change was −0.25 percentage points, with a paired 95% interval from −1.25 to +0.50. Only three answers changed correctness, so a small benefit or harm remains plausible.
+
+The same threshold can preserve accuracy while changing how much work the model does. The transferred gate chose a different first-token depth from BF16 on **149 of 400 questions**. On the separate addition test, recalibration at similar latency kept the original thresholds for both rules. INT4 got 152/160 correct at full depth, 148 with the gate and 150 with the margin.
+
+## Why fewer loops or fewer bits may still take longer
+
+On this RTX 3070, the INT4 gate saved about 296 ms per word problem compared with INT4 at full depth. It still took longer than BF16 at full depth. To investigate, we timed just the next token for 100 identical inputs with the earlier prompt and threshold. Of the 31.5 ms extra time for INT4, about 27.0 ms came from executing the same number of loops and 4.5 ms from changes in the exit decision.
+
+We timed one request at a time, warmed up both models, mixed the order of policies and repeated each test three times. The table averages each problem's median time. We recomputed the entire text so far for each prediction. This avoids needing to reconstruct attention data skipped by an earlier exit, but makes long prompts expensive. A server that caches this data may see different timings.
+
+These findings cover one model, one GPU and a short-answer format. Full-depth accuracy on the word problems was low. The [full report](CONFIRMATION_RESULTS.md) also compares fixed loop counts and a tighter time limit shared by both precisions. The [16-problem pilot](RESULTS.md) and [300-problem extension](EXTENDED_RESULTS.md) explain how we arrived at this test. Prompts and problem difficulty changed between runs, so we report them separately.
 
 ## Reproduction
 
@@ -42,7 +122,7 @@ The confirmation uses the earlier extension's weights digest, threshold, manifes
 
 ## Provenance and design
 
-The first pilot is preserved on local branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.
+The [first pilot's protocol](protocol.md) records the initial design. The pilot is preserved on branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.
 
 * [Ouro-1.4B base](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) supplies weights, tokenizer and code under Apache 2.0. The four-loop shared core, native gate and intermediate states are accessible on this checkpoint. The adapter returns immediately upon crossing. The original implementation gathers after all four loops. Full-depth comparisons explicitly request index three. Stock eager attention is shared across arms.
 * [GSM8K](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c) uses MIT-licensed public data. In the original pilot, training rows 0, 1–2 and 3–6 supply the abbreviated demonstration, debugging and calibration respectively. Test rows 0–7 are the original held-out convenience sample. Whitespace is normalized. Independent arithmetic in data.py checks each label before scoring. The short direct-answer format and possible pretraining overlap limit generalization. Addition uses separate seeds and rejects reversed duplicates.
