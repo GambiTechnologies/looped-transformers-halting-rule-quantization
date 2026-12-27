@@ -104,6 +104,26 @@ Three loops came closest to the transferred rule on validation. No fixed depth w
 
 **There was no INT4 speed advantage over BF16 on this device.** Even four fixed INT4 loops took longer than four BF16 loops. These are batch-one eager kernels on an RTX 3070. Smaller weight storage alone does not guarantee lower latency.
 
+## Is quantization cheaper here?
+
+**It saves weight storage. At the same price per GPU-hour, it cost more time per correct answer on this machine.** The [600-question control panel](results/arc2/test_summary.json) lets us separate the precision comparison at four loops from the comparison where each model chooses its own depth.
+
+| Model and policy | Mean loops | Correct / 600 | ms per request | Estimated ms per correct answer |
+|---|---:|---:|---:|---:|
+| BF16 fixed four | 4.000 | 534 | 80.62 | 90.58 |
+| INT4 fixed four | 4.000 | 515 | 102.67 | 119.62 |
+| BF16 native | 2.772 | 538 | 58.10 | 64.80 |
+| INT4 transfer | 3.078 | 490 | 81.63 | 99.95 |
+| INT4 refit | 3.075 | 492 | 81.60 | 99.51 |
+
+Estimated time per correct answer counts the work spent on wrong answers too. We multiply mean request time by 600 and divide by the number correct. At fixed depth INT4 took **27.4% longer per request and 32.1% longer per correct answer**. With the native thresholds, INT4 transfer took 54.3% longer per correct answer than BF16. This latter comparison includes differences in the number of loops. These are estimates from the original per-question medians, conditional on this panel, batch size one and this kernel implementation.
+
+The [model-state audit](results/arc2/test/weights.json) counted 2.869 GB of BF16 parameters and buffers versus 1.058 GB for INT4, a **63.1% reduction** including quantization metadata. Smaller models may fit a less expensive GPU. We cannot infer the cheapest viable device or maximum batch size here. Both models shared some modules and ran together. The [joint allocation](results/arc2/test/device.json) was 3.537 GB and peaked at 3.573 GB during setup. These figures cannot establish standalone peak memory savings. Calibration and packing took 3.35 seconds together, outside request latency.
+
+**Energy break-even.** Energy equals mean power multiplied by time. If sustained times retain the four-loop ratios above, INT4 would need to draw over **21.5% less average GPU power per request**, or **24.3% less for a saving per correct answer**. The original [start and end wattages](results/arc2/test/runtime.json) cover a mixed run. They cannot estimate either model’s energy.
+
+**Pricing.** At an hourly GPU rate of *h*, estimated occupied GPU time costs *h* × milliseconds / 3.6 per million requests. For one million correct answers substitute milliseconds per correct answer. At an electricity tariff of *p* per kWh, GPU electricity costs *p* × joules / 3.6 per million units using the matching energy denominator. These are separate scenarios. A rental may include electricity. Real costs also depend on idle time, batching, host power and billing terms. No price, tariff or invoice was assumed.
+
 ## Audit and limitations
 
 - [Pinned inputs](README.md#provenance-and-design) and the [ARC audit](data/arc2_audit.json) reproduce 5,562 source questions and their key positions. We found no cross-split question pairs at word-trigram Jaccard ≥0.90. The one text heuristic flag, `Mercury_7014123`, refers to “Both a change of state…” in an answer. It does not refer to option A. This audit checks source fidelity. It cannot validate every science fact, exclude paraphrases or rule out pretraining exposure.

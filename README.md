@@ -8,6 +8,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
+**Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [See the hardware comparison and energy break-even calculation](ARC2_RESULTS.md#is-quantization-cheaper-here).
+
 **Earlier arithmetic study.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
 
 [Arithmetic results](CONFIRMATION_RESULTS.md) · [Arithmetic protocol](confirmation.md)
