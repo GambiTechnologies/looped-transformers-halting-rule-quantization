@@ -142,6 +142,17 @@ sha256sum --check arc.sha256
 
 The original GPU command was `systemd-run --user --scope --quiet .venv/bin/python -u arc_budget.py dev` on Linux with cgroup v2. It requires a fresh output directory and its own authorized compute allocation. Preserve the completed stage and its recorded decision. The arithmetic confirmation's offline report verifies the historical inference code using Git commit `1d95bd7` in a checkout with full history.
 
+### ARC successor
+
+The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pinned inputs above, rebuild the local prompt files and verify completed fit logs on CPU. The verifier checks existing summaries for exact equality after JSON parsing.
+
+```bash
+.venv/bin/python arc2_data.py
+.venv/bin/python arc2_report.py fit
+```
+
+The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. If validation qualifies and a verified receipt exists, the same command with `test` collects held-out requests. Only then can `.venv/bin/python arc2_report.py test` score them. Keep the original feasibility artifacts and all completed successor stages in place.
+
 ## Provenance and design
 
 The [first pilot's protocol](protocol.md) records the initial design. The pilot is preserved on branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.
