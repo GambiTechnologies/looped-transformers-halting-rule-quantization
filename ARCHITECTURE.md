@@ -156,3 +156,23 @@ For example, the [manifest](data/energy2.json) assigns `Mercury_7114083` to sess
 The GPU counter includes desktop activity. For illustration, a 6,000 J window with 600 requests and 500 correct answers costs 10 J per request and 12 J per correct answer. The second denominator charges the cost of wrong answers. A failed sensor or replay check blocks later stages, so the study can end without either estimate. The 45-second passive rest addresses the earlier clock transition while preserving the idle stability requirement.
 
 The [observed stop](ENERGY2_RESULTS.md) came during the first synthetic load. The counter and integrated power disagreed by 134.31% against a limit of 5%. No new ARC question entered inference. The standalone diagnostic reconstructs the disagreement and checks the plot from the archived log. The paired inference routines in [energy2_stats.py](energy2_stats.py) have CPU fixtures. Scoring, key joining and plotting a model frontier remain conditional on a future valid study.
+
+## Checking the energy measurement method
+
+The [polling study](energy3_protocol.md) tests whether querying a GPU's energy counter more often changes its reported total. Phase A uses a steady synthetic load and idle periods. Phase B uses only the 12 archived debug prompts on the same resident ByteDance/Ouro-1.4B models, revision and software above. It reuses the four-loop and native gate paths. Neither phase scores an answer.
+
+```text
+energy3_plan.py -> blocked orders -> energy3_budget.py -> energy3_study.py
+                       scoped watchdog and charges              |
+                               energy3_meter.py + GPU <---------+
+                                       |
+                    results/energy3/{A,B}/windows.jsonl
+                                       |
+                     energy3_audit.py -> energy3_verify.py
+                       |                     |
+                energy3_stats.py       A receipt or stop
+                       |
+                B method decision
+```
+
+For example, a 5 Hz window has two cumulative energy reads plus approximately five observations of power per second. If a 30-second interval averages 100 W, its integral is 3,000 J. A counter difference of 2,900 J would give a 3.45% discrepancy. The verifier rebuilds measurements from the raw timestamps and checks the GPU, clients, frozen inputs and exact model replay. Phase B also asks whether doubling power sampling changes the result and whether the monitor slows inference. An inconsistency can reject the method. Agreement cannot prove physical accuracy without independent calibration.
