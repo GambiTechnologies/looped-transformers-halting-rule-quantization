@@ -108,3 +108,24 @@ For example, validation item `Mercury_7014123` has key D. The audit flagged “B
 [Offline reconstruction](arc2_report.py) checks source and stage hashes, replays the timing order and recalculates selection from the logs. It writes the validation summaries and rotation contrasts regardless of selection. Only a successful selection produces a receipt tied to the frozen fit directory. The test supervisor requires that receipt. The scoring path joins historical test keys after test collection, replays all controls and uses [paired estimates](arc_stats.py) and [crossed predictions](arc_cross.py) to separate the precision and early-exit effects. The receipt guards against accidental reuse. Anyone with repository access can read the public benchmark keys.
 
 The [successor results](ARC2_RESULTS.md) cover 3,000 held-out ARC questions. At four loops BF16 scored 90.17% and INT4 scored 86.87%. With the BF16 cutoffs, INT4 scored 81.70% at 82.48 ms. The distinct INT4 refit scored 81.77% at 82.18 ms. Both met the relative timing criterion. These numbers describe one checkpoint and the batch-one RTX 3070 setup.
+
+## GPU energy measurement
+
+The [energy protocol](energy_protocol.md) reuses the ARC successor's checkpoint, packed weights and synchronized four-loop requests. The question is how much energy the GPU reports while processing a fixed workload. The two variants share a device with desktop applications. This setup cannot identify whole-machine or per-process energy, or the minimum memory for a standalone deployment.
+
+```text
+Frozen ARC inputs and debug traces        GPU energy counter and power fields
+               |                                      |
+energy_budget.py -> energy_study.py <----------- energy_meter.py
+     CPU and wall limits  |      energy_design.py schedules paired requests
+                          v
+             results/energy/{probe,panel}/windows.jsonl
+                          |
+          energy_audit.py checks sensor and replay gates
+                          |
+      energy_report.py verifies frozen logs -> probe admission or stop
+                          |
+             energy_stats.py -> paired panel estimates
+```
+
+For example, a counter increase of 6,000,000 millijoules over 600 requests would be 6,000 joules, or 10 J/request. If 500 were correct the same window would cost 12 J/correct. These example readings are illustrative. Monitoring first runs on debug questions. Only a verified pass allows access to the prescheduled control panel. A failed check leaves the raw measurements and reason for stopping. All logs remain separate from the original accuracy and timing results.
