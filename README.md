@@ -4,13 +4,19 @@ A language model writes its answer one **token** at a time. A token can be a wor
 
 Research question 1.23 asks what happens to that decision when we **quantize** the model, storing many of its learned numbers (its **weights**) with fewer bits. Can we reuse the original stopping rule? Would adjusting it for the quantized model give better answers in the same amount of time?
 
-**What we found.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
+**On 3,000 held-out science questions, recalibrating the rule changed little at similar latency.** The quantized model got 2,451 right with the original thresholds and 2,453 after recalibration. The 95% interval for the gain was −0.27 to +0.43 percentage points. The same thresholds still led to very different behavior. The original model stopped after two passes on 1,162 questions. The quantized model stopped there on just 27.
 
-[Full results](CONFIRMATION_RESULTS.md) · [Experiment design](confirmation.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
+[Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
-The [ARC follow-up](ARC_FEASIBILITY.md) asks the model to choose one letter on each science question. The original feasibility screen stopped because BF16 got 142 of 150 questions right, above the planned 90% ceiling. The screen cannot answer whether recalibration helps.
+**Earlier arithmetic study.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
 
-The [separate ARC successor](arc2_protocol.md) checks whether a two-loop preference for B persists when the choices change places. It reserves the 3,000 test questions for a comparison of distinct stopping rules at similar latency.
+[Arithmetic results](CONFIRMATION_RESULTS.md) · [Arithmetic protocol](confirmation.md)
+
+For science questions we used the AI2 Reasoning Challenge (ARC). The [first screen](ARC_FEASIBILITY.md) asked the model to choose one letter per question. It stopped because the original model got 142 of 150 questions right, above the planned 90% ceiling. The screen cannot answer whether recalibration helps.
+
+We then [registered a separate study](arc2_protocol.md) with 600 fresh validation questions. When we rotated each question’s correct answer through all four positions, the quantized model chose B 79.6% of the time after two loops and 27.9% after four. The final test used separate questions.
+
+![Correct answers and B selections for both models after each loop on 600 validation questions in four orders](results/arc2/depth.svg)
 
 ## What happens inside a loop?
 
@@ -50,7 +56,7 @@ Consider the moment just after the model wrote `8`. Both versions processed the 
 
 Why might that happen? Quantization rounds groups of weights to a smaller set of possible values. We compressed the attention and feed-forward layers while keeping the gate, the final token scoring layer and the values passed between layers at their original precision. The gate can still receive different inputs because the compressed layers produce slightly different numbers. Reusing those layers can carry the differences into later loops. A small change near the threshold can trigger an extra pass or an earlier exit.
 
-## How we tested transfer
+## How we tested transfer on arithmetic
 
 **Calibration** means trying several thresholds on practice problems and choosing one using measured accuracy and time. The model's learned weights stay fixed during this search. We calibrated each rule separately for word problems and addition.
 
@@ -144,14 +150,15 @@ The original GPU command was `systemd-run --user --scope --quiet .venv/bin/pytho
 
 ### ARC successor
 
-The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pinned inputs above, rebuild the local prompt files and verify completed fit logs on CPU. The verifier checks existing summaries for exact equality after JSON parsing.
+The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pinned inputs above, rebuild the local prompt files and verify the committed logs under `results/arc2/fit/` and `results/arc2/test/` on CPU. The verifier checks existing summaries for exact equality after JSON parsing.
 
 ```bash
 .venv/bin/python arc2_data.py
 .venv/bin/python arc2_report.py fit
+.venv/bin/python arc2_report.py test
 ```
 
-The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. If validation qualifies and a verified receipt exists, the same command with `test` collects held-out requests. Only then can `.venv/bin/python arc2_report.py test` score them. Keep the original feasibility artifacts and all completed successor stages in place.
+The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. After validation qualified and the verifier produced a receipt, we used the same command with `test` to collect held-out requests. Keep the original feasibility artifacts and all completed successor stages in place.
 
 ## Provenance and design
 

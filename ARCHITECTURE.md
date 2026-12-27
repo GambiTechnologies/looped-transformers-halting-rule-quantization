@@ -99,8 +99,12 @@ arc2_budget.py -> arc2_study.py <------------+
                 only if admitted
                        v
              key-free test requests -> results/arc2/test/
+                       |
+             arc2_report.py + public keys -> results/arc2/test_summary.json
 ```
 
-For example, validation item `Mercury_7014123` has key D. One left rotation moves its correct option to C. The verifier checks the source text and key in both orders. The original order contributes to validation. The average over all four orders contributes to the diagnostic. A rotation cannot change the selected policy. [Replay checks](arc2_replay.py) enforce exact agreement between live predictions and traces. If either precision misses its validation target or INT4 has no distinct choice within budget, the supervisor keeps the test closed.
+For example, validation item `Mercury_7014123` has key D. The audit flagged “Both a change” in option C as a possible reference to a letter. A manual check confirmed the phrase describes the science. One left rotation moves its correct option to C. The verifier checks the source text and key in both orders. The original order contributes to validation. The average over all four orders contributes to the diagnostic. A rotation cannot change the selected policy. [Replay checks](arc2_replay.py) enforce exact agreement between live predictions and traces. If either precision misses its validation target or INT4 has no distinct choice within budget, the supervisor keeps the test closed.
 
 [Offline reconstruction](arc2_report.py) checks source and stage hashes, replays the timing order and recalculates selection from the logs. It writes the validation summaries and rotation contrasts regardless of selection. Only a successful selection produces a receipt tied to the frozen fit directory. The test supervisor requires that receipt. The scoring path joins historical test keys after test collection, replays all controls and uses [paired estimates](arc_stats.py) and [crossed predictions](arc_cross.py) to separate the precision and early-exit effects. The receipt guards against accidental reuse. Anyone with repository access can read the public benchmark keys.
+
+The [successor results](ARC2_RESULTS.md) cover 3,000 held-out ARC questions. At four loops BF16 scored 90.17% and INT4 scored 86.87%. With the BF16 cutoffs, INT4 scored 81.70% at 82.48 ms. The distinct INT4 refit scored 81.77% at 82.18 ms. Both met the relative timing criterion. These numbers describe one checkpoint and the batch-one RTX 3070 setup.
