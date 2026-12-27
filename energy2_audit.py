@@ -5,7 +5,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-import arc2_data
 from arc2_budget import read
 from arc2_replay import lines, validate_traces
 from arc_policy import replay
@@ -22,7 +21,7 @@ from energy_audit import (
 )
 from energy_design import hashes as original_hashes
 from energy_report import save
-from energy2_budget import CAPS, ROOT
+from energy2_budget import CAPS, OLD_ROOT, ROOT
 from energy2_data import MANIFEST
 from energy2_design import assign, lottery, schedule
 
@@ -60,8 +59,13 @@ def policies():
     )
 
 
+def debug_ids():
+    """Reconstruct the sealed schedule without needing local question text."""
+    return sorted({r["id"] for r in lines(OLD_ROOT / "probe/debug-traces.jsonl")})
+
+
 def planned(stage, slow):
-    return schedule(stage, read(MANIFEST)["panel"], list(arc2_data.load("debug")), slow)
+    return schedule(stage, read(MANIFEST)["panel"], debug_ids(), slow)
 
 
 def fingerprint(tasks):

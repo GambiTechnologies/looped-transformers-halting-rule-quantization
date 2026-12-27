@@ -3,14 +3,13 @@
 from math import isfinite
 import sys
 
-import arc2_data as arc
 from arc2_budget import read, verify
 from arc2_replay import lines
 from data import digest
 from energy_audit import check
 from energy_design import verify_model
 from energy_report import save
-from energy2_audit import Audit, hashes, references, workload
+from energy2_audit import Audit, debug_ids, hashes, references, workload
 from energy2_budget import CAPS, ROOT, OLD_ROOT, ORDER, estimate, _verify_original_probe
 
 
@@ -27,7 +26,7 @@ def reconstruct(stage):
     check(read(out / "inputs.json")["hashes"] == hashes(), "Input drift")
     tasks, draws, limits = workload(stage)
     check(tasks == read(out / "schedule.json"), "Schedule drift")
-    audit = Audit(stage, tasks, draws, limits, references(stage, arc.load("debug")), identity)
+    audit = Audit(stage, tasks, draws, limits, references(stage, debug_ids()), identity)
     for row in lines(out / "windows.jsonl"):
         audit.accept(row)
     result = audit.result

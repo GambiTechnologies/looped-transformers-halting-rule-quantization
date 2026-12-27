@@ -45,7 +45,12 @@ def test_energy2_sealed_schedules(slow):
                 (r["arm"], r["band"]) for r in rows[:7:-1]
             ]
         if stage == "probe":
-            assert len(rows) == 8 and {r["arm"] for r in rows} == {"F", "H", "A", "B"}
+            assert [(r["arm"], r["watch"]) for r in rows[::2]] == [
+                ("A", True),
+                ("H", True),
+                ("F", False),
+                ("B", False),
+            ]
             assert all(
                 a["arm"] == b["arm"] and a["watch"] != b["watch"]
                 for a, b in zip(rows[::2], rows[1::2])
