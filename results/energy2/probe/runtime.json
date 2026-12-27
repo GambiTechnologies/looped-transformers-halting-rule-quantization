@@ -1,0 +1,10 @@
+{
+  "calls": 24,
+  "warmup_s": 2.2912583959987387,
+  "active_wall_s": 2.291259558056481,
+  "active_cpu_s": 2.291688999999998,
+  "phase_wall_s": 143.4330923149828,
+  "phase_cpu_s": 30.613098000000008,
+  "peak_allocated": 3601999872,
+  "peak_reserved": 3997171712
+}
