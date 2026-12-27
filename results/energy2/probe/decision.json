@@ -1,0 +1,31 @@
+{
+  "go": false,
+  "windows": {
+    "idle-before": {
+      "seconds": 30.103490733075887,
+      "j": 997.256,
+      "w": 33.12758672549146,
+      "temperature": 56,
+      "peak_c": 56,
+      "integral": 998.2475529286174,
+      "gap": 0.0009942812363299414,
+      "util": 0,
+      "sigma": 0.11426479472650235
+    },
+    "transition-1": {
+      "seconds": 21.00742821895983,
+      "j": 1104.443,
+      "w": 52.57392711227771,
+      "temperature": 55,
+      "peak_c": 63,
+      "integral": 2587.8119831455597,
+      "gap": 1.3430923851620769,
+      "tick_s": 0.10686038760468364,
+      "lag_s": 0.6425853539258242,
+      "linearity": 0.009497378394642597
+    }
+  },
+  "overhead": {},
+  "failed": "transition-1",
+  "reason": "Inconsistent sustained power"
+}

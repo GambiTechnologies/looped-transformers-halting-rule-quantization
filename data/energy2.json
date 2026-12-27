@@ -1,0 +1,4823 @@
+{
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "history": "da754cf61048634b408919578098ecd70ea48e212f0cfef984d8fbfe40f29974",
+  "seed": 23123,
+  "eligible": {
+    "short-development-Easy": 243,
+    "short-development-Challenge": 73,
+    "short-test-Easy": 80,
+    "short-test-Challenge": 26,
+    "long-development-Easy": 207,
+    "long-development-Challenge": 206,
+    "long-test-Easy": 85,
+    "long-test-Challenge": 59
+  },
+  "rejected": [],
+  "hashes": {
+    "session1.json": "7a2a7333d9757792f5b85516f8c2a11812042a8de1f1027ba3c14a1110f80dcd",
+    "session2.json": "687a4c8fbb431e7ff0106268cae7da54ccc462cefed48952298c8e3bc06cdfd3",
+    "keys.json": "195103e5eb4933636cfbee0be4bd52a8ac8805f6bdd54acd5341e2ef9fdc0785"
+  },
+  "panel": {
+    "Mercury_7114083": {
+      "session": 1,
+      "id": "Mercury_7114083",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "3b856220a5a530e5467158c5ba8ebf8a523b21989e8cd313be396dc8a1b05d97"
+    },
+    "Mercury_7090528": {
+      "session": 1,
+      "id": "Mercury_7090528",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "49e307ab833b3e11f9bf50a74019bc789d608fc10d45f93b7a52972933e13e94"
+    },
+    "NYSEDREGENTS_2011_8_42": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_8_42",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 36,
+      "sha256": "b53e54ff9203258915b390aa4291f501c06d0a43998e754c757b2c04ee64bf40"
+    },
+    "NYSEDREGENTS_2009_4_1": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2009_4_1",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "3c62d2853e3206f3ff481645bbde6866033a93761fb685fcf1b8b46534fc5f78"
+    },
+    "ACTAAP_2014_5_14": {
+      "session": 1,
+      "id": "ACTAAP_2014_5_14",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "4b1c27348c268a1e929d49441fd295784e510d97269fe3861e6162a5b222a86c"
+    },
+    "Mercury_405870": {
+      "session": 1,
+      "id": "Mercury_405870",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "080fb873e05ebb374e4ab4e0f853aa56891d43694d6cc29bf566e2d01583ad17"
+    },
+    "NYSEDREGENTS_2014_8_2": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2014_8_2",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "8b4fae57e1b20e0bf7c125bab6741de15107bbb360179496c69614e4d57f557b"
+    },
+    "Mercury_7092225": {
+      "session": 1,
+      "id": "Mercury_7092225",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "53b31bb8a2f649e3d5c2e58151588e9927d07c46f0b10b50c3c42aa9796bcaa2"
+    },
+    "Mercury_7094080": {
+      "session": 1,
+      "id": "Mercury_7094080",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "9c139175d68c05b0ed750dd27116087fd7f64e3d4b044ab40c9c361954964e63"
+    },
+    "Mercury_7042858": {
+      "session": 1,
+      "id": "Mercury_7042858",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "043cca34b219046ad87180ab3dbda80bcaeb0bfe4c15681e98cf3a6e67504a0e"
+    },
+    "Mercury_SC_402253": {
+      "session": 1,
+      "id": "Mercury_SC_402253",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "b5b3c7515aa2015659bf6a65c788d0d8ba56be94f3b7f0495128c9c283a7cc4c"
+    },
+    "Mercury_7077543": {
+      "session": 1,
+      "id": "Mercury_7077543",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "ef13e98390b18ffdef81b72303787f1f734e6d60786b45443ac522dae8c4c9d9"
+    },
+    "Mercury_LBS10300": {
+      "session": 1,
+      "id": "Mercury_LBS10300",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "f4da77200fc62763e80ad50bde10642056ef6fa6e69e007385276335f64faaf5"
+    },
+    "NYSEDREGENTS_2006_4_27": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2006_4_27",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "1ab2d4fca4365bb297ed52ea0f81494dd0eb5ba5d1baeef7374338c0e2221b10"
+    },
+    "MCAS_1998_8_18": {
+      "session": 1,
+      "id": "MCAS_1998_8_18",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "0b3a97ba939ee27df793691af6fa5df7b41318036e7d6198355eb4930eaa12d0"
+    },
+    "NYSEDREGENTS_2009_8_1": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2009_8_1",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "f1a81d3bb21f66bd6d402da7f0e5b83614cb2ff4a75bbbf8e5c1d22a01457bd5"
+    },
+    "Mercury_7072695": {
+      "session": 1,
+      "id": "Mercury_7072695",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "8176d1f572ba520320f18e8c0dc649bf46fcbb982194b9ba812e97c88bf7d93f"
+    },
+    "OHAT_2007_8_41": {
+      "session": 1,
+      "id": "OHAT_2007_8_41",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "1dbf627bda6283cfc9e9731d6906e47120f5c807b6f0c6a75b6db47464edac77"
+    },
+    "Mercury_192903": {
+      "session": 1,
+      "id": "Mercury_192903",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "53d782aa6cbf43b2f586d7aaf5fdd99112de32b5b0d45f6781bbe8ba301f95a1"
+    },
+    "MCAS_2005_5_7": {
+      "session": 1,
+      "id": "MCAS_2005_5_7",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "1673de6f793cb735f7e876b38e2fd2f5a67865288f490849ea85726ca87520d3"
+    },
+    "Mercury_7005460": {
+      "session": 1,
+      "id": "Mercury_7005460",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "7f1c955522a8f197b83c90c44ccd031dece52c73c83796dd566e27e684386d15"
+    },
+    "Mercury_7205380": {
+      "session": 1,
+      "id": "Mercury_7205380",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "8cfbe7a083ba977978bda2df8ee6d2c338d517f662609532b17019f44f0b7635"
+    },
+    "NYSEDREGENTS_2009_8_9": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2009_8_9",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "3fdedd3053f46bf9c0b8cd6fccff191c867372342310c03f58c987dc4ec57231"
+    },
+    "Mercury_7007578": {
+      "session": 1,
+      "id": "Mercury_7007578",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "bbf87ba463cd8ef7ef28e6825c27b152c66d41a38ccd7ee59f455e620d151586"
+    },
+    "Mercury_7056753": {
+      "session": 1,
+      "id": "Mercury_7056753",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "718ef56be97f1ef63a50a3f1aed1eb2888bfebd72424bd2f84094ac36476cb44"
+    },
+    "Mercury_401315": {
+      "session": 1,
+      "id": "Mercury_401315",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "f9d3747880dac1088dd599f24baeff0ccefa5f43062e0adad3710202dd544f37"
+    },
+    "AKDE&ED_2012_4_44": {
+      "session": 1,
+      "id": "AKDE&ED_2012_4_44",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "e2de64dbfcf56618a6142b6cc409342a12b8af4ff5c9bb9cfcf63b6308898bde"
+    },
+    "MCAS_1999_8_35": {
+      "session": 1,
+      "id": "MCAS_1999_8_35",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "e3bcee7f80b110dc5d5f44dfb198380efed907ac46f3aa944ac495aabd478c45"
+    },
+    "NYSEDREGENTS_2011_8_9": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_8_9",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "e269621a0fcf86a26f3775db48795b1bf8bb4ce0722089b8cdc3c82671a53ef2"
+    },
+    "Mercury_SC_405080": {
+      "session": 1,
+      "id": "Mercury_SC_405080",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "96b3d6b90d41608dd48f20fe8e7d5b895d0d1fe6a251e2a3898e30c3c7d23971"
+    },
+    "Mercury_SC_401200": {
+      "session": 1,
+      "id": "Mercury_SC_401200",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "618f816258ffbdf371d129833368394381f097d362a6f9c5f4992ffc4dd55ba2"
+    },
+    "Mercury_7085995": {
+      "session": 1,
+      "id": "Mercury_7085995",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "d5848086c3de0725481f399c6721e8dd5920bfe9f97aef54cf8fa11f84bb9749"
+    },
+    "Mercury_7085890": {
+      "session": 1,
+      "id": "Mercury_7085890",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "c47813ed1ec0e36e10683875f4ed2b847d8f2576add11874f1216d40fd9f0596"
+    },
+    "Mercury_185203": {
+      "session": 1,
+      "id": "Mercury_185203",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "978599f23d7ee0bc11df0cc4c50da4c55ae08c497dd94e854691a95f624c7e22"
+    },
+    "MDSA_2010_8_33": {
+      "session": 1,
+      "id": "MDSA_2010_8_33",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "13086e42e347686be56df1fd20e113235b730bbe4e7ee88ba9e225199affbeab"
+    },
+    "Mercury_179008": {
+      "session": 1,
+      "id": "Mercury_179008",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "4417c5de61a7167b040e8ed75712c302549109fef87b8dc3837163f61979a1ee"
+    },
+    "Mercury_183785": {
+      "session": 1,
+      "id": "Mercury_183785",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "bb39c0873cb99e6ac6d8db946c948e91f090e67c41c26633af9aaac71b2dbbaf"
+    },
+    "ACTAAP_2009_7_13": {
+      "session": 1,
+      "id": "ACTAAP_2009_7_13",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "574286af470d4a4a113c28b3b77c96ef76971bcc7405f430eaadf6431d9fe2ad"
+    },
+    "NYSEDREGENTS_2007_8_18": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2007_8_18",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "7e7278c97fb2479dd1b1c331bd33578d2d3fc7a7da804462fa0f8c6ec5047daa"
+    },
+    "Mercury_SC_409381": {
+      "session": 1,
+      "id": "Mercury_SC_409381",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "27cce23784245a1dd5b37a6a10010c6985773eb0306fdabd4b616f2e1e38872f"
+    },
+    "Mercury_175368": {
+      "session": 1,
+      "id": "Mercury_175368",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "c2e036e11fabc9e8632dd148a620410227fe3dfa9458e8390a1bf706d5fbf13c"
+    },
+    "Mercury_7032918": {
+      "session": 1,
+      "id": "Mercury_7032918",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "d2cacb0e09d538cb4346752390032a84aabdfa4e55baaff4e908cbc7278bd05c"
+    },
+    "ACTAAP_2014_7_9": {
+      "session": 1,
+      "id": "ACTAAP_2014_7_9",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "ae68b47ad2e039063b48c750a584d731a54d3ca2d16f74ac0f5ed968ec42f3c2"
+    },
+    "NYSEDREGENTS_2005_4_13": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2005_4_13",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "4005a01b5901cf76cdd3a8b3e3a534bdf092df191fa7fca95b413ddd2a6bbf37"
+    },
+    "Mercury_402066": {
+      "session": 1,
+      "id": "Mercury_402066",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "32da90343995900b6694df105d66f388694dadf98bef87b9c2fc031470c02976"
+    },
+    "Mercury_SC_402628": {
+      "session": 1,
+      "id": "Mercury_SC_402628",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "bc89acdcc0fa79587d6be3fbed859607921a14fd0472491e4ce645ec7d695324"
+    },
+    "Mercury_7138583": {
+      "session": 1,
+      "id": "Mercury_7138583",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "93d9d31447d7edafcf9d76046c9b8ab4095a18ddde4773e8aa0cb8a8f0274026"
+    },
+    "Mercury_SC_401289": {
+      "session": 1,
+      "id": "Mercury_SC_401289",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "07c63bcffda50d9540a969758b790defafe78fb6b22f1f45bfd88e97f84c4aee"
+    },
+    "NYSEDREGENTS_2011_8_25": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_8_25",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "f6a3fff7f286ff4625d4d5f0259cb239249dccf692da4f8e39474c2a55bd3f2c"
+    },
+    "Mercury_SC_400201": {
+      "session": 1,
+      "id": "Mercury_SC_400201",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "550447b66696b96885e3e85b08b448a775dfd6bfe45e6201000ab8fc7ae74e28"
+    },
+    "Mercury_SC_LBS11007": {
+      "session": 1,
+      "id": "Mercury_SC_LBS11007",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "dee20282c474ffaf6fa219af39d293b64125415120f6e377965323d517a1e569"
+    },
+    "Mercury_SC_402060": {
+      "session": 1,
+      "id": "Mercury_SC_402060",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "4c1c0941813550c69083149a82e894017fa2c5339c5d73bc2bd12ddea6ef255e"
+    },
+    "Mercury_7217525": {
+      "session": 1,
+      "id": "Mercury_7217525",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "5c204ab7858b71ab32218945530b8a5c1c767ed1defa9e41a10668ab492d2697"
+    },
+    "Mercury_7040915": {
+      "session": 1,
+      "id": "Mercury_7040915",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "4a5427682e5af3d54bb611807f27660b12da0b8a64c3cdad9448ffd7099db648"
+    },
+    "VASoL_2009_5_14": {
+      "session": 1,
+      "id": "VASoL_2009_5_14",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "ab6adce5e4c15c26c041766fbea49f590bc6c0dc04eb6b543ab3017268ef3ba5"
+    },
+    "NYSEDREGENTS_2011_4_15": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_4_15",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 36,
+      "sha256": "ff2c3c0ad3f55cc8e2ac040033e6aacbc7e4686d56d659a602c37fd30049ccf4"
+    },
+    "Mercury_SC_402050": {
+      "session": 1,
+      "id": "Mercury_SC_402050",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "4ded4ce88380af3388154ce51e83325f556047c0ef86208498e232b81b23b5df"
+    },
+    "NYSEDREGENTS_2011_8_29": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_8_29",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "219b89e46954a44802f95ff490c5f882149ad8e24a77634484d5f3f9e0eced72"
+    },
+    "NYSEDREGENTS_2007_8_9": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2007_8_9",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "1d308e053ace46b73c381fab4d06e275d694af4c34858cda8aa363668dc1f370"
+    },
+    "Mercury_7214323": {
+      "session": 1,
+      "id": "Mercury_7214323",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "4ec29b5fc8b97c493b2d91c3800169f4bb40909e79bca1f7d65a634b70ea9ca5"
+    },
+    "Mercury_7037625": {
+      "session": 2,
+      "id": "Mercury_7037625",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "d355da572728fa11bf20a90b149ec60e94e22a146a9af61e1e29903581d11318"
+    },
+    "Mercury_SC_403016": {
+      "session": 2,
+      "id": "Mercury_SC_403016",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "0d057de69461017b3a441b93a1c2cc85fed389f33690c5b21be4e1188f1b022b"
+    },
+    "NCEOGA_2013_8_27": {
+      "session": 2,
+      "id": "NCEOGA_2013_8_27",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "2d37222ad7aa6584f3c5ebf99ed0f40b082e3f956dce191d8a27303b9c96ec4e"
+    },
+    "NYSEDREGENTS_2004_8_14": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2004_8_14",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "912c98c33cdd8aaa51245c20a0df874a09d8888a3fbba5e8bc3a8c92f0ba3176"
+    },
+    "MCAS_2004_8_24": {
+      "session": 2,
+      "id": "MCAS_2004_8_24",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "2453449bd899a0c5ee5374f7aed259da264441f918385461b7cb2b9b51a8e2d7"
+    },
+    "TIMSS_2007_4_pg99": {
+      "session": 2,
+      "id": "TIMSS_2007_4_pg99",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "0f8291b10dca7a6e6caca018ab8fa62968096899b6e73c7361470d410809d412"
+    },
+    "NYSEDREGENTS_2009_8_5": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_5",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "e3d56cf5e3f927d529a5d865abb676ec49cd864d6611f67de19809e2987b8d00"
+    },
+    "Mercury_SC_415695": {
+      "session": 2,
+      "id": "Mercury_SC_415695",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 37,
+      "sha256": "688314793617d70826b2c816f1273f259b0406054abbbb58edd37c11100d3710"
+    },
+    "Mercury_7221883": {
+      "session": 2,
+      "id": "Mercury_7221883",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "2e997f315f58a2c51e98814e87a85b49787e3bb3ede54663ae79d35620156368"
+    },
+    "NYSEDREGENTS_2007_8_22": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2007_8_22",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 35,
+      "sha256": "0dbb41f237d125e7f81864032bb65581d132e68d8f150804c82d6ffd627061e8"
+    },
+    "ACTAAP_2011_5_2": {
+      "session": 2,
+      "id": "ACTAAP_2011_5_2",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "734ee053253ff5abdcd5b39217c3d5a35f9294339b1eb1721e586fb62aad0966"
+    },
+    "Mercury_7267558": {
+      "session": 2,
+      "id": "Mercury_7267558",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "6367a0f5b9fa7d235196796b5de32cc859322c5ba74c237ecd244f07a538014a"
+    },
+    "Mercury_7218313": {
+      "session": 2,
+      "id": "Mercury_7218313",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "7bd170d38810d65eea6082daa657c0d0e5c173621dea9dbc13ba313e118a9f7d"
+    },
+    "VASoL_2011_5_19": {
+      "session": 2,
+      "id": "VASoL_2011_5_19",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "9fea85d871be8f88608e865e500af4795c912dffb464ee1b23b46d975fedb778"
+    },
+    "OHAT_2007_8_23": {
+      "session": 2,
+      "id": "OHAT_2007_8_23",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "0d988436bd04f6882be2a0db9dd61a717055291051a6032f95adc5392eceeddb"
+    },
+    "Mercury_SC_401256": {
+      "session": 2,
+      "id": "Mercury_SC_401256",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "3b08c009278242836eb1b7cff1d293dec188b7e2b7561368f833106eee352eb6"
+    },
+    "Mercury_LBS10054": {
+      "session": 2,
+      "id": "Mercury_LBS10054",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 38,
+      "sha256": "b784ec3280b5d19eb2313edee1b074aad577a6203e56aec559891a8e6d15c992"
+    },
+    "NCEOGA_2013_5_34": {
+      "session": 2,
+      "id": "NCEOGA_2013_5_34",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "d628e04fb9e558e7d1bad6628453118b31c65897f2d768c80b05e79efba43c74"
+    },
+    "MCAS_2005_8_32": {
+      "session": 2,
+      "id": "MCAS_2005_8_32",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "1304b6303b441a750685f1269e114b2840c7162caa714ac9d52ebaf20f714c7f"
+    },
+    "Mercury_183680": {
+      "session": 2,
+      "id": "Mercury_183680",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "da1cdf5a1894a8af2161394fbf6a12689c4df9eb65810bd35f47c752d8720220"
+    },
+    "NYSEDREGENTS_2011_4_26": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_4_26",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "8a120b5530e444cbc16a44d321c9a09d14d25fb53535985afdec7810bb6228cd"
+    },
+    "NYSEDREGENTS_2007_8_39": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2007_8_39",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "ae0ea63a3a72ec54acfb1039743d66676db3e46e661a6b532efe5a2db0c36a39"
+    },
+    "NYSEDREGENTS_2011_4_8": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_4_8",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "34b0db46becf837db9b3980c19a3925b9fe09fa39b4b21d18c1ad89634657740"
+    },
+    "Mercury_SC_415472": {
+      "session": 2,
+      "id": "Mercury_SC_415472",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "55f62abb08bbb844a583f0403ffa9fd0da0661b289bf3163358cb127ccb575d6"
+    },
+    "Mercury_SC_400602": {
+      "session": 2,
+      "id": "Mercury_SC_400602",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "98a3cfd1ff16fae56595544a86538a115a844275cf82b3d5815770a1b0583ee2"
+    },
+    "Mercury_SC_LBS10947": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10947",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "71deef419a54474d5e1dbe71c0a9637c8250a58e3e6230a1a0d496a6d2778129"
+    },
+    "Mercury_SC_400865": {
+      "session": 2,
+      "id": "Mercury_SC_400865",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "8d98a190d1b571d7693de52bb44c55b9bd1a4598e7f2b97e9c76ae27816e720f"
+    },
+    "Mercury_7018130": {
+      "session": 2,
+      "id": "Mercury_7018130",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "e85a3e3ced4f4b03037347c96675d8c02e05b4124d4ee88771b4ebf8710e54fb"
+    },
+    "Mercury_SC_401822": {
+      "session": 2,
+      "id": "Mercury_SC_401822",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "cc0a1705ea11d26d9f5841131464e775e394602e12852434c24e2a986f22dc57"
+    },
+    "Mercury_416462": {
+      "session": 2,
+      "id": "Mercury_416462",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "e082d5a31a1a2ab46230442aded9d2ee3e3ceef914d0b54641f0fe9cdb56c0f6"
+    },
+    "Mercury_182245": {
+      "session": 2,
+      "id": "Mercury_182245",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "6f2a70f5af9e1fc856e7ca1cd6e396155ef026eb88216f0c96dffd1a0c3478a6"
+    },
+    "Mercury_SC_400175": {
+      "session": 2,
+      "id": "Mercury_SC_400175",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "d4a8d9e3376f3172a939815d98e19e98dce6a1a29536ac4e88543334cf6643ec"
+    },
+    "NYSEDREGENTS_2009_8_27": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_27",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "98d6dcbc3452a1c1d67020c6dfe5ffa5c6f7c3090e3b96de65b0147ecea7a094"
+    },
+    "Mercury_7247905": {
+      "session": 2,
+      "id": "Mercury_7247905",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "bdb493f243ca04cf2670585b433d3b7f8fbfe25aac577b1bd1b30dfa2f4886b8"
+    },
+    "NYSEDREGENTS_2011_4_7": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_4_7",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "14be03df74301fb927682c1338ea8633a95fc08f5e53fd536b888f398e2bc51d"
+    },
+    "LEAP_2003_4_10252": {
+      "session": 2,
+      "id": "LEAP_2003_4_10252",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "615ce5c13c2b940f0300778e0c01ba89846814f7bb0550d0fa8ad7e7dc52bc98"
+    },
+    "Mercury_SC_400010": {
+      "session": 2,
+      "id": "Mercury_SC_400010",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "8ec375a73691f7cd6de6f589291ee69e0a2b7af7225f3e903b3bef9e43da68b8"
+    },
+    "TIMSS_2003_8_pg5": {
+      "session": 2,
+      "id": "TIMSS_2003_8_pg5",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "0736919aa14ef75e8988ac22e60d2698a26293f8e370359a471e5ed669812401"
+    },
+    "NYSEDREGENTS_2007_8_19": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2007_8_19",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "7df5e58094734c4bc82c65cdb6de6a4fdc1a1955c635f8c5b61b20d945499ab4"
+    },
+    "Mercury_SC_401736": {
+      "session": 2,
+      "id": "Mercury_SC_401736",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "a5ae6350c410242242b331315fac16d93562fde9b79ba1d2d8563cd2ae22f53d"
+    },
+    "Mercury_SC_LBS10945": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10945",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "ee7be70366e8761e87e4fb155413b24c139ccfa1481b5d0801851ddbd1585904"
+    },
+    "NCEOGA_2013_5_5": {
+      "session": 2,
+      "id": "NCEOGA_2013_5_5",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "c4c4ff84cd3cdcdb0596eb5e4920fc175f64f8891eb3bf0eb8b570c9d179fcab"
+    },
+    "MCAS_2003_8_13": {
+      "session": 2,
+      "id": "MCAS_2003_8_13",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "5f8b3efe88ad5bad65168b561a95f90bbde5bca3ecb1141306a1f5a0bfcf25c8"
+    },
+    "NYSEDREGENTS_2009_8_31": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_31",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "4a3aa4ac7c2f8d5d539b1e50997f2b5c54c7d075cda9ccc2f55f57d0d0573da0"
+    },
+    "NYSEDREGENTS_2009_8_6": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_6",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 38,
+      "sha256": "f41caf95d012f3717c2695821b573b7ade0c7a1360719b5c6331085294bff97f"
+    },
+    "Mercury_SC_415388": {
+      "session": 2,
+      "id": "Mercury_SC_415388",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "3113703a2eb50c76f93713686a2ee1438ba0d6e788cfab28bc6e3c4b69afba26"
+    },
+    "Mercury_7017080": {
+      "session": 2,
+      "id": "Mercury_7017080",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "b9bdaebe027b18728a5d8b41ef3ed972d6888a5b888a8aa689c822b5efc01724"
+    },
+    "MCAS_2001_8_7": {
+      "session": 2,
+      "id": "MCAS_2001_8_7",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "1e6173146b3e05320d80dbe59adc05bc785c76d601173980f9392d0c56f83691"
+    },
+    "MCAS_2008_8_5712": {
+      "session": 2,
+      "id": "MCAS_2008_8_5712",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "7791845038299996d40eb6f6514df2f118de26e916f68628059f6fe7493acaf9"
+    },
+    "Mercury_7016188": {
+      "session": 2,
+      "id": "Mercury_7016188",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "901f9695e82c50f4fc823caf46757c12b314783a494dfd1b004871103f9faf7b"
+    },
+    "Mercury_7264075": {
+      "session": 2,
+      "id": "Mercury_7264075",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "3024dc4ac6a0d8e5765d5eb6d72306ee535dba7ed453b293c4051ccba6f5d4ac"
+    },
+    "Mercury_SC_LBS10587": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10587",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "aa9ce065110a61bae4b2efe2a27642882bbc5009d4e022857f8c923bc4a62c68"
+    },
+    "Mercury_7227990": {
+      "session": 2,
+      "id": "Mercury_7227990",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "b471f49485d863c343bd061bead037de62d213b4638b8967b0ed43bbacbc54aa"
+    },
+    "NYSEDREGENTS_2009_8_11": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_11",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 47,
+      "sha256": "6cd2d1bfd03139b9b6ca30a74bbed875d3c8a8dbac0d87ff2843c5bdeae6c902"
+    },
+    "Mercury_SC_400237": {
+      "session": 2,
+      "id": "Mercury_SC_400237",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "747ee63b29ccc64b6dc9eec6e9ccfc06754c0343a07e78164ea58ec14d366afb"
+    },
+    "NYSEDREGENTS_2011_4_10": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_4_10",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 39,
+      "sha256": "ca1cd24625318e910627774518a58948ebe3552725c870f0cf37c0dc9327508e"
+    },
+    "NYSEDREGENTS_2011_8_12": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_8_12",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "576fd2486c28c36341c5882bd1e9130efe10226247b39bce39f034f14b398353"
+    },
+    "Mercury_SC_LBS10170": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10170",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "1f75e661f33a533a5c76cc0d87505e9ceb99430daa8866211dafde3a688486d7"
+    },
+    "Mercury_7086730": {
+      "session": 2,
+      "id": "Mercury_7086730",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "78636dda491db811ee278e9cab90962e4e0c38cc4e4598875a7012d9617dbdf0"
+    },
+    "NYSEDREGENTS_2016_4_19": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2016_4_19",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "6065d26fec5ec24af7176d44c13b732b05f7b4716c203bb9a56328e1cb543229"
+    },
+    "Mercury_SC_402105": {
+      "session": 1,
+      "id": "Mercury_SC_402105",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "52a25a98e4ca36b09ce1568b146171fbf685a4a9f55467098c4c87f5286bb19d"
+    },
+    "Mercury_SC_401183": {
+      "session": 1,
+      "id": "Mercury_SC_401183",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "425f9962217d19b046c75e3903f40714223e6241e7a03f30a5fef17d671e9587"
+    },
+    "Mercury_7218750": {
+      "session": 1,
+      "id": "Mercury_7218750",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 45,
+      "sha256": "ad50d559a304b0990a31ebbcdedc729aa49013a32cd6af1e924d6a518ac40177"
+    },
+    "Mercury_SC_400300": {
+      "session": 1,
+      "id": "Mercury_SC_400300",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "89f3280a0a512243bc06285a5788fd387af2e21128ed74922428b589f9e4a88c"
+    },
+    "Mercury_401376": {
+      "session": 1,
+      "id": "Mercury_401376",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 45,
+      "sha256": "c0dbd597adfb4d574a6df7208e37b72c2fdea1a0cee4d986d7f61482f1750c1d"
+    },
+    "NYSEDREGENTS_2005_8_44": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2005_8_44",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 38,
+      "sha256": "f1ac67a367d485fda4a8bc849e8b64c07805e24403e9ca38c3b0c3d5d69b3824"
+    },
+    "NYSEDREGENTS_2016_4_20": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2016_4_20",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 40,
+      "sha256": "aa32d244ad51395d7587b6b526d1374636ac52e455bbc1922dc59475f8b1f7bf"
+    },
+    "Mercury_7024483": {
+      "session": 1,
+      "id": "Mercury_7024483",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "8c6880d50319f04181448605c77fc83de6a4335c5cfd7001d8c6c80a80189a79"
+    },
+    "NYSEDREGENTS_2011_4_24": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2011_4_24",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "933b86d50c6d90dcc6d1ae720a96b29c0cd75f1d5ae6c9ff35106c03e8d69fad"
+    },
+    "Mercury_7130603": {
+      "session": 1,
+      "id": "Mercury_7130603",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "a1d8ad2e700bb8574423c9dab52af2ff89940843e0f5a2c2466345830bd36931"
+    },
+    "MCAS_1999_4_12": {
+      "session": 1,
+      "id": "MCAS_1999_4_12",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 41,
+      "sha256": "664743c02dcbb0af6c20452944db7ac265d73389ac32e6ea0a5ffc8a3039e1c4"
+    },
+    "Mercury_SC_LBS10039": {
+      "session": 1,
+      "id": "Mercury_SC_LBS10039",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 44,
+      "sha256": "ef0ffcd6c8bb790b4288c8f73d9dbaddf418d85fdc45f58db938abc533017c06"
+    },
+    "Mercury_SC_401199": {
+      "session": 1,
+      "id": "Mercury_SC_401199",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "1d1ee24203d8611726a8a22d24955f7d1a8d072d1b05ac94b8f21e2b8ef89747"
+    },
+    "Mercury_7210578": {
+      "session": 1,
+      "id": "Mercury_7210578",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 42,
+      "sha256": "0fb3d99c31c823f72908627e2658161a21189ad91377aa62bc2d300199ac6b2b"
+    },
+    "ACTAAP_2008_7_2": {
+      "session": 1,
+      "id": "ACTAAP_2008_7_2",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "de27702b6c75cd5351223ade8fb8af008c0aca671487e1ee7f6f0826f8a230d5"
+    },
+    "Mercury_SC_LBS10900": {
+      "session": 1,
+      "id": "Mercury_SC_LBS10900",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 42,
+      "sha256": "eb69c504b2478c19e8b7dedb1774330606cf61ad010f2b4af94a0694e99370b7"
+    },
+    "VASoL_2007_5_37": {
+      "session": 1,
+      "id": "VASoL_2007_5_37",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "edda5450e80dfa1e63cc1b8dac95880c8991ff84bc589d142c59fdd14d991642"
+    },
+    "Mercury_7042700": {
+      "session": 1,
+      "id": "Mercury_7042700",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 44,
+      "sha256": "07b6e5688d222ea6322cc7e04a1f062bcc35a103593e7b710932465683b9fa73"
+    },
+    "ACTAAP_2007_7_23": {
+      "session": 1,
+      "id": "ACTAAP_2007_7_23",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "82f431e6e668a069fd600126e2bc2ecf5ea774b9678141ece593353a14f5a54f"
+    },
+    "ACTAAP_2008_5_7": {
+      "session": 1,
+      "id": "ACTAAP_2008_5_7",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 40,
+      "sha256": "909c9ab9999a3308a15a65ca686eda2586d023517c5739806fa69a92f60fb017"
+    },
+    "Mercury_7246348": {
+      "session": 1,
+      "id": "Mercury_7246348",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "c08b147a7e50ffbdc7d346180bce753aed4954609d42e57c1f4297a6b6fe20ae"
+    },
+    "Mercury_7086223": {
+      "session": 1,
+      "id": "Mercury_7086223",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "4456853b7fced7d52c63583cbc76cb232485e5ab724b4bedb9a1758181a00818"
+    },
+    "Mercury_SC_405207": {
+      "session": 1,
+      "id": "Mercury_SC_405207",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "1ab370c3e09472bad1408abccf4eaa867e56d367339fdf72062c0a5a05b16304"
+    },
+    "VASoL_2007_5_28": {
+      "session": 1,
+      "id": "VASoL_2007_5_28",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "cdc4e7cb2048183ba193c22ce41146f11437d904814e2bd18813047afa9be5d2"
+    },
+    "Mercury_SC_401281": {
+      "session": 1,
+      "id": "Mercury_SC_401281",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "5b436b6b916ca08b28634ff915dc00d5a4edb15044d9100c415d5942485ca507"
+    },
+    "Mercury_7133858": {
+      "session": 1,
+      "id": "Mercury_7133858",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "e22628efe35127f0383784abc0f1ade9093d3b52ef600a3b466ca7dde932846a"
+    },
+    "NCEOGA_2013_5_29": {
+      "session": 1,
+      "id": "NCEOGA_2013_5_29",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "b9ec6671a954c707cee4cad12cee172c33f6dd070383de5378152d7c5267762d"
+    },
+    "MEAP_2005_5_1": {
+      "session": 1,
+      "id": "MEAP_2005_5_1",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "55aa60cf01a05fe9f78aca471fae318c178815281f10cc52a5fda990609e774b"
+    },
+    "Mercury_SC_405303": {
+      "session": 1,
+      "id": "Mercury_SC_405303",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "74358b3cc0db93feefaa71b1a6c3d57a085bc5c788ef3b1c4eb7875a1a1ec919"
+    },
+    "ACTAAP_2007_7_4": {
+      "session": 1,
+      "id": "ACTAAP_2007_7_4",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 38,
+      "sha256": "f101f0ee8609aa679da17120389404e03e27bae581910673151061c44495f158"
+    },
+    "Mercury_7041633": {
+      "session": 2,
+      "id": "Mercury_7041633",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "89b516b56437a40c860e8c4de11c80703b2a8bdde276c2d59774493ccefd7f80"
+    },
+    "ACTAAP_2008_7_10": {
+      "session": 2,
+      "id": "ACTAAP_2008_7_10",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "0865ac814bcaa112c0119613e79b9c86503e3be352557af522a072ccab392029"
+    },
+    "NYSEDREGENTS_2014_4_20": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2014_4_20",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 41,
+      "sha256": "5b526143a93c73f63465ae9f60526f5362de934f0cce3510872e891272ef47c5"
+    },
+    "Mercury_402349": {
+      "session": 2,
+      "id": "Mercury_402349",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "19a319f9a7a1d7d7c442ec5dec508c416d84a4073e574aaf6fc215e1be7f1c50"
+    },
+    "Mercury_7090598": {
+      "session": 2,
+      "id": "Mercury_7090598",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "9b8b6bf4f52c0c8d24b9ae097db01fd01147c0980eff1eae8774463f262ddf27"
+    },
+    "ACTAAP_2009_7_4": {
+      "session": 2,
+      "id": "ACTAAP_2009_7_4",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 38,
+      "sha256": "c6ebcd379e49c582452e22006623af305a9f4424105616068388dcc8e9b070ea"
+    },
+    "Mercury_SC_LBS10907": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10907",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "163aa77fbbacdaa55f4bdaab464725916f605815c2b5e6b2136f49effb303b1c"
+    },
+    "NYSEDREGENTS_2009_8_20": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2009_8_20",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "fe8723a9ea212afc304debdf092e8da5fc06b4c9bd0c7b1d9833794c313ef132"
+    },
+    "CSZ_2005_5_CSZ20330": {
+      "session": 2,
+      "id": "CSZ_2005_5_CSZ20330",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 44,
+      "sha256": "867b18848f0fce3cee07c4896d1a7585f54c7d20970526a80267cf8d54e58386"
+    },
+    "Mercury_7008085": {
+      "session": 2,
+      "id": "Mercury_7008085",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "1e208eece10f7b12f88c013b50332e911559d2588aa258e9c56f5652175a6549"
+    },
+    "Mercury_SC_416523": {
+      "session": 2,
+      "id": "Mercury_SC_416523",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "2c23f0baaef47453e49fc917f2fe9c9616bf27c26b5eb83093a14b54653bb0a0"
+    },
+    "TIMSS_2011_8_pg100": {
+      "session": 2,
+      "id": "TIMSS_2011_8_pg100",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "c098703c463bcdb31ee5c871488a6371b1ac62d8bd93a2de7509bdb347334beb"
+    },
+    "MCAS_2009_5_6522": {
+      "session": 2,
+      "id": "MCAS_2009_5_6522",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "109e6681337527cbe5fe50890c9a0de8cc2faff38ea1be0e397b30d0d89a4590"
+    },
+    "Mercury_7041160": {
+      "session": 2,
+      "id": "Mercury_7041160",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 38,
+      "sha256": "62ad8197ab9824a0fc707789b694502962825a698695210a6b48d87db4dbdfb0"
+    },
+    "Mercury_175858": {
+      "session": 2,
+      "id": "Mercury_175858",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 45,
+      "sha256": "95207aae427aec119126346333e9634c00a190c67943ea5573e3816f5344d3fd"
+    },
+    "Mercury_7015645": {
+      "session": 2,
+      "id": "Mercury_7015645",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "d60dc8df5e2ad8af94396f3df46533d2e77328b4a8e9b44039cfee82f19cc3df"
+    },
+    "Mercury_7094238": {
+      "session": 2,
+      "id": "Mercury_7094238",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "bbf2b09205611c0df8242eb191ed752bc1118a1de9700724172d0774db5c1d52"
+    },
+    "Mercury_SC_413558": {
+      "session": 2,
+      "id": "Mercury_SC_413558",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 42,
+      "sha256": "485d4446320f00a7a9187506637747fa79ce60a0e7bdbe5a46222b1f5126fe12"
+    },
+    "Mercury_7017133": {
+      "session": 2,
+      "id": "Mercury_7017133",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "df883c5422bc49add1c1212185f1a1a0f506a265a208e6a809f928b6076375e6"
+    },
+    "Mercury_7085243": {
+      "session": 2,
+      "id": "Mercury_7085243",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 45,
+      "sha256": "7a6985c3b0b857fa3283ffe4c33ca723749f348deac80f4fe8ef5c75241741aa"
+    },
+    "Mercury_SC_407137": {
+      "session": 2,
+      "id": "Mercury_SC_407137",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "21d45c1d990a8328e7b3516b4ac08952a5ff248d9ea5a29af9b7740a386a09d4"
+    },
+    "MEA_2011_8_3": {
+      "session": 2,
+      "id": "MEA_2011_8_3",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "3b07c48bef3edbcd97789c85557f980b28d2fa7a0338ae645996a3de62e5c2c1"
+    },
+    "Mercury_404786": {
+      "session": 2,
+      "id": "Mercury_404786",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "1e801a9a170f919321970f182bbd9199f1f98608a9c9669998ec53a0b1645963"
+    },
+    "Mercury_SC_415541": {
+      "session": 2,
+      "id": "Mercury_SC_415541",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "b897d96fec63f9762d7d6d0024e98f1c555e1ee344a86f506a7fd7d47054cb65"
+    },
+    "Mercury_7006808": {
+      "session": 2,
+      "id": "Mercury_7006808",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 42,
+      "sha256": "98d19b36fa665061808e97e9b32863ba87a80e3c8254282435a3197aaa9c6a4a"
+    },
+    "WASL_2005_8_11": {
+      "session": 2,
+      "id": "WASL_2005_8_11",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "7282200a091b3be8aea9df8b8a0ece4aaa12ab379fbab8136497a76f2a87cdc3"
+    },
+    "Mercury_182018": {
+      "session": 2,
+      "id": "Mercury_182018",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 42,
+      "sha256": "eee18b3a38e1675ed0aa7a98e8ae801bb1e5330f6502c4ea45a6be48b5ffc871"
+    },
+    "Mercury_SC_401765": {
+      "session": 2,
+      "id": "Mercury_SC_401765",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "b87a151507ed679b17bd83ba21c24e5b7448916ba61123e93b355102068453af"
+    },
+    "Mercury_SC_401153": {
+      "session": 2,
+      "id": "Mercury_SC_401153",
+      "band": "short",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 41,
+      "sha256": "25145da6644992003fd55648245ff9ad161926ab1821c489f29c16b49f558a16"
+    },
+    "Mercury_405454": {
+      "session": 2,
+      "id": "Mercury_405454",
+      "band": "short",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "5d78a8ef16b919250399564c50ffbceffcfcaa533ca4c7bcdd9302e597a1037c"
+    },
+    "MCAS_8_2014_13": {
+      "session": 1,
+      "id": "MCAS_8_2014_13",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "1209cf25a2b7c5fe2da3070f0ee761ea5cc05e20156ee5900a3c63c449c23ca7"
+    },
+    "Mercury_7213763": {
+      "session": 1,
+      "id": "Mercury_7213763",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "7cfcceb620573570fce3706cb076e85e4af3b0dbcbdc5b0f630e8879cd3d4eaa"
+    },
+    "Mercury_SC_416173": {
+      "session": 1,
+      "id": "Mercury_SC_416173",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "a10fea2fc367212bf75d60e5faa01accd70fe762a8cbb6ee8beeab67477ea38b"
+    },
+    "Mercury_7041930": {
+      "session": 1,
+      "id": "Mercury_7041930",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "2c6459bd602688bc473f8cb4ce8bdbb95e18236c34acfa72ae274fe62b8c7cdb"
+    },
+    "Mercury_SC_LBS10618": {
+      "session": 1,
+      "id": "Mercury_SC_LBS10618",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "f056458a6547279e2611e45a148ad3606c71c75d6e7a7c33cf85ec42b1842834"
+    },
+    "Mercury_7004183": {
+      "session": 1,
+      "id": "Mercury_7004183",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "458a14f95649742ad2129bb9cd434adf555597ccf403d8f9dece74ce62e4afef"
+    },
+    "NYSEDREGENTS_2015_8_26": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2015_8_26",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 38,
+      "sha256": "787ee08d06448a882535de58e6193aa21d201b695885c94ce526e4f40f4aa9d9"
+    },
+    "Mercury_SC_LBS10042": {
+      "session": 1,
+      "id": "Mercury_SC_LBS10042",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "bde1cb15318cd28764bf05c46839069e1f0ee8cf151bfbcb300d5a997468b2fd"
+    },
+    "NYSEDREGENTS_2013_8_14": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2013_8_14",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "15e103c520c9e7c330333444f8f1832501abade603be585a0724748261451df4"
+    },
+    "Mercury_7217613": {
+      "session": 1,
+      "id": "Mercury_7217613",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "804c8ada139ed56e4583912af4d3aada4cf9d62e5e8cf25af67c78a7a35f96e5"
+    },
+    "NAEP_2009_8_S10+2": {
+      "session": 1,
+      "id": "NAEP_2009_8_S10+2",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "4cf313c6c04fabc4492bf37556b852a098130dc6520c405f1a4febc763f01fd6"
+    },
+    "NYSEDREGENTS_2012_8_9": {
+      "session": 1,
+      "id": "NYSEDREGENTS_2012_8_9",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "7d5736bfbd0a4e35ba89e81c6fb91ddb38e6bcf5475525c915feffcba18512ef"
+    },
+    "Mercury_7029855": {
+      "session": 1,
+      "id": "Mercury_7029855",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "d3dba1349bd660782287316cc633318e761881379ebb854e9d4c2a41b28687f5"
+    },
+    "Mercury_7216790": {
+      "session": 1,
+      "id": "Mercury_7216790",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "fe8732a3d961ae82ad05c2cae3826695e273c2bdf419afdfd83051865a97635b"
+    },
+    "Mercury_SC_400125": {
+      "session": 1,
+      "id": "Mercury_SC_400125",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "0264da2b065d139578d5e88443a5a8c0fdd4cd69830272e6fbba1937626f1180"
+    },
+    "ACTAAP_2008_7_16": {
+      "session": 1,
+      "id": "ACTAAP_2008_7_16",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "8d8d610bdce794f5bb466d2f2ba23914552cb43b81815c76267155b00f1fb8a4"
+    },
+    "Mercury_SC_401211": {
+      "session": 1,
+      "id": "Mercury_SC_401211",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "b3e9bc0a491a4be45fd9c20697f7695acf616d7fbfe50e6a0a80d00e471637dd"
+    },
+    "Mercury_SC_401780": {
+      "session": 1,
+      "id": "Mercury_SC_401780",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "d221a5e9dc28380e4885d259725340ab61fc9ea8201a1714b426ebe9a2c3b67d"
+    },
+    "Mercury_178938": {
+      "session": 1,
+      "id": "Mercury_178938",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "d8db6e3aa4eb95ac01761d26de0655fb1e0a03256e50b4982a70cfa958984ebc"
+    },
+    "Mercury_7001575": {
+      "session": 1,
+      "id": "Mercury_7001575",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "ee69db9be43993a4a1c1521fd0aa8d038da85f798ea1c34c0db85cba1aff3f80"
+    },
+    "Mercury_7033530": {
+      "session": 2,
+      "id": "Mercury_7033530",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 42,
+      "sha256": "b75611518225254d0785345af1a884690571a8afc2b281e697de3e31a49dbd18"
+    },
+    "NYSEDREGENTS_2008_8_15": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2008_8_15",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "3e1530ba98a9a74c2ce42ca93327ccf70139b5d72f0291585dc0578117d12948"
+    },
+    "Mercury_7222303": {
+      "session": 2,
+      "id": "Mercury_7222303",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "3f72f77046055d1af46224b6abbb2909897b4066fa55645f20b3c7419cde107a"
+    },
+    "Mercury_7001208": {
+      "session": 2,
+      "id": "Mercury_7001208",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "98f6f64270a810d6e73e876f7106964d6b5d789845ab5560b60cb6439d78a78a"
+    },
+    "NYSEDREGENTS_2010_8_13": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2010_8_13",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 36,
+      "sha256": "3d88360aaef71836ead836d45e9addaec6f254e9068a6146f00933ea860f0047"
+    },
+    "NYSEDREGENTS_2013_8_41": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2013_8_41",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "40c6b738d7ff1b51fc5d640d5e213b712076d6ea40521fe66af704e3ca572c66"
+    },
+    "Mercury_SC_400183": {
+      "session": 2,
+      "id": "Mercury_SC_400183",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "47b2b9a4609359c8fba730b8938fefd15c992de0c5b0fd303761b2e45e35ac65"
+    },
+    "MCAS_2015_5_11": {
+      "session": 2,
+      "id": "MCAS_2015_5_11",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "3dd8a4e3f1d352efbc66b5c9b9ffa38d1a7424a2fe042dd5cfaf72a855fdc5d8"
+    },
+    "Mercury_7007473": {
+      "session": 2,
+      "id": "Mercury_7007473",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "334b2185d1d5dc5dcd6833b1afc99fe466288d680878e770fc04b651af44c73d"
+    },
+    "Mercury_400158": {
+      "session": 2,
+      "id": "Mercury_400158",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 40,
+      "sha256": "1960dcda45ad6e0e21a20cf753ebf267fadb2a2c9ee6c514d18ecb374d2c46fc"
+    },
+    "Mercury_SC_406653": {
+      "session": 2,
+      "id": "Mercury_SC_406653",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "414217e5f855a3e67f8b734f9ed8704185f92b27e71f1377c7bddf13eccb86e3"
+    },
+    "Mercury_400396": {
+      "session": 2,
+      "id": "Mercury_400396",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "8f082b8789d023e52e6764b465197a25f5c02ac4f585b37e08b60441f0d2b228"
+    },
+    "ACTAAP_2007_7_14": {
+      "session": 2,
+      "id": "ACTAAP_2007_7_14",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 45,
+      "sha256": "fdb1c2800bb98560e10662c3b8e682896a6eda17c81e59db223b79d159fc9b53"
+    },
+    "Mercury_SC_402071": {
+      "session": 2,
+      "id": "Mercury_SC_402071",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "16ac4193b88931478ca5e75228e8b02a8fc4a46670f01680fd8619abf8383fe5"
+    },
+    "Mercury_404991": {
+      "session": 2,
+      "id": "Mercury_404991",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 44,
+      "sha256": "1eab898eb2c49fd2e478d7fe2f2a51d50637ba5d8f5c103057a9b8c1523eb405"
+    },
+    "Mercury_SC_LBS10388": {
+      "session": 2,
+      "id": "Mercury_SC_LBS10388",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 48,
+      "sha256": "ad1d93f4c231e2f2c77f21d5460875a0812b7e1f508959974f9858f7382083f3"
+    },
+    "MCAS_2016_5_16": {
+      "session": 2,
+      "id": "MCAS_2016_5_16",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 46,
+      "sha256": "73ddf777509e73d06db116cb2fe37e327a5933d51592e8fa314357431aa4d455"
+    },
+    "Mercury_SC_401283": {
+      "session": 2,
+      "id": "Mercury_SC_401283",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 49,
+      "sha256": "43669d31ccb988e3e4af97b80ee96fde0fe097cce585970fa46e7e3573f924d0"
+    },
+    "MEA_2016_5_3": {
+      "session": 2,
+      "id": "MEA_2016_5_3",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 43,
+      "sha256": "7829c64792e45166854a06d02e31756771f1a54c9db56519234929e319f35334"
+    },
+    "Mercury_SC_400359": {
+      "session": 2,
+      "id": "Mercury_SC_400359",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 41,
+      "sha256": "1d87c99936a33550d853f95bcbdac10c508c1bf091074e70b732b809f74eb56a"
+    },
+    "Mercury_SC_400402": {
+      "session": 1,
+      "id": "Mercury_SC_400402",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 41,
+      "sha256": "fb0ad5bc410d7524cfd7e17846ea3d489955a0aab0942e0fa831c04f396c02a6"
+    },
+    "Mercury_7011323": {
+      "session": 1,
+      "id": "Mercury_7011323",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "3fd62709c1115e1c2278cf566f2765bd9d8cef924271dd0361a051e9b8a4f574"
+    },
+    "MCAS_1998_4_19": {
+      "session": 1,
+      "id": "MCAS_1998_4_19",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 40,
+      "sha256": "d8496e9eb03661a9482ce7b19f0079425dda6d2c56362ee93bf2b617f3300396"
+    },
+    "MCAS_2012_8_23651": {
+      "session": 1,
+      "id": "MCAS_2012_8_23651",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "588069acc91d9bf2c108bcc7743e0da6471bb7db0acac5752db7fc85c98ee47d"
+    },
+    "TIMSS_2003_8_pg80": {
+      "session": 1,
+      "id": "TIMSS_2003_8_pg80",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "737a2e646f53e6dd558bbeb3a5390f71d50212aa8a54d7cf67d1f32215d3f188"
+    },
+    "TIMSS_2007_8_pg60": {
+      "session": 1,
+      "id": "TIMSS_2007_8_pg60",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "f162fca95422ce45291cc07bfedae07c80f8ac41f180eec5e94509dcff2afe41"
+    },
+    "Mercury_SC_401357": {
+      "session": 1,
+      "id": "Mercury_SC_401357",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "8ea1246af17f840c30a91b70d1693f2629952154b218375810c95df7c73b69d0"
+    },
+    "Mercury_SC_LBS10664": {
+      "session": 1,
+      "id": "Mercury_SC_LBS10664",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "00fda79b6ec1c0b3df4bd73df94ee1fbf9fd3fab60632be74c6308f945d05c84"
+    },
+    "CSZ10358": {
+      "session": 1,
+      "id": "CSZ10358",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 39,
+      "sha256": "3ca3332bd620845293aaefa44db5c8311fbabb71609977d2110817c25b797b58"
+    },
+    "TIMSS_2003_8_pg94": {
+      "session": 1,
+      "id": "TIMSS_2003_8_pg94",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 41,
+      "sha256": "fff51d8f280de6deb40c09f3e9973e0fddd4939b9e3d87177361561890a98eab"
+    },
+    "Mercury_SC_405086": {
+      "session": 2,
+      "id": "Mercury_SC_405086",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "f34098ec9023a6eb5fc455868b2c58687ed2b1408ae015fa73cee51b49d4fd79"
+    },
+    "ACTAAP_2009_5_8": {
+      "session": 2,
+      "id": "ACTAAP_2009_5_8",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "2c55fbc322c02e6de418b5c8539d802891d50b3950a91de8f21fa39eed2c50eb"
+    },
+    "Mercury_SC_401361": {
+      "session": 2,
+      "id": "Mercury_SC_401361",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "cc4174e690c9f0e710f2475eddcc308090615ff688c73d45838beddf198bc634"
+    },
+    "MCAS_2011_8_15365": {
+      "session": 2,
+      "id": "MCAS_2011_8_15365",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 43,
+      "sha256": "5797859f9631c80b58a4f73095062acbd32f4114bca8ade208eca01460257194"
+    },
+    "Mercury_7212398": {
+      "session": 2,
+      "id": "Mercury_7212398",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 49,
+      "sha256": "9949835f1ca77dec737de2fe5ccadccd799d39af367a9449a2817244ab788085"
+    },
+    "Mercury_SC_401290": {
+      "session": 2,
+      "id": "Mercury_SC_401290",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "510be46ae74f25889931cd308da5c733fbe115ff756b6ec6b8627079537d8f3f"
+    },
+    "MCAS_2012_8_23640": {
+      "session": 2,
+      "id": "MCAS_2012_8_23640",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "97a541746942b583f33734df43c386413593d976360065dbe04fb19fb6d3c2d7"
+    },
+    "CSZ20754": {
+      "session": 2,
+      "id": "CSZ20754",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 48,
+      "sha256": "3d997f41b7a2f95a636f64a56b0be2f430a0a6ecf5d1f86cc8b140c8238481e6"
+    },
+    "Mercury_7086748": {
+      "session": 2,
+      "id": "Mercury_7086748",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 47,
+      "sha256": "b6d42c2f15db224a9ec282e279058171295fb22e464c93cdd360102bdb520ab2"
+    },
+    "NYSEDREGENTS_2010_8_16": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2010_8_16",
+      "band": "short",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 46,
+      "sha256": "55123453aaf2c1c3f57ddd79f5f78049a1fe058803b81f3b2da8b44274b65c94"
+    },
+    "NCEOGA_2013_8_9": {
+      "session": 1,
+      "id": "NCEOGA_2013_8_9",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 87,
+      "sha256": "bf1a01eea574499f7e6971733333d40f6caaba6f037abf3dc3ab5b0f81a9ede8"
+    },
+    "Mercury_SC_415409": {
+      "session": 1,
+      "id": "Mercury_SC_415409",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "67eb29acaebf3dbc29d83465c037f714f0972689275a8196bf2d744e0cd0b58d"
+    },
+    "ACTAAP_2011_5_12": {
+      "session": 1,
+      "id": "ACTAAP_2011_5_12",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "e0f1c6ac9598c4f1aee8537d35db3815eebd8e35d44c6b519d7abba142b08adf"
+    },
+    "MCAS_2006_9_16": {
+      "session": 1,
+      "id": "MCAS_2006_9_16",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 99,
+      "sha256": "e58d605804d35b12c2783fbed70056615337b5cb6d40553092b7fca14bb13b77"
+    },
+    "ACTAAP_2009_7_16": {
+      "session": 1,
+      "id": "ACTAAP_2009_7_16",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 109,
+      "sha256": "35c6a315092b95ce5f1c4fa381085898784d7a01b4179c46259a7de604171f60"
+    },
+    "MCAS_2007_8_5174": {
+      "session": 1,
+      "id": "MCAS_2007_8_5174",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 106,
+      "sha256": "08c85c456adeea6c98bdf89c637ad73ad6aaea9d9027d2592a4edfb5f2d34d96"
+    },
+    "Mercury_7185308": {
+      "session": 1,
+      "id": "Mercury_7185308",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 111,
+      "sha256": "27a96fc4e7ffc74effaf0e6d8de8773315ffda69fbd0b3119ebc42f6734da038"
+    },
+    "MCAS_2005_8_35": {
+      "session": 1,
+      "id": "MCAS_2005_8_35",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "65920bf5827a26dab43f97324c8c10a1bf790d9ab7d7d005d3bb726d198f5367"
+    },
+    "Mercury_7283640": {
+      "session": 1,
+      "id": "Mercury_7283640",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "bf1039c0063aa5f2bba96e4694d843802bdf7f5ba2e82c1b087019551ecc07c1"
+    },
+    "Mercury_7217508": {
+      "session": 1,
+      "id": "Mercury_7217508",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "1745c8eb909cbb8c0b4f622f0a23d20de3f5031d3e037ed53b008683f271e5e2"
+    },
+    "Mercury_7097545": {
+      "session": 1,
+      "id": "Mercury_7097545",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 101,
+      "sha256": "c6ca3cfc2237b303faee069ccab203c0fcb1d48d7d0db2f7d849d317bfeb3943"
+    },
+    "MEAP_2005_8_34": {
+      "session": 1,
+      "id": "MEAP_2005_8_34",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 133,
+      "sha256": "94e52c67c677a80eda306a659c3b24890151f53c7fd76c29c7bc742b8a6115f1"
+    },
+    "Mercury_SC_407699": {
+      "session": 1,
+      "id": "Mercury_SC_407699",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "4b98b65a40be933c35edf7a7c02481eaec521ea6f3a989b59c0bff8469ae9571"
+    },
+    "Mercury_SC_407501": {
+      "session": 1,
+      "id": "Mercury_SC_407501",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "7b6b69c77bfdb114b1fe6bab41f183e25c838d093b5e6286f69ff9416c66f8fa"
+    },
+    "NCEOGA_2013_5_8": {
+      "session": 1,
+      "id": "NCEOGA_2013_5_8",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "315106af24a3cd383aace12d5dba00bb772c2fcc715c46669fe44f48c63eaba3"
+    },
+    "AIMS_2008_8_8": {
+      "session": 1,
+      "id": "AIMS_2008_8_8",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "614f8460cbd2955223fa88f294d340331208b53b77cedfe7a6959923aecb5b3f"
+    },
+    "Mercury_7122868": {
+      "session": 1,
+      "id": "Mercury_7122868",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 88,
+      "sha256": "1b48c2c7ccd691fdd4aba83a072a4f63ece4f82cf8b2ddc69b52c717dbb6dcae"
+    },
+    "ACTAAP_2008_7_14": {
+      "session": 1,
+      "id": "ACTAAP_2008_7_14",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "2a414f14191b6078f181e6be0d33833f51d486a40ab905b7f73ebd3072d7b29f"
+    },
+    "Mercury_7233450": {
+      "session": 1,
+      "id": "Mercury_7233450",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 91,
+      "sha256": "9b963000d590758de74c947a70c490c9173a3b9f3159d82c36da23b7224708a3"
+    },
+    "AKDE&ED_2008_4_6": {
+      "session": 1,
+      "id": "AKDE&ED_2008_4_6",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "11c3618358b084911cf5cbc0fc9aa94345048f620f606fc0f2b4776a9f43ee30"
+    },
+    "AKDE&ED_2012_4_31": {
+      "session": 1,
+      "id": "AKDE&ED_2012_4_31",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 95,
+      "sha256": "223b7f4b0fb49239075229ff56963db7694034739fc32d0b7c624d7247079bcb"
+    },
+    "Mercury_417165": {
+      "session": 1,
+      "id": "Mercury_417165",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 93,
+      "sha256": "edc3bf5c8fd736561db104d914ec0a571e8680af77508175288d608390ded629"
+    },
+    "Mercury_7221305": {
+      "session": 1,
+      "id": "Mercury_7221305",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "0a2aa215dfd0ad5b7ef9949efe3a7dbe99cb8181af1638e67ce5974ddec2760c"
+    },
+    "AIMS_2008_8_9": {
+      "session": 1,
+      "id": "AIMS_2008_8_9",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 89,
+      "sha256": "2cdff7797a4e3f61d8407407175e82fd703b8491a0c6f31f52e521da98da9304"
+    },
+    "ACTAAP_2010_5_3": {
+      "session": 1,
+      "id": "ACTAAP_2010_5_3",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 84,
+      "sha256": "639e1302d65bd8e4aadf43c72c869954cea86f82fad645bc19cd8af751e6cdc0"
+    },
+    "MCAS_2016_8_3": {
+      "session": 1,
+      "id": "MCAS_2016_8_3",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 97,
+      "sha256": "9653f74d27f5b61afc6e339280cb2c9d968f6e8179cc2ce3539dd5a1830bf488"
+    },
+    "Mercury_402206": {
+      "session": 1,
+      "id": "Mercury_402206",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 138,
+      "sha256": "293578083d8546bbbc8ce13e06c4a76ce33812b4075e74fdcda5110ec28b0482"
+    },
+    "Mercury_7205958": {
+      "session": 1,
+      "id": "Mercury_7205958",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "bcce2a43dd738e3d8330dc99bb0af89d523713e951ef40ea21fd66168a9a31bb"
+    },
+    "Mercury_412056": {
+      "session": 1,
+      "id": "Mercury_412056",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "6194235a1b5b05dbf7255d111265b489f4dfaeae215bc4807c18fec75a6bb50f"
+    },
+    "Mercury_7154525": {
+      "session": 1,
+      "id": "Mercury_7154525",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 89,
+      "sha256": "1f702836feb4a73a73c884f9af30c4f022764a3652cbd4e2c8b41f11cc0a847a"
+    },
+    "Mercury_7218558": {
+      "session": 1,
+      "id": "Mercury_7218558",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 97,
+      "sha256": "b9e9c6c3cb839567c359e4c77922220d1afac288baa220ce7e59d225fd31857a"
+    },
+    "Mercury_7057750": {
+      "session": 1,
+      "id": "Mercury_7057750",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 91,
+      "sha256": "556b9e665d354f07de874756645bdaa85c3b0d827bac179be83f80daf7a497f2"
+    },
+    "Mercury_7092103": {
+      "session": 1,
+      "id": "Mercury_7092103",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 100,
+      "sha256": "0e58000b1b0be2222b0662838a4011f0d349a1592fa5b750043a3edaf6f1ed07"
+    },
+    "MCAS_2011_8_17687": {
+      "session": 1,
+      "id": "MCAS_2011_8_17687",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 87,
+      "sha256": "7bad45b2787f3a6ad5fe7062fe702746e08aa3be0081f976a66c4ca12c1aaca4"
+    },
+    "NAEP_2009_4_S11+2": {
+      "session": 1,
+      "id": "NAEP_2009_4_S11+2",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "b810b5af486f5e0da22add2bc41a56f94fbcb1e538866401ac12ff9a1309b791"
+    },
+    "OHAT_2008_5_13": {
+      "session": 1,
+      "id": "OHAT_2008_5_13",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 141,
+      "sha256": "f02bff79d8fff2a618fe60af13e4630af924558cf6a3831c6d2fffa4681aff8a"
+    },
+    "Mercury_7142135": {
+      "session": 1,
+      "id": "Mercury_7142135",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 96,
+      "sha256": "ff70a7910b1328b76ecf17d5522a0de9e3395a92a05e8eb650a76f4c8a20b1df"
+    },
+    "Mercury_7097265": {
+      "session": 1,
+      "id": "Mercury_7097265",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 113,
+      "sha256": "7ca2c82872d28770373d7bbe0f9b998701a6b880a2d4402f72f2ffad303fcaea"
+    },
+    "Mercury_7207428": {
+      "session": 1,
+      "id": "Mercury_7207428",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 119,
+      "sha256": "9748c56f629bac68c5af11a1b9b4b2ff1562d46921790961a7ea8d6ffa292e22"
+    },
+    "Mercury_7018305": {
+      "session": 1,
+      "id": "Mercury_7018305",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "c4327a6d0531361bb4b2a4dd309ae590567c3cbfff959b636299fe686f9e5193"
+    },
+    "MCAS_2012_8_23647": {
+      "session": 1,
+      "id": "MCAS_2012_8_23647",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 88,
+      "sha256": "b958cdaee3ea786e8115528f82e4fff1b0c4d4a9e3214cfb1519ad31dd75569f"
+    },
+    "Mercury_SC_406041": {
+      "session": 1,
+      "id": "Mercury_SC_406041",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "88886297d1b50cbd962087aef42d948b917fae6b32d283d67aba8b4fc7a03664"
+    },
+    "Mercury_7026635": {
+      "session": 1,
+      "id": "Mercury_7026635",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "659a459f77cade0492161b70191c8ba77db6497d56e83f36c35f4d3e1d685bf9"
+    },
+    "Mercury_7172218": {
+      "session": 1,
+      "id": "Mercury_7172218",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 101,
+      "sha256": "e7e496973ced1f1710933c39d66c9f11f39798fa1cfb3de5193ed115e56b4c1a"
+    },
+    "MCAS_2012_5_18": {
+      "session": 1,
+      "id": "MCAS_2012_5_18",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "9dc38505b4c0c50edfb559dca9e0a06712048b529e011a7e39c142701d0851a2"
+    },
+    "Mercury_SC_407435": {
+      "session": 1,
+      "id": "Mercury_SC_407435",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "33bd7afe93cc0493d2d0df6f6b5b673f2ad1dee92759d167abc5f1185b1692aa"
+    },
+    "Mercury_7216370": {
+      "session": 1,
+      "id": "Mercury_7216370",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 113,
+      "sha256": "a03ff2d004c861a51fb90d4f7463bcfd317d5bdf63a33dbc95d3e9eac5072958"
+    },
+    "Mercury_7145303": {
+      "session": 1,
+      "id": "Mercury_7145303",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "335c028db22efdc59964db50f33c10f3d718e18b69edaddf05b959b99fdb8ac6"
+    },
+    "Mercury_7057628": {
+      "session": 1,
+      "id": "Mercury_7057628",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "f280c39c7d478b41e523bcd812f12a7bbd22cc080e93fa34c234375f1e0fc74b"
+    },
+    "AIMS_2008_8_14": {
+      "session": 1,
+      "id": "AIMS_2008_8_14",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "60490dc8b6390c438831693754150e2432ba6db0e9c74913b17d76f0a2194b40"
+    },
+    "Mercury_7189350": {
+      "session": 1,
+      "id": "Mercury_7189350",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 109,
+      "sha256": "46a991c81e510490217d3659d51075afde25ab4431a78b869cf34f5d290ab80d"
+    },
+    "Mercury_SC_400011": {
+      "session": 1,
+      "id": "Mercury_SC_400011",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "59cce2b1c33c2ebaca0bc6def85edfef0924d6667f6bc98d2b9ed7496c860fd8"
+    },
+    "Mercury_7135730": {
+      "session": 1,
+      "id": "Mercury_7135730",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 140,
+      "sha256": "00f13b07a8e4150a9ad5f195e3937407824a3acb6fab64b315e82501715134e4"
+    },
+    "MEA_2013_8_5": {
+      "session": 1,
+      "id": "MEA_2013_8_5",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "88ebad34f80613b8655b7e0b16836924d10004764b0284448d0b47de4f6c7667"
+    },
+    "Mercury_SC_408562": {
+      "session": 1,
+      "id": "Mercury_SC_408562",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 90,
+      "sha256": "901d9bcd1f251fc007506cbc06e3b10ae97753c06cf9021b7979d28d3f0922ec"
+    },
+    "MCAS_2015_5_12": {
+      "session": 1,
+      "id": "MCAS_2015_5_12",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "6ae45b9ad637204997b621313cf6319f808b214137e48346c14ec008e0782777"
+    },
+    "VASoL_2010_3_7": {
+      "session": 1,
+      "id": "VASoL_2010_3_7",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "c5e8426b378ca7d8533c4e67a61ca89c3b8c971142cbcf10082d1f0c59e33107"
+    },
+    "Mercury_7212713": {
+      "session": 1,
+      "id": "Mercury_7212713",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 97,
+      "sha256": "ddee41b398ab0c7f37208382a9d5973c478e8496720dbeb21514853feb64bc98"
+    },
+    "MCAS_1999_8_21": {
+      "session": 1,
+      "id": "MCAS_1999_8_21",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "903fb7fe4ab357a03cecde9e026dc40da46473dc4b14a6c1479fbdcc903ff5d6"
+    },
+    "MSA_2013_5_12": {
+      "session": 1,
+      "id": "MSA_2013_5_12",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "72ab3fcee7a5a3d2146211c3e94ed3d4adaee2df0bbc09fc21b36d638acfa6de"
+    },
+    "TAKS_2009_8_18": {
+      "session": 2,
+      "id": "TAKS_2009_8_18",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 91,
+      "sha256": "b814f9a73f49e41510439308056d3f60afaf825596192899531f289675b65b77"
+    },
+    "Mercury_7024973": {
+      "session": 2,
+      "id": "Mercury_7024973",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 93,
+      "sha256": "99e212e97431d03154cd1f11c1a0957f7436f7df7f9db8ef40c471c3ea8dbafc"
+    },
+    "NYSEDREGENTS_2011_8_20": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2011_8_20",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 97,
+      "sha256": "b26b4982f1864ab1a4b246f5d4fa9dbc9939cec3a6d5b26119e26447ed5cfb7e"
+    },
+    "Mercury_7120715": {
+      "session": 2,
+      "id": "Mercury_7120715",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "721c73c2f83104d388466838a27cee7409e2b506820af7efedbb318a8b102fd9"
+    },
+    "Mercury_SC_414042": {
+      "session": 2,
+      "id": "Mercury_SC_414042",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 96,
+      "sha256": "4851cedc385029c0d722f19ba99b4281a0f721d94e869e81775ed8b0084cb384"
+    },
+    "TIMSS_2003_8_pg32": {
+      "session": 2,
+      "id": "TIMSS_2003_8_pg32",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 104,
+      "sha256": "0c39bf5852d40e1094ac0877c7510ff16772a41d6d1dc239b0ada1ae11339ad3"
+    },
+    "Mercury_7137760": {
+      "session": 2,
+      "id": "Mercury_7137760",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 88,
+      "sha256": "069a083873cb96c306d33c6c2fa64f06f817c5c6f14585c3903b03c59b5753e2"
+    },
+    "Mercury_7206098": {
+      "session": 2,
+      "id": "Mercury_7206098",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "b67e474d7cf134746cf3b51be4d3fb259b52e29847d67194400269acf29a0bcb"
+    },
+    "MCAS_2006_8_29": {
+      "session": 2,
+      "id": "MCAS_2006_8_29",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "1929a4e042a43cdfde77985004894be2171785237150bb784147f211e4362b5c"
+    },
+    "MCAS_2007_8_5190": {
+      "session": 2,
+      "id": "MCAS_2007_8_5190",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "f6ad1dd831f2cbf5d7d52a2069cff86133838f7dd42e325e9324cc29b75e642a"
+    },
+    "Mercury_7112175": {
+      "session": 2,
+      "id": "Mercury_7112175",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "26a4cff435a5a74dca79bbdd8fba777df461a8bbf1f6f12780860b5e72113db9"
+    },
+    "Mercury_7176173": {
+      "session": 2,
+      "id": "Mercury_7176173",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 127,
+      "sha256": "e2b6302a39c4d24e9a7fa9575fe344ecf611f9078fe89069228f9d9027a94917"
+    },
+    "TAKS_2009_5_39": {
+      "session": 2,
+      "id": "TAKS_2009_5_39",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 101,
+      "sha256": "0a9d6272573fe018b2d20c72af0eb59b3541064e583d542d7cd52610efd2cf41"
+    },
+    "Mercury_7188475": {
+      "session": 2,
+      "id": "Mercury_7188475",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "cf2b50e398c59846d360f0d9c5aead2322c2a98b4a9c744306fd4651d1b8c404"
+    },
+    "MDSA_2007_4_49": {
+      "session": 2,
+      "id": "MDSA_2007_4_49",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "648a1e962f93d84014398dda43f6ce57edfe24ddcd84574d3d401a878e247307"
+    },
+    "Mercury_7163660": {
+      "session": 2,
+      "id": "Mercury_7163660",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 90,
+      "sha256": "25430367b1179da706a35a950d41b452338e15355f54d945ad39a1e9588a4a05"
+    },
+    "AKDE&ED_2008_4_27": {
+      "session": 2,
+      "id": "AKDE&ED_2008_4_27",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 95,
+      "sha256": "7c4979e154ca264696e925417b191811b2160e032df451fcd6b948354095075f"
+    },
+    "Mercury_7004515": {
+      "session": 2,
+      "id": "Mercury_7004515",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "d58fb893e07ec00465fe763a537455d21272e9d9f9616885d5830ee81066264c"
+    },
+    "Mercury_7080938": {
+      "session": 2,
+      "id": "Mercury_7080938",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 93,
+      "sha256": "cf4868627b2d457fef5764d2fc0a2b7b1c36095e27c1ec3aa094ec005c28abb6"
+    },
+    "NAEP_2000_8_S21+1": {
+      "session": 2,
+      "id": "NAEP_2000_8_S21+1",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "59de4d8f5958e0b11a369a723bb18859f8f4b0343b2ccec82d4132e69d7d54d1"
+    },
+    "Mercury_7098963": {
+      "session": 2,
+      "id": "Mercury_7098963",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 89,
+      "sha256": "ecc9ae8b88ba771334c73c8b3e9807010f9f7f8885bac2db660851d85bb866a5"
+    },
+    "Mercury_7072415": {
+      "session": 2,
+      "id": "Mercury_7072415",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 100,
+      "sha256": "dd1717c7cd3aa4591ad5e923715928fcc3d551a89702a843cf7f0c5c5933e5d9"
+    },
+    "Mercury_400223": {
+      "session": 2,
+      "id": "Mercury_400223",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 110,
+      "sha256": "692d0c7c7469d3a0b8dd13e94d98a661fe708cfbc725637583fcabab7191bd58"
+    },
+    "TIMSS_2003_8_pg34": {
+      "session": 2,
+      "id": "TIMSS_2003_8_pg34",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 91,
+      "sha256": "3561516209e14b0d843deee710025f78044a19abb4797c31602ff5ad97a88658"
+    },
+    "Mercury_7030153": {
+      "session": 2,
+      "id": "Mercury_7030153",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 84,
+      "sha256": "810205e96bf656736e79f7f8704cdeb9558d84d1c29f46ea29a516a20d8ec28d"
+    },
+    "Mercury_7164605": {
+      "session": 2,
+      "id": "Mercury_7164605",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "78cb95e58a72d48ddfb04c0f8e4cb243d302ddd638ab9b82f8d15004dc8e55e5"
+    },
+    "Mercury_7161000": {
+      "session": 2,
+      "id": "Mercury_7161000",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "ca25c4d3412f80560265aac1a8cbbd3399b267011a4e94a5eaae6f50c45ce8de"
+    },
+    "VASoL_2010_3_38": {
+      "session": 2,
+      "id": "VASoL_2010_3_38",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "28bb6ddfb4a7bffee5c6a0ff227cbeba26a04ff44fc126ff3a475924c2d2d0ce"
+    },
+    "Mercury_SC_417675": {
+      "session": 2,
+      "id": "Mercury_SC_417675",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 81,
+      "sha256": "c854020b9ffa01fab95194463ad1a8b382d99fd39b1504b835e9c77a8143f454"
+    },
+    "Mercury_7248518": {
+      "session": 2,
+      "id": "Mercury_7248518",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "c6ceafbda0650ea4bcf4f651ee0686df025d252b407d7041a1ead9301343b962"
+    },
+    "Mercury_7263113": {
+      "session": 2,
+      "id": "Mercury_7263113",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 87,
+      "sha256": "7e32fd4ed13f9d4c64e13f25096f221b88c7133fbcad929ba6abc104999b60df"
+    },
+    "Mercury_SC_406463": {
+      "session": 2,
+      "id": "Mercury_SC_406463",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 114,
+      "sha256": "0097bfc687549f8fa348ff44739b07801f2f49e6a8ddd189237372e091c361c4"
+    },
+    "MCAS_2004_9_6": {
+      "session": 2,
+      "id": "MCAS_2004_9_6",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 120,
+      "sha256": "1658e6c1f5bd8eb8414af8a209e9aa8612e26b6b7a729de70f67566ef0b6eb82"
+    },
+    "MCAS_2006_9_23-v1": {
+      "session": 2,
+      "id": "MCAS_2006_9_23-v1",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 103,
+      "sha256": "371c6597d00c5ae2c61deb8c04d30c6406085dde06f0ae3dc469dbe9557bbb10"
+    },
+    "MCAS_2015_5_9": {
+      "session": 2,
+      "id": "MCAS_2015_5_9",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "da930816a80ce6c64d226e79f98a586c1fcf108ae14e6a5ede8d8c2b61979677"
+    },
+    "Mercury_SC_416525": {
+      "session": 2,
+      "id": "Mercury_SC_416525",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 90,
+      "sha256": "2656deade85cc43b50af32cb8014e420dea595f473d09c728151e8a7d6ab05ad"
+    },
+    "Mercury_7175613": {
+      "session": 2,
+      "id": "Mercury_7175613",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "73b5fd2c6f87b85548a446655fbf4938b9e998fec2c193a93de58ca071cb65af"
+    },
+    "Mercury_7137708": {
+      "session": 2,
+      "id": "Mercury_7137708",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 100,
+      "sha256": "a2c0e2e09a72ed95464be23f740d96af10c89a731e523c9bdc577fee80834980"
+    },
+    "Mercury_SC_401680": {
+      "session": 2,
+      "id": "Mercury_SC_401680",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "a987d5a43048a3b5417b73bf2d08d8aa4c6b2d4ded483b94da26b3b17184a0f3"
+    },
+    "LEAP__7_10337": {
+      "session": 2,
+      "id": "LEAP__7_10337",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "d6f837968db6d30ea89bd869e565c2a54fdf19ace3d3984c9f29f5d3d0a9f5ee"
+    },
+    "Mercury_7001645": {
+      "session": 2,
+      "id": "Mercury_7001645",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "0a0f731bec8ec5c6675fa9d8fc889a543079f96279af1116820530d077356323"
+    },
+    "Mercury_SC_400029": {
+      "session": 2,
+      "id": "Mercury_SC_400029",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "e995446aead365a15f606aa1fc5ad9bee37c0dc1e7cc841beba1c802fcf022fd"
+    },
+    "Mercury_7202615": {
+      "session": 2,
+      "id": "Mercury_7202615",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 125,
+      "sha256": "3c05bcef06595491503b08fb9dec4e5f07c8815e953bc7553a7f17336f6abb5b"
+    },
+    "Mercury_SC_405721": {
+      "session": 2,
+      "id": "Mercury_SC_405721",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "5f86d404cac97846fe1c7d644ca4cbd164e286bf413c1b93ff2735aa4ee552dd"
+    },
+    "MCAS_2013_8_29420": {
+      "session": 2,
+      "id": "MCAS_2013_8_29420",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 134,
+      "sha256": "96c776fcb5d192819fd1dd1090f857a4c878019b06e52405c282f1a05d5d322d"
+    },
+    "Mercury_402571": {
+      "session": 2,
+      "id": "Mercury_402571",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "d8c9bda4c6a9acff836c661fa35a4a987ad9f566cbca0a0f0a87c6e176190445"
+    },
+    "MCAS_2004_9_12": {
+      "session": 2,
+      "id": "MCAS_2004_9_12",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "3ea1d1d68ee589de26c176fb1e53617c6d06bf68239dc452189ce07d969c187c"
+    },
+    "Mercury_7124163": {
+      "session": 2,
+      "id": "Mercury_7124163",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "609ae394f5459ebe0820f116e7dd6a37bae8366d01c3e095819fff41e98dc689"
+    },
+    "NYSEDREGENTS_2004_4_22": {
+      "session": 2,
+      "id": "NYSEDREGENTS_2004_4_22",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "6829db61468ed6c37a6c71450927b3bf2c76d17b729592a221f70b2217f0a992"
+    },
+    "Mercury_7026583": {
+      "session": 2,
+      "id": "Mercury_7026583",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "f2509211add3bc846a3c9c6282f3acaace1446cded501882194c2323d2d0be86"
+    },
+    "Mercury_7032900": {
+      "session": 2,
+      "id": "Mercury_7032900",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "76e45ae6df0a4ac59278b494c3f9f1fcb656617336e9ceb717033cf4d3b51e2f"
+    },
+    "Mercury_7158953": {
+      "session": 2,
+      "id": "Mercury_7158953",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "11b80b36b6b1bc2446d67d476251d91fc2a185655fe0f9bcc5861ee34488d187"
+    },
+    "Mercury_7109673": {
+      "session": 2,
+      "id": "Mercury_7109673",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "7700fa08026d78e4f972d0ffb6fffcd76c92e4a820bea158849e0209d1a98abb"
+    },
+    "NAEP_2009_8_S10+3": {
+      "session": 2,
+      "id": "NAEP_2009_8_S10+3",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 102,
+      "sha256": "93ab969d4e2e4b074f04c8845cf89bcf1e0c4d36ad618c657504b05767c69aa9"
+    },
+    "Mercury_7282573": {
+      "session": 2,
+      "id": "Mercury_7282573",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 93,
+      "sha256": "0a44ee840c0ea9fe9a31483b9e4098e46dfe9974f704b6a4c12418b234157c5e"
+    },
+    "Mercury_SC_409179": {
+      "session": 2,
+      "id": "Mercury_SC_409179",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 105,
+      "sha256": "6dc6f6402edb81a15c22afd2d57a6a57b8b2972a4cd9048e5e1e063d3b9b8394"
+    },
+    "Mercury_SC_409151": {
+      "session": 2,
+      "id": "Mercury_SC_409151",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 87,
+      "sha256": "97dea9cbea126eda1872085f5a36675f17949b5a1bcde565712eecb1a8f9c429"
+    },
+    "Mercury_177013": {
+      "session": 2,
+      "id": "Mercury_177013",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 88,
+      "sha256": "1d7fcff5a7996f3952137436fda05ef2e1b4ada4289464db095e98ed787608ae"
+    },
+    "Mercury_404951": {
+      "session": 2,
+      "id": "Mercury_404951",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "8a2457670dbd8dce368628deaf1f80705925ff1e92bb2514049e65a082f7f785"
+    },
+    "MCAS_2013_5_29401": {
+      "session": 2,
+      "id": "MCAS_2013_5_29401",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Easy",
+      "tokens": 102,
+      "sha256": "7344c5e8b1a4b21644c8ed927a4bf88160b9fa987eded7dc603a222bc8c45774"
+    },
+    "Mercury_7154350": {
+      "session": 1,
+      "id": "Mercury_7154350",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 131,
+      "sha256": "d1a9018fa17d1b20f1ea55dc8edd44ef505c424971cca3b15e376dba633d027a"
+    },
+    "MCAS_2016_8_2": {
+      "session": 1,
+      "id": "MCAS_2016_8_2",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "3134b1a367da8da6752f5f4766e74de6213250240bf2abda48b36e3b45b8cb51"
+    },
+    "Mercury_7247835": {
+      "session": 1,
+      "id": "Mercury_7247835",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 90,
+      "sha256": "dd6c952132582f95c4f0bd243321d2ab44f341d7ca674153ef9e139bb8e34c7e"
+    },
+    "Mercury_7171920": {
+      "session": 1,
+      "id": "Mercury_7171920",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 86,
+      "sha256": "ae5ef17aedfea0724013b9556fbefae4c1e0d007c345d5b648ab84a112a92c20"
+    },
+    "Mercury_SC_400612": {
+      "session": 1,
+      "id": "Mercury_SC_400612",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 86,
+      "sha256": "1c34e6e82c44306e67422cabe22f417c0b1f5887c155702f3c448debf618bb0e"
+    },
+    "MCAS_2008_5_5633": {
+      "session": 1,
+      "id": "MCAS_2008_5_5633",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 98,
+      "sha256": "da145975224d3dede1f71e0c924989c5fb974b3c0d73b788cb85c4fae828ef69"
+    },
+    "Mercury_7187040": {
+      "session": 1,
+      "id": "Mercury_7187040",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 100,
+      "sha256": "1f2c85be6a58a054c909c534e55be42396abe2237a395b787b1e7d294318b855"
+    },
+    "ACTAAP_2015_7_8": {
+      "session": 1,
+      "id": "ACTAAP_2015_7_8",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 113,
+      "sha256": "0faba10bb2b2f6f66ca93ed342377572f0c2841c801d6182369d80a5c2e20adb"
+    },
+    "MCAS_2007_8_5166": {
+      "session": 1,
+      "id": "MCAS_2007_8_5166",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 87,
+      "sha256": "8918247ca5f0d8c31785f58b74dc59865b88e9ec26d31e5e936adab83d26a38b"
+    },
+    "Mercury_7141470": {
+      "session": 1,
+      "id": "Mercury_7141470",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 86,
+      "sha256": "a19b1390362d849e1f14886cf9a3233b37581eeeb44876b30ac302dbb074cdeb"
+    },
+    "Mercury_415080": {
+      "session": 1,
+      "id": "Mercury_415080",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 105,
+      "sha256": "fb3f0321d2c7f7310ce3645fd5b2cfa6ea666f7807261f48bfaa6fbbb736de12"
+    },
+    "Mercury_7100398": {
+      "session": 1,
+      "id": "Mercury_7100398",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 95,
+      "sha256": "10fd2941313dad7a5cdab006ce782f8107a70bdf31e2ab03d786174d98385109"
+    },
+    "Mercury_SC_401286": {
+      "session": 1,
+      "id": "Mercury_SC_401286",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 93,
+      "sha256": "9c1e303d116dae1acac21f5eff23d23d596430e7596369d4fd3f74b8ec4290c7"
+    },
+    "Mercury_7228025": {
+      "session": 1,
+      "id": "Mercury_7228025",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 86,
+      "sha256": "032366ccda22d63d62c15cbc180f31a3c94d46218d93d6b6036765fe32101c2f"
+    },
+    "Mercury_7058118": {
+      "session": 1,
+      "id": "Mercury_7058118",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "c90de3ccf2c33db4de970f7a6c4a31bda64696a70fc11078215a6bdedc98dbf2"
+    },
+    "MEA_2013_5_3": {
+      "session": 1,
+      "id": "MEA_2013_5_3",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "3546efc7e7912288ca1685fed042fe2ea587a104c7f612e6bd691d1845741c60"
+    },
+    "MEAP_2005_5_38": {
+      "session": 1,
+      "id": "MEAP_2005_5_38",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "5ff77d539d6793b88f4c8e220ecf6662cab44b430a9b6571024cddfd0ba4ba70"
+    },
+    "Mercury_7201705": {
+      "session": 1,
+      "id": "Mercury_7201705",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 109,
+      "sha256": "b9e1aad41a94992a8453abf5cc8624e240249cfd05341c616fcf2bab2c0ca541"
+    },
+    "LEAP__7_10354": {
+      "session": 1,
+      "id": "LEAP__7_10354",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 97,
+      "sha256": "e503e6f52ca644a2e1ec59735d724cfb27a62d9d165192009227597a62fcfbbe"
+    },
+    "Mercury_7018480": {
+      "session": 1,
+      "id": "Mercury_7018480",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 84,
+      "sha256": "0d9e7dfa239ed65e0776584c6d42e58b3f107e7fb496c86b9400e3c6131028d5"
+    },
+    "ACTAAP_2012_7_5": {
+      "session": 1,
+      "id": "ACTAAP_2012_7_5",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 102,
+      "sha256": "e096eb5ba72eb0523aabe3b8314c71b3fb947c5cef23f0f120316e3777104959"
+    },
+    "Mercury_7090353": {
+      "session": 1,
+      "id": "Mercury_7090353",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 94,
+      "sha256": "636fb557a584a41da7cfdda6fbc0f9dca0f307486597eb737b306afe289cb420"
+    },
+    "Mercury_SC_415737": {
+      "session": 1,
+      "id": "Mercury_SC_415737",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 98,
+      "sha256": "ef4f8eebb51257b69a04b21573e1041bec8470fb0adff818cfc8e165b61f6492"
+    },
+    "Mercury_7099103": {
+      "session": 1,
+      "id": "Mercury_7099103",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 105,
+      "sha256": "fb803d1fdbfe8eeeed1b03eda364a3b12ffff5d01a5a5e922db04e18e5d266b1"
+    },
+    "ACTAAP_2008_7_3": {
+      "session": 1,
+      "id": "ACTAAP_2008_7_3",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "83091d4310137ddedb34b8dc7e7f24aa12c8401e3658eae08bfbf341fb58b8c9"
+    },
+    "Mercury_7097248": {
+      "session": 1,
+      "id": "Mercury_7097248",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 87,
+      "sha256": "6a3cf57bce03fa40db3607b15d201a2bec69ea16cc2c07221750bebf09fafad7"
+    },
+    "Mercury_417139": {
+      "session": 1,
+      "id": "Mercury_417139",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 102,
+      "sha256": "713f7064b0d8f09e85845a1edca38280158ae47d7d363324ba9b1d14e188de60"
+    },
+    "Mercury_SC_405487": {
+      "session": 1,
+      "id": "Mercury_SC_405487",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 89,
+      "sha256": "e5b35aab0ca1abb97102010e73430056371d606fcf27f5f008b0ff248aeb0299"
+    },
+    "ACTAAP_2014_5_1": {
+      "session": 1,
+      "id": "ACTAAP_2014_5_1",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 110,
+      "sha256": "cd6188ff4ae906c0b18b20be4c41d44576d645a1101ca74856e73e2dc6594d52"
+    },
+    "AKDE&ED_2012_8_37": {
+      "session": 1,
+      "id": "AKDE&ED_2012_8_37",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 97,
+      "sha256": "5ef8588dbaa6432548a7cd16072224c678586d61e2b5e959f1b0b104c48b649f"
+    },
+    "Mercury_7185395": {
+      "session": 2,
+      "id": "Mercury_7185395",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 98,
+      "sha256": "0465bcdca4c733bdec4bc0ae4e5502c9401b06c25c37763d1245ef51088b10bd"
+    },
+    "MEAP_2005_8_8": {
+      "session": 2,
+      "id": "MEAP_2005_8_8",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 89,
+      "sha256": "55329edaed1f59b322b0d6ceba591b6f3b0980442f6a2063532a399f25322444"
+    },
+    "Mercury_7201688": {
+      "session": 2,
+      "id": "Mercury_7201688",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "8a02f5fb05a76091180480d43912b7f9f6e14795d6f6a6609e41cc4dd107150a"
+    },
+    "MCAS_2009_8_11": {
+      "session": 2,
+      "id": "MCAS_2009_8_11",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 98,
+      "sha256": "19c3370313944a759f228f9bf2bed275fc5a85013dc04d44c7224c32b7a33be8"
+    },
+    "MCAS_2002_8_9": {
+      "session": 2,
+      "id": "MCAS_2002_8_9",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 84,
+      "sha256": "a64489a21e19289d680a815c9cf41fef6cc11353f68080d61dbd17faa054a38c"
+    },
+    "LEAP_2004_4_10259": {
+      "session": 2,
+      "id": "LEAP_2004_4_10259",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 85,
+      "sha256": "0881200ef98c67c6e110219e3307875288f8786a43ec2f8e8d5936d776a8f1b5"
+    },
+    "Mercury_7106908": {
+      "session": 2,
+      "id": "Mercury_7106908",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 126,
+      "sha256": "9db9ea0a8a733b996e1261f23198e479d4e3a34ab9ec217c713564399fecd7db"
+    },
+    "Mercury_SC_409238": {
+      "session": 2,
+      "id": "Mercury_SC_409238",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 103,
+      "sha256": "a6808eac4a8625279c8ecde1b4d2e6fb3c79c592d2cdb62a355d6adc93801a36"
+    },
+    "Mercury_7064208": {
+      "session": 2,
+      "id": "Mercury_7064208",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 80,
+      "sha256": "cff6a8570af336d8b18513b72e27dfb698c544a7c30523d3d1e7b0fd7bc45d0c"
+    },
+    "MCAS_2009_8_3": {
+      "session": 2,
+      "id": "MCAS_2009_8_3",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 94,
+      "sha256": "3bb21808785edc66655ea39f5beb9b2d18b8da88a184d071c077a81a42d48a4a"
+    },
+    "Mercury_7086118": {
+      "session": 2,
+      "id": "Mercury_7086118",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 89,
+      "sha256": "3931484502d49c6f03da09df64d576180b7128c8139988d1ce6578e5eaab4262"
+    },
+    "Mercury_7187005": {
+      "session": 2,
+      "id": "Mercury_7187005",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 83,
+      "sha256": "6497e29e574a28a77d76d5380cca2f35eb62d51015d5f9b73345b52d47628601"
+    },
+    "Mercury_SC_414079": {
+      "session": 2,
+      "id": "Mercury_SC_414079",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "e29f69986c47b246a7bbce7b494246bedbc51ecd90c5f7cc64fb5c9d5a437223"
+    },
+    "Mercury_7168070": {
+      "session": 2,
+      "id": "Mercury_7168070",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 112,
+      "sha256": "8daf07e6ec52d2ca1573f0935bafd15f6cff8d45f7127fd59a31eca54a7eb69f"
+    },
+    "Mercury_7221865": {
+      "session": 2,
+      "id": "Mercury_7221865",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 86,
+      "sha256": "8b96552e609abcf0b8eefe02229b974de6c21283fa4a897c1d6f138ae355592c"
+    },
+    "Mercury_7187530": {
+      "session": 2,
+      "id": "Mercury_7187530",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 107,
+      "sha256": "3a6463bfab48dd1d01b6de789b750d8bf5ca03a4903f775a974a264d4b935679"
+    },
+    "MCAS_2006_9_33": {
+      "session": 2,
+      "id": "MCAS_2006_9_33",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 143,
+      "sha256": "da4fadb5b444df08dc60e413be80024b0326b7f7631265814231d2a9c63e1f32"
+    },
+    "MSA_2013_8_4": {
+      "session": 2,
+      "id": "MSA_2013_8_4",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 195,
+      "sha256": "d64f680c31b0abdd6564f8fe92c6dc386ff0b587f4721668dbb7625dcb15608c"
+    },
+    "Mercury_7143185": {
+      "session": 2,
+      "id": "Mercury_7143185",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 99,
+      "sha256": "76c83dd58eaac0bd6813aaf96346f9ae09763bd67abe426e7363a04b7d42c275"
+    },
+    "NCEOGA_2013_8_4": {
+      "session": 2,
+      "id": "NCEOGA_2013_8_4",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 90,
+      "sha256": "137d82b0c0dfd1a24f7baec2340ecdcfe6caeda91f2c1b77395bea9e19775652"
+    },
+    "MCAS_2010_5_11998": {
+      "session": 2,
+      "id": "MCAS_2010_5_11998",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "02c75c4743635ca49b6e4ebfb0ea3390e0ee9997ebce2c67d0eda21cb5740622"
+    },
+    "Mercury_7082810": {
+      "session": 2,
+      "id": "Mercury_7082810",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "a3e583e5acc68171517fd2c1c9869455de6217777f57a4154b7ee543938efb87"
+    },
+    "MEA_2016_8_1": {
+      "session": 2,
+      "id": "MEA_2016_8_1",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 122,
+      "sha256": "0ad611e7f1421f5c50fcaeea6542548d9625a39c4c61f5d9b943d504a91dcae6"
+    },
+    "Mercury_7165060": {
+      "session": 2,
+      "id": "Mercury_7165060",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 103,
+      "sha256": "6ace51012d560b97845c133c2cfdba4d9c28b736306b048499456c8632228e08"
+    },
+    "Mercury_SC_406650": {
+      "session": 2,
+      "id": "Mercury_SC_406650",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "2ec05fd1c2f739ce5bb1c6ae5ab5b02f32df702f9c1a7371b0e10d0b41894580"
+    },
+    "MEA_2014_5_7": {
+      "session": 2,
+      "id": "MEA_2014_5_7",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 90,
+      "sha256": "aa09d3ed6a36a14eb7af3ac1ac424107264906dbadcabf0739468e6de2dc30af"
+    },
+    "MDSA_2011_5_20": {
+      "session": 2,
+      "id": "MDSA_2011_5_20",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 113,
+      "sha256": "183bcbbf2c1c9fd9f3d3e6263f2c4d4e6ce9e9cb074e5d602c07fe31ff7dd2eb"
+    },
+    "MCAS_2008_5_5623": {
+      "session": 2,
+      "id": "MCAS_2008_5_5623",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 97,
+      "sha256": "46f6ae5a268823db545d843ddec5236101568ee0e2eeb5499432f087bf2fc730"
+    },
+    "LEAP_2006_8_10412": {
+      "session": 2,
+      "id": "LEAP_2006_8_10412",
+      "band": "long",
+      "source": "development",
+      "group": "validation",
+      "stratum": "Challenge",
+      "tokens": 108,
+      "sha256": "a1857b329a7362c7bd77086fe8c7dced2e3334b5bf6993eca26ff6a899242e9e"
+    },
+    "NCEOGA_2013_5_10": {
+      "session": 2,
+      "id": "NCEOGA_2013_5_10",
+      "band": "long",
+      "source": "development",
+      "group": "train",
+      "stratum": "Challenge",
+      "tokens": 118,
+      "sha256": "5182a5d21e0cf53d1b0722a0d4b8ba4e6677c9b003573604f8ca76946d525c82"
+    },
+    "Mercury_7236495": {
+      "session": 1,
+      "id": "Mercury_7236495",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 108,
+      "sha256": "d19366d76eccc7ff0bb02fea6ea83c21c79c2532c23624cb3feb70d5e3103142"
+    },
+    "Mercury_SC_402112": {
+      "session": 1,
+      "id": "Mercury_SC_402112",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "0de551393a5af4b8284c2f56980da9d18db40909f34d409d5af4cdb1fdbfc672"
+    },
+    "Mercury_SC_405490": {
+      "session": 1,
+      "id": "Mercury_SC_405490",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "fbc79c11aceee54c0b9bf562137188a5df7691162273740bfc112adb96ef10df"
+    },
+    "Mercury_SC_410624": {
+      "session": 1,
+      "id": "Mercury_SC_410624",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "834dee45cc6a840e26b7c7ef8f662bc0bdc6c76fd13f6993dfbd3910b20b0619"
+    },
+    "NAEP_2000_8_S11+5": {
+      "session": 1,
+      "id": "NAEP_2000_8_S11+5",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 110,
+      "sha256": "54e3f54f84ca55a21a18f45477f42828b9310777f00cd135df3f67a3230e221a"
+    },
+    "Mercury_7001348": {
+      "session": 1,
+      "id": "Mercury_7001348",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "cea9d07f3bcf7ca8b67a64d6be9a148448060e610928276fcd8899c232c292c9"
+    },
+    "Mercury_7188825": {
+      "session": 1,
+      "id": "Mercury_7188825",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "dfedef3a20241cce61295a500c66cf7e9c7d18ec4ea93559631b9ec69c9c1cbf"
+    },
+    "ACTAAP_2009_7_9": {
+      "session": 1,
+      "id": "ACTAAP_2009_7_9",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "22cd44aa0f1b62f88fe0f517e6786971efcb685b8ebf6955810de0c42176765b"
+    },
+    "Mercury_182700": {
+      "session": 1,
+      "id": "Mercury_182700",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 112,
+      "sha256": "bdc44d514d16d3d62c1672c71aee61c44e4663650049ef3a92ac77a0a2f9ec55"
+    },
+    "Mercury_SC_408554": {
+      "session": 1,
+      "id": "Mercury_SC_408554",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 91,
+      "sha256": "1d006e38c48a8f19709d1c9375a5d22aeca638a9aa1194659649b67631c4a4c4"
+    },
+    "MCAS_2013_8_29417": {
+      "session": 1,
+      "id": "MCAS_2013_8_29417",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 93,
+      "sha256": "50217b41307f1dff083f31d1c3207303c338e86a766d122e3c4cefbfad4d1b56"
+    },
+    "AIMS_2008_8_12": {
+      "session": 1,
+      "id": "AIMS_2008_8_12",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 115,
+      "sha256": "3c4f881aa0571571b95580d1563d6a416c20354a921caf2a14f9ab7db5180674"
+    },
+    "VASoL_2008_3_20": {
+      "session": 1,
+      "id": "VASoL_2008_3_20",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 82,
+      "sha256": "3b2e68e198459cbea17093c90027a98bcbe9ffb3f1190d6afa5a3cbab9eeeee0"
+    },
+    "MEA_2014_5_3": {
+      "session": 1,
+      "id": "MEA_2014_5_3",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 117,
+      "sha256": "2669094c82e2bd29f7005545792470ce6f1cc13b2eb4a973927113bedcd7d4ce"
+    },
+    "CSZ30263": {
+      "session": 1,
+      "id": "CSZ30263",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "fe49475b8a32d04d7b79d411c0442e48576294e407a97d0700095d9887d13654"
+    },
+    "MDSA_2007_8_23": {
+      "session": 1,
+      "id": "MDSA_2007_8_23",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 101,
+      "sha256": "9bef5bf80d2cbe156f3c98c416de98c53e5f135872231eae15370111ebbf0b72"
+    },
+    "Mercury_7173653": {
+      "session": 1,
+      "id": "Mercury_7173653",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 90,
+      "sha256": "2ca05057c12df7024a0b27760483557ec215e5eed598ae231fe8ddfb3f2a585b"
+    },
+    "Mercury_SC_405444": {
+      "session": 1,
+      "id": "Mercury_SC_405444",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "1f4a1b70401252b7456cecca850fa7f204ad98a17e14124701630cd611995414"
+    },
+    "MCAS_2003_5_28": {
+      "session": 1,
+      "id": "MCAS_2003_5_28",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 83,
+      "sha256": "200870cc1f16b359d3d09d544652cb6c327dda57cdbc21f1b3a660a6233608b3"
+    },
+    "MCAS_2006_9_17": {
+      "session": 1,
+      "id": "MCAS_2006_9_17",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "b1a646e27147d72a7d2dbfaaad0007562e6ff4ac1ea1a82580c19542fcb8451f"
+    },
+    "MDSA_2008_8_13": {
+      "session": 2,
+      "id": "MDSA_2008_8_13",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "a9ba8faeb995147fd826c3a0aafb5e8245180a48e717568ad75cf6324d5a5f77"
+    },
+    "Mercury_412755": {
+      "session": 2,
+      "id": "Mercury_412755",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 94,
+      "sha256": "72190547846a9eab2ff015f22eaa08083edfc4f0ad353d2f4b8eb2bfd787886f"
+    },
+    "Mercury_SC_408851": {
+      "session": 2,
+      "id": "Mercury_SC_408851",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 89,
+      "sha256": "22bc8c8d6fa2fdc2bca2051f3a0dca8c12171ac6ec8939daf49962343928daf3"
+    },
+    "Mercury_7100643": {
+      "session": 2,
+      "id": "Mercury_7100643",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 116,
+      "sha256": "b6c7b878476d9e21e79ed6e19d6ea38f5362164967e79aca58c85dcf85bdb0d1"
+    },
+    "Mercury_400799": {
+      "session": 2,
+      "id": "Mercury_400799",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 95,
+      "sha256": "8a5ce2191c066798c5bc9442aa4ea87dfe7a030c28b7f104b4fa2934372e70f0"
+    },
+    "LEAP__4_10228": {
+      "session": 2,
+      "id": "LEAP__4_10228",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "2b3dfae1ec132f3318c136e7b3cc7466bc0ca3a4c3d7221331433ad00ad2abd9"
+    },
+    "Mercury_SC_400702": {
+      "session": 2,
+      "id": "Mercury_SC_400702",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 107,
+      "sha256": "c40f9695f818b26c1cc477d9e0e3ae8699dcd98282cb6df5fbcab182335f1a8e"
+    },
+    "Mercury_189753": {
+      "session": 2,
+      "id": "Mercury_189753",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 92,
+      "sha256": "c9e408c741b49e3af3312adcfaa4835cb2ba79a7c3dc72fb092cc8339bc18553"
+    },
+    "TIMSS_1995_8_L7": {
+      "session": 2,
+      "id": "TIMSS_1995_8_L7",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 102,
+      "sha256": "edf23f40ba207c958947b3fa5f0a6c850c96a74c73ff21547f16308c3556e589"
+    },
+    "Mercury_7184748": {
+      "session": 2,
+      "id": "Mercury_7184748",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "0fd073f282c438ae925d0d76c871165017c0bd26074529638893d71df76ab4de"
+    },
+    "Mercury_7207060": {
+      "session": 2,
+      "id": "Mercury_7207060",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 86,
+      "sha256": "40a1386ff944dc9d0855f7ce3de8b95f8602781a4d8129621e364864d9b97e3c"
+    },
+    "Mercury_7270130": {
+      "session": 2,
+      "id": "Mercury_7270130",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 90,
+      "sha256": "b8e88a5d0b863bc426cd916d75abe1a15714e717f460d5ef2ffa2074d03bc4d4"
+    },
+    "Mercury_7200060": {
+      "session": 2,
+      "id": "Mercury_7200060",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 99,
+      "sha256": "cf8bd21bb1c300a0c57b409db52a82b5e92e98905846e82a8f594aa87af10120"
+    },
+    "MCAS_2010_5_11995": {
+      "session": 2,
+      "id": "MCAS_2010_5_11995",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 114,
+      "sha256": "2dceba14b016f3c62d67e11fa9e6f0633c4d6be8e9708462050a1c65de56993c"
+    },
+    "Mercury_7032883": {
+      "session": 2,
+      "id": "Mercury_7032883",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 80,
+      "sha256": "a95f5c9ae4ca8f6b99bbbb05d5bac18cc5b48d8f64cb81d0a56023f52144f868"
+    },
+    "Mercury_417462": {
+      "session": 2,
+      "id": "Mercury_417462",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 117,
+      "sha256": "9a003890c4c6e4a029494b886e878c5040c4c85f79efb485c4ba7c5b811f1849"
+    },
+    "Mercury_7188510": {
+      "session": 2,
+      "id": "Mercury_7188510",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 112,
+      "sha256": "f7927d0bb6de1013d9274e2d538f47e5c6f0d512b305d63b6f9cad13f2c3a267"
+    },
+    "LEAP_2005_4_10266": {
+      "session": 2,
+      "id": "LEAP_2005_4_10266",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 84,
+      "sha256": "a035e28d2fdc5ab65997b3a154b66c85bc35a5aa7f56d3e2fcb80e3b62d1c58c"
+    },
+    "Mercury_416355": {
+      "session": 2,
+      "id": "Mercury_416355",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 87,
+      "sha256": "822c7419c80049c2ada3be378f91f18f6bb29ceda90c404c91c878a1e0724fc9"
+    },
+    "LEAP__7_10342": {
+      "session": 2,
+      "id": "LEAP__7_10342",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Easy",
+      "tokens": 85,
+      "sha256": "dcbb9f69c6f308219ab0d1084aa9c1d166c30afa270f628ddf4b69f8b9f07dee"
+    },
+    "Mercury_7228358": {
+      "session": 1,
+      "id": "Mercury_7228358",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 96,
+      "sha256": "5b797b73d4362153df0d983cabe70fbd233c45a031fd8f474487cb24eb31db81"
+    },
+    "Mercury_7012880": {
+      "session": 1,
+      "id": "Mercury_7012880",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 82,
+      "sha256": "692bf65ec502293e4ccd52bfe1bf48e590f7198db91081b11611c3e4ca8daf9b"
+    },
+    "Mercury_405873": {
+      "session": 1,
+      "id": "Mercury_405873",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 80,
+      "sha256": "7d87dc027173a766c432a30d8ec5770f82b8ae0c76a35b89543a670db8db55af"
+    },
+    "Mercury_406427": {
+      "session": 1,
+      "id": "Mercury_406427",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 97,
+      "sha256": "1b0959dbbd9da7881d13b84ca8623b05eaaa7043a2b038795a55f5dc9a2e3fed"
+    },
+    "Mercury_7249708": {
+      "session": 1,
+      "id": "Mercury_7249708",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "0dab003e01ea51bf7d4941f95e039b3e76cb1874485fddcb92ce9641aaecabac"
+    },
+    "Mercury_SC_401324": {
+      "session": 1,
+      "id": "Mercury_SC_401324",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 90,
+      "sha256": "e81859572a4fd159072eba019b5dcd39a754533c66c73ba8c17b9455cab0d5dd"
+    },
+    "Mercury_SC_414339": {
+      "session": 1,
+      "id": "Mercury_SC_414339",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 82,
+      "sha256": "3009e8e19f280c58dff9053b91b20ea984352eee9f21a26131fe61c2f16dd35e"
+    },
+    "Mercury_417128": {
+      "session": 1,
+      "id": "Mercury_417128",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 80,
+      "sha256": "8665e957bfeecbe1ca1677f31404e7e207c9d3cdd5d1df59c69c40e8b99c752b"
+    },
+    "Mercury_7233398": {
+      "session": 1,
+      "id": "Mercury_7233398",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "fd6f4f1f32fdc30ac002e03d9780d2deb1ab01281601273a8192c4a62d146973"
+    },
+    "Mercury_7206430": {
+      "session": 1,
+      "id": "Mercury_7206430",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 91,
+      "sha256": "5ed443970c84a1e628d4bbdfca26abdaadc2824d46bb4eb984d77064107f7067"
+    },
+    "NAEP_2005_8_S11+1": {
+      "session": 2,
+      "id": "NAEP_2005_8_S11+1",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 82,
+      "sha256": "1dafc3fa2b8eac9bbe303e775f92e0e91b050cb07ce4208059468e5e056df91b"
+    },
+    "AIMS_2009_4_4": {
+      "session": 2,
+      "id": "AIMS_2009_4_4",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 82,
+      "sha256": "60fa4de869013866b0060c75fb040ab47135a34da4968d9cb6688f3f3ff22758"
+    },
+    "ACTAAP_2009_7_8": {
+      "session": 2,
+      "id": "ACTAAP_2009_7_8",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 102,
+      "sha256": "a53170a18a6c3206795be44f5c16397051e056220cfad9f5f57005552b7956e8"
+    },
+    "Mercury_415093": {
+      "session": 2,
+      "id": "Mercury_415093",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 172,
+      "sha256": "0dd46099b2aa167e56e107d19fe3fffcb3936c9a27fc2e03563d52d048eb8b4e"
+    },
+    "Mercury_7107240": {
+      "session": 2,
+      "id": "Mercury_7107240",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 93,
+      "sha256": "80d47d508e2a0bda4898e51c27cefc6e9edbad6a99d6cb6772e1cb486902347c"
+    },
+    "Mercury_409115": {
+      "session": 2,
+      "id": "Mercury_409115",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 129,
+      "sha256": "a27437a948792ebcfe421533831cf10b9eb0ae3155237bbd43a2b679523ca858"
+    },
+    "Mercury_406550": {
+      "session": 2,
+      "id": "Mercury_406550",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 91,
+      "sha256": "fa29e34f975956aa764f3dce6d70cf0496e4b7e703e965b5e1829ccb0e14e3db"
+    },
+    "Mercury_416646": {
+      "session": 2,
+      "id": "Mercury_416646",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 89,
+      "sha256": "e51007d8481b5962db0d1a6ee616a5796f2d782c56b28fb355cddbd836dc9a99"
+    },
+    "MCAS_2004_9_10-v1": {
+      "session": 2,
+      "id": "MCAS_2004_9_10-v1",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 138,
+      "sha256": "81291fd8a5e6ddc1615a89704aa4b20b4664da76d6059d4179f2aa4568cfc004"
+    },
+    "TIMSS_2003_4_pg82": {
+      "session": 2,
+      "id": "TIMSS_2003_4_pg82",
+      "band": "long",
+      "source": "test",
+      "group": "test",
+      "stratum": "Challenge",
+      "tokens": 81,
+      "sha256": "62c7e05bb1f74b3b1b94957040245e3f78e14f8bac6d933ca4d43244d679e3e2"
+    }
+  }
+}
