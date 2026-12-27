@@ -8,6 +8,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Full results](CONFIRMATION_RESULTS.md) · [Experiment design](confirmation.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
+The [ARC follow-up](ARC_FEASIBILITY.md) asks the model to choose one letter on each science question. The original feasibility screen stopped because BF16 got 142 of 150 questions right, above the planned 90% ceiling. The screen cannot answer whether recalibration helps.
+
 ## What happens inside a loop?
 
 In a typical transformer, each prediction goes through a fixed sequence of layers. Each layer takes a numerical representation of the text so far and updates it. The model we used, ByteDance's Ouro-1.4B, can feed the result of its 24 layers back through those same layers. One trip through the stack is a **loop**. Ouro can run up to four loops per token, reusing the same weights each time.
@@ -119,6 +121,24 @@ With the locked dependencies installed, recheck the completed confirmation offli
 ```
 
 The confirmation uses the earlier extension's weights digest, threshold, manifest and budget records. Its inference revision is `1d95bd7`. With the pinned inputs available, `.venv/bin/python confirm_data.py` regenerates the confirmation manifest. The GPU entry point is `.venv/bin/python confirm.py`. It requires the extended run and an unused confirmation test set. Preserve completed attempts.
+
+### ARC feasibility
+
+The [ARC protocol](arc_protocol.md) fixes the splits and decision criteria. To reconstruct the manifest after installing the pinned dependencies and downloading the model and WikiText inputs above, run the following commands from the project root.
+
+```bash
+set -eu
+mkdir -p .cache/arc
+for subset in Easy Challenge; do
+  for split in train validation test; do
+    curl -fsSL --retry 3 "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-$subset/$split-00000-of-00001.parquet" -o ".cache/arc/$subset-$split.parquet"
+  done
+done
+sha256sum --check arc.sha256
+.venv/bin/python arc_data.py
+```
+
+The original GPU command was `systemd-run --user --scope --quiet .venv/bin/python -u arc_budget.py dev` on Linux with cgroup v2. It requires a fresh output directory and its own authorized compute allocation. Preserve the completed stage and its recorded decision. The arithmetic confirmation's offline report verifies the historical inference code using Git commit `1d95bd7` in a checkout with full history.
 
 ## Provenance and design
 
