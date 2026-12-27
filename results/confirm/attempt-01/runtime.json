@@ -1,0 +1,23 @@
+{
+  "seconds": {
+    "kernel_checks": 0.3437828890164383,
+    "load": 0.7831584899686277,
+    "reference_parity": 9.09957995597506,
+    "moments": 1.0335628080065362,
+    "pack_loop": 2.2254113550297916,
+    "parity_loop": 11.76902234798763,
+    "weight_audit_and_diagnostics": 1.9991310290060937,
+    "warmup": 11.052430895972066,
+    "overhead": 105.58674892300041,
+    "prefix_probe": 208.64607238100143,
+    "prompt_screen": 53.70710910001071,
+    "calibration_bf16": 1601.755821180006,
+    "calibration_loop": 3766.256284025032,
+    "test": 10192.25115045096
+  },
+  "setup_peak": 3572527104,
+  "test_peak": 3551915520,
+  "reserved": 3655335936,
+  "resident": 3536610304,
+  "rows": 21360
+}

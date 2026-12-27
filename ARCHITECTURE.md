@@ -1,0 +1,62 @@
+# How the halting experiment works
+
+This project runs one language model on one local GPU and measures how quickly it answers arithmetic questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time.
+
+The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
+
+In the [confirmation](CONFIRMATION_RESULTS.md), full-depth accuracy was 14.75% in BF16 and 13.00% in INT4 on 400 GSM8K questions. The INT4 native gate scored 12.75% with the original threshold and 12.50% with a matched refit. On 160 additions, both thresholds were identical and scored 92.50%.
+
+## Data flow and responsibilities
+
+```text
+Pinned model, tokenizer, code           GSM8K questions + checked keys
+and WikiText windows                     + seeded sums and column checks
+           |                                             |
+           v                                             v
+   checks.py + quant.py                     data.py + confirm_data.py
+   parity, kernel, weights                  versioned JSON manifests
+           |                                             |
+           +-------------------+-------------------------+
+                               v
+             run.py supervises one offline GPU process
+                  engine.py predicts the next token
+                  pilot.py generates, scores and times
+                               |
+                               v
+             confirm.py selects on development splits
+             inputs + selection + hashes -> freeze.json
+                               |
+                               v
+                interleaved requests -> test.jsonl
+                               |
+                               v
+             confirm_report.py + paired.py + analysis.py
+             validated CSV tables and JSON comparisons
+                               |
+                               v
+                     research findings for readers
+```
+
+* **Inputs.** [Source hashes](sources.sha256) cover downloaded model assets, GSM8K JSON lines and WikiText Parquet files. Transformers loads pinned Python model code locally after verification. The tokenizer maps prompt text to token IDs. [Manifest construction](confirm_data.py) reproduces the question sample, verifies the tab-separated blind solutions and [adjudications](data/confirm/adjudication.tsv), and rejects conflicting IDs, keys and reused items. Addition is checked twice. Training windows from WikiText calibrate quantization. Separate validation windows measure next-token behavior on identical prefixes.
+* **Execution.** [The supervisor](run.py) reserves the remaining GPU time, launches an offline child, and charges elapsed wall time including setup and failures. The confirmation uses the extension's budget record, frozen gate for a diagnostic, and packed-weight digest. [Checks](checks.py) compare logits, token choices and layer calls to the model's own readouts. The [quantizer](quant.py) builds an INT4 copy in memory. All timed variants stay on the GPU. A kernel error, input change, parity failure or insufficient budget stops the run. An interrupted reservation counts against future attempts.
+* **Selection.** [The confirmation runner](confirm.py) separates debugging, prompt selection, threshold calibration and final evaluation. It saves the chosen prompt, thresholds, assignments for the randomized fixed-depth baseline and hashes before final generation. Policies that fail the accuracy or time screen remain diagnostic. A frozen attempt blocks a new selection on the same test set.
+* **Analysis.** [The offline report](confirm_report.py) recomputes selection, scores every output and verifies complete, stable repetitions. The three timings per test problem estimate latency. The problem remains the statistical unit. [Paired comparisons](paired.py) use the same sampled problems for both arms. Outputs under `results/confirm/attempt-01/` include `summary.csv`, `contrasts.json` and `diagnostics.json`. The earlier runs use [report.py](report.py) and their own frozen records. The reports fail on malformed or incomplete measurements. An invalid model answer counts as wrong.
+
+### One request
+
+The [manifest](data/confirm/manifest.json) contains `add-confirm-debug-0`. Its prompt is two lines, `12 + 23 = 35` then `142 + 333 =`. Column arithmetic gives 475 without a carry. In the INT4 forced-depth check the [generator](pilot.py) called [predict](engine.py) five times at depth four, including the terminating step. It returned `" 475"` and marked the output complete. The scorer stripped whitespace and compared the integer with 475. The JSON line in `overhead.jsonl` records `correct=true`, the five depths, the policy and elapsed milliseconds. This debug observation contributes to overhead checks only.
+
+## Model and decisions
+
+**ByteDance/Ouro-1.4B base** uses the [same revision](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) for weights, tokenizer, configuration and code at `574fa66cb8bf5abdc979642d01cf2b79b16bfab1`. It fits the RTX 3070 with its quantized copy and exposes a learned exit score and intermediate token predictions. The pinned [environment](pyproject.toml) includes PyTorch, Transformers, PyArrow and NumPy. The local runner records actual hardware and software in `device.json`.
+
+* **Precision.** BF16 is a 16-bit floating-point format. INT4 uses packed four-bit integers for the 168 shared attention and feed-forward projections. Groups of 128 weights share scaling metadata. Activations, embeddings, norms, the exit gate and the vocabulary projection retain the reference precision. The extension compared simple rounding with clipping weighted by input statistics from all four passes. The confirmation retains the latter to isolate threshold effects within the available compute. The [300-problem study](EXTENDED_RESULTS.md) found 19/150 GSM8K answers correct at full depth for both BF16 and this INT4 version, versus 15/150 for simple rounding.
+* **Halting.** Each pass runs 24 shared layers. The native gate accumulates the probability of exiting. The margin rule reads the gap between the two largest token scores. Both check after each pass and stop by pass four. Fixed depth runs only the requested passes. The original implementation can compute all passes before selecting a readout, so the instrumented path returns as soon as the chosen pass finishes.
+* **Cache and timing.** Each greedy prediction recomputes the entire prefix. This avoids missing attention keys and values after an early exit. It makes long prompts expensive and limits conclusions about cached serving. Synchronized time covers tokenization through decoding, including projections and decisions. Setup, controller overhead and single-token probes are reported separately.
+* **Comparison.** Full-depth BF16 minus full-depth INT4 measures quantization loss. Full depth minus early stopping at the same precision measures stopping regret. The confirmation separately tests a shared time limit and recalibration near the deployed transfer time. A fixed-depth lottery assigns requests in advance to two neighboring depths when a single depth cannot closely match cost. Identical policies reuse measurements.
+
+### Label checks and monitoring
+
+Preparation used OpenAI Codex workers to solve the [question-only sample](data/confirm/questions.jsonl) once. The recorded model IDs were `gpt-6.2-sol` (batches 1, 5, 8), `gpt-6.1-terra` (2, 4, 7) and `gpt-6-luna-codex` (3, 6). Exact hosted weight revisions are unknown. Their integer answers and rationales are in `data/confirm/check-*.tsv`. There were 18 disagreements with the published answers across 544 questions. Ambiguity and shared training data can cause correlated errors. The report also scores the published key and excludes disputed items in a sensitivity check. Reproduction uses these saved records and needs no hosted calls.
+
+Each run records source fingerprints, device details, packed weights' digest, reference parity, coverage and termination. These are offline checks. There is no live deployment or production monitoring. The short numeric format, potential benchmark overlap and single GPU limit generalization. Changes to the checkpoint, kernels, cache policy or workload would need a fresh validation and calibration study.

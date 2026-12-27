@@ -1,0 +1,120 @@
+{"id": "gsm-train-3343", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 240", "depths": [4, 4, 4, 4, 4], "ms": 405.5014760233462, "prompt": "baseline"}
+{"id": "gsm-train-3343", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 240", "depths": [4, 4, 4, 4, 4], "ms": 603.5846410086378, "prompt": "examples"}
+{"id": "gsm-train-3343", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 240", "depths": [4, 4, 4, 4, 4], "ms": 412.76212502270937, "prompt": "compact"}
+{"id": "gsm-train-6826", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 331.3108499860391, "prompt": "baseline"}
+{"id": "gsm-train-6826", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 12", "depths": [4, 4, 4, 4], "ms": 482.498518016655, "prompt": "examples"}
+{"id": "gsm-train-6826", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 12", "depths": [4, 4, 4, 4], "ms": 331.7011409671977, "prompt": "compact"}
+{"id": "gsm-train-4524", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 35", "depths": [4, 4, 4, 4], "ms": 326.436139002908, "prompt": "baseline"}
+{"id": "gsm-train-4524", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 35", "depths": [4, 4, 4, 4], "ms": 489.46774401701987, "prompt": "examples"}
+{"id": "gsm-train-4524", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 35", "depths": [4, 4, 4, 4], "ms": 327.61801197193563, "prompt": "compact"}
+{"id": "gsm-train-5679", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 313.1199170020409, "prompt": "baseline"}
+{"id": "gsm-train-5679", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 483.1023139995523, "prompt": "examples"}
+{"id": "gsm-train-5679", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 325.8649350027554, "prompt": "compact"}
+{"id": "gsm-train-6041", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 461.5354550187476, "prompt": "baseline"}
+{"id": "gsm-train-6041", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 63", "depths": [4, 4, 4, 4], "ms": 490.06667104549706, "prompt": "examples"}
+{"id": "gsm-train-6041", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 75", "depths": [4, 4, 4, 4], "ms": 330.68595395889133, "prompt": "compact"}
+{"id": "gsm-train-2750", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $6,000", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 787.0209699613042, "prompt": "baseline"}
+{"id": "gsm-train-2750", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 7,200", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 859.2999079846777, "prompt": "examples"}
+{"id": "gsm-train-2750", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 7,200", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 844.549696019385, "prompt": "compact"}
+{"id": "gsm-train-2999", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 319.7140219854191, "prompt": "baseline"}
+{"id": "gsm-train-2999", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 482.84009599592537, "prompt": "examples"}
+{"id": "gsm-train-2999", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 399.45763599826023, "prompt": "compact"}
+{"id": "gsm-train-6374", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 8", "depths": [4, 4, 4], "ms": 316.33047095965594, "prompt": "baseline"}
+{"id": "gsm-train-6374", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 8", "depths": [4, 4, 4], "ms": 363.89763199258596, "prompt": "examples"}
+{"id": "gsm-train-6374", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 8", "depths": [4, 4, 4], "ms": 237.02145100105554, "prompt": "compact"}
+{"id": "gsm-train-3437", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $55", "depths": [4, 4, 4, 4], "ms": 330.61063097557053, "prompt": "baseline"}
+{"id": "gsm-train-3437", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 35", "depths": [4, 4, 4, 4], "ms": 492.48675402486697, "prompt": "examples"}
+{"id": "gsm-train-3437", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 35", "depths": [4, 4, 4, 4], "ms": 333.16961699165404, "prompt": "compact"}
+{"id": "gsm-train-3048", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 27", "depths": [4, 4, 4, 4], "ms": 333.52098398609087, "prompt": "baseline"}
+{"id": "gsm-train-3048", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 18", "depths": [4, 4, 4, 4], "ms": 483.0923249828629, "prompt": "examples"}
+{"id": "gsm-train-3048", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 18", "depths": [4, 4, 4, 4], "ms": 329.6232579741627, "prompt": "compact"}
+{"id": "gsm-train-4388", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 2", "depths": [4, 4, 4], "ms": 263.7463990249671, "prompt": "baseline"}
+{"id": "gsm-train-4388", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 2", "depths": [4, 4, 4], "ms": 368.58050897717476, "prompt": "examples"}
+{"id": "gsm-train-4388", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 2", "depths": [4, 4, 4], "ms": 255.9911809512414, "prompt": "compact"}
+{"id": "gsm-train-7134", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 337.5870510353707, "prompt": "baseline"}
+{"id": "gsm-train-7134", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 483.7446640012786, "prompt": "examples"}
+{"id": "gsm-train-7134", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 331.3809629762545, "prompt": "compact"}
+{"id": "gsm-train-6686", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 40", "depths": [4, 4, 4, 4], "ms": 449.06846596859396, "prompt": "baseline"}
+{"id": "gsm-train-6686", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 483.00777398981154, "prompt": "examples"}
+{"id": "gsm-train-6686", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20", "depths": [4, 4, 4, 4], "ms": 344.34479498304427, "prompt": "compact"}
+{"id": "gsm-train-4817", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 300", "depths": [4, 4, 4, 4, 4], "ms": 415.62014899682254, "prompt": "baseline"}
+{"id": "gsm-train-4817", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 200", "depths": [4, 4, 4, 4, 4], "ms": 609.7886150237173, "prompt": "examples"}
+{"id": "gsm-train-4817", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 200", "depths": [4, 4, 4, 4, 4], "ms": 428.7648650351912, "prompt": "compact"}
+{"id": "gsm-train-3094", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $15", "depths": [4, 4, 4, 4], "ms": 329.99947102507576, "prompt": "baseline"}
+{"id": "gsm-train-3094", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 15", "depths": [4, 4, 4, 4], "ms": 484.6614230191335, "prompt": "examples"}
+{"id": "gsm-train-3094", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 15", "depths": [4, 4, 4, 4], "ms": 347.88168797967955, "prompt": "compact"}
+{"id": "gsm-train-741", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 29", "depths": [4, 4, 4, 4], "ms": 357.540377008263, "prompt": "baseline"}
+{"id": "gsm-train-741", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 31", "depths": [4, 4, 4, 4], "ms": 479.6883550006896, "prompt": "examples"}
+{"id": "gsm-train-741", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 31", "depths": [4, 4, 4, 4], "ms": 337.34402898699045, "prompt": "compact"}
+{"id": "gsm-train-6102", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $120", "depths": [4, 4, 4, 4, 4], "ms": 423.0373150203377, "prompt": "baseline"}
+{"id": "gsm-train-6102", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 120", "depths": [4, 4, 4, 4, 4], "ms": 610.3803379810415, "prompt": "examples"}
+{"id": "gsm-train-6102", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 120", "depths": [4, 4, 4, 4, 4], "ms": 410.66740005044267, "prompt": "compact"}
+{"id": "gsm-train-3325", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 40", "depths": [4, 4, 4, 4], "ms": 326.70686300843954, "prompt": "baseline"}
+{"id": "gsm-train-3325", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 40", "depths": [4, 4, 4, 4], "ms": 479.5901390025392, "prompt": "examples"}
+{"id": "gsm-train-3325", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 40", "depths": [4, 4, 4, 4], "ms": 323.7042839755304, "prompt": "compact"}
+{"id": "gsm-train-5570", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $190", "depths": [4, 4, 4, 4, 4], "ms": 402.53478597151116, "prompt": "baseline"}
+{"id": "gsm-train-5570", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 190", "depths": [4, 4, 4, 4, 4], "ms": 610.5860479874536, "prompt": "examples"}
+{"id": "gsm-train-5570", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 190", "depths": [4, 4, 4, 4, 4], "ms": 399.94644396938384, "prompt": "compact"}
+{"id": "gsm-train-1236", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 322.4725070176646, "prompt": "baseline"}
+{"id": "gsm-train-1236", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 484.0488209738396, "prompt": "examples"}
+{"id": "gsm-train-1236", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 11", "depths": [4, 4, 4, 4], "ms": 340.11942602228373, "prompt": "compact"}
+{"id": "gsm-train-7373", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 210", "depths": [4, 4, 4, 4, 4], "ms": 415.8192069735378, "prompt": "baseline"}
+{"id": "gsm-train-7373", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 210", "depths": [4, 4, 4, 4, 4], "ms": 610.5628649820574, "prompt": "examples"}
+{"id": "gsm-train-7373", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 210", "depths": [4, 4, 4, 4, 4], "ms": 416.8583190185018, "prompt": "compact"}
+{"id": "gsm-train-3376", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1,340", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 847.1512139658444, "prompt": "baseline"}
+{"id": "gsm-train-3376", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1,740", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 868.0942279752344, "prompt": "examples"}
+{"id": "gsm-train-3376", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1740", "depths": [4, 4, 4, 4, 4, 4], "ms": 726.0011290200055, "prompt": "compact"}
+{"id": "gsm-train-4647", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $4500", "depths": [4, 4, 4, 4, 4, 4], "ms": 494.4759380305186, "prompt": "baseline"}
+{"id": "gsm-train-4647", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 4500", "depths": [4, 4, 4, 4, 4, 4], "ms": 735.8471940387972, "prompt": "examples"}
+{"id": "gsm-train-4647", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 4500", "depths": [4, 4, 4, 4, 4, 4], "ms": 714.418527961243, "prompt": "compact"}
+{"id": "gsm-train-6710", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $4500", "depths": [4, 4, 4, 4, 4, 4], "ms": 480.6391999591142, "prompt": "baseline"}
+{"id": "gsm-train-6710", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 1500", "depths": [4, 4, 4, 4, 4, 4], "ms": 725.6625769659877, "prompt": "examples"}
+{"id": "gsm-train-6710", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 4500", "depths": [4, 4, 4, 4, 4, 4], "ms": 506.9977819803171, "prompt": "compact"}
+{"id": "gsm-train-6933", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 50", "depths": [4, 4, 4, 4], "ms": 329.0300310472958, "prompt": "baseline"}
+{"id": "gsm-train-6933", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 612.0754849980585, "prompt": "examples"}
+{"id": "gsm-train-6933", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 598.5084080020897, "prompt": "compact"}
+{"id": "gsm-train-5713", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 18", "depths": [4, 4, 4, 4], "ms": 319.13557404186577, "prompt": "baseline"}
+{"id": "gsm-train-5713", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 24", "depths": [4, 4, 4, 4], "ms": 483.6384019581601, "prompt": "examples"}
+{"id": "gsm-train-5713", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 18", "depths": [4, 4, 4, 4], "ms": 321.3172939722426, "prompt": "compact"}
+{"id": "gsm-train-4281", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20", "depths": [4, 4, 4, 4], "ms": 322.2953010117635, "prompt": "baseline"}
+{"id": "gsm-train-4281", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20", "depths": [4, 4, 4, 4], "ms": 489.5502009894699, "prompt": "examples"}
+{"id": "gsm-train-4281", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 50", "depths": [4, 4, 4, 4], "ms": 392.2806670307182, "prompt": "compact"}
+{"id": "gsm-train-6528", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1016", "depths": [4, 4, 4, 4, 4, 4], "ms": 483.5135550238192, "prompt": "baseline"}
+{"id": "gsm-train-6528", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 3246", "depths": [4, 4, 4, 4, 4, 4], "ms": 721.5885650366545, "prompt": "examples"}
+{"id": "gsm-train-6528", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1026", "depths": [4, 4, 4, 4, 4, 4], "ms": 485.20973400445655, "prompt": "compact"}
+{"id": "gsm-train-1371", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $1,200", "depths": [4, 4, 4, 4, 4, 4, 4], "ms": 559.7980349557474, "prompt": "baseline"}
+{"id": "gsm-train-1371", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1200", "depths": [4, 4, 4, 4, 4, 4], "ms": 730.3187430370599, "prompt": "examples"}
+{"id": "gsm-train-1371", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1500", "depths": [4, 4, 4, 4, 4, 4], "ms": 514.9215900455602, "prompt": "compact"}
+{"id": "gsm-train-6617", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20%", "depths": [4, 4, 4, 4, 4], "ms": 398.84098595939577, "prompt": "baseline"}
+{"id": "gsm-train-6617", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20%", "depths": [4, 4, 4, 4, 4], "ms": 601.6835240297951, "prompt": "examples"}
+{"id": "gsm-train-6617", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 20%", "depths": [4, 4, 4, 4, 4], "ms": 399.77330598048866, "prompt": "compact"}
+{"id": "gsm-train-4006", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $64", "depths": [4, 4, 4, 4], "ms": 322.6025929907337, "prompt": "baseline"}
+{"id": "gsm-train-4006", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 68", "depths": [4, 4, 4, 4], "ms": 481.35674104560167, "prompt": "examples"}
+{"id": "gsm-train-4006", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 64", "depths": [4, 4, 4, 4], "ms": 327.11376500083134, "prompt": "compact"}
+{"id": "gsm-train-1062", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 356.43130203243345, "prompt": "baseline"}
+{"id": "gsm-train-1062", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 12", "depths": [4, 4, 4, 4], "ms": 484.726787020918, "prompt": "examples"}
+{"id": "gsm-train-1062", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 12", "depths": [4, 4, 4, 4], "ms": 322.664812032599, "prompt": "compact"}
+{"id": "gsm-train-6959", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1", "depths": [4, 4, 4], "ms": 239.30877103703097, "prompt": "baseline"}
+{"id": "gsm-train-6959", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1", "depths": [4, 4, 4], "ms": 368.45402797916904, "prompt": "examples"}
+{"id": "gsm-train-6959", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1", "depths": [4, 4, 4], "ms": 361.79085401818156, "prompt": "compact"}
+{"id": "gsm-train-1982", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 24", "depths": [4, 4, 4, 4], "ms": 317.64316197950393, "prompt": "baseline"}
+{"id": "gsm-train-1982", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 20", "depths": [4, 4, 4, 4], "ms": 488.8600010308437, "prompt": "examples"}
+{"id": "gsm-train-1982", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 24", "depths": [4, 4, 4, 4], "ms": 482.2120839962736, "prompt": "compact"}
+{"id": "gsm-train-6762", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 321.4116839808412, "prompt": "baseline"}
+{"id": "gsm-train-6762", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 481.2136400141753, "prompt": "examples"}
+{"id": "gsm-train-6762", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 320.92858699616045, "prompt": "compact"}
+{"id": "gsm-train-283", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $10", "depths": [4, 4, 4, 4], "ms": 318.02671001059934, "prompt": "baseline"}
+{"id": "gsm-train-283", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 21", "depths": [4, 4, 4, 4], "ms": 483.99897501803935, "prompt": "examples"}
+{"id": "gsm-train-283", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 15", "depths": [4, 4, 4, 4], "ms": 321.97004300542176, "prompt": "compact"}
+{"id": "gsm-train-80", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 395.6697180401534, "prompt": "baseline"}
+{"id": "gsm-train-80", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 604.2221810203046, "prompt": "examples"}
+{"id": "gsm-train-80", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 100", "depths": [4, 4, 4, 4, 4], "ms": 399.9064880190417, "prompt": "compact"}
+{"id": "gsm-train-4266", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 467.3488480038941, "prompt": "baseline"}
+{"id": "gsm-train-4266", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 490.880225028377, "prompt": "examples"}
+{"id": "gsm-train-4266", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 1", "depths": [4, 4, 4], "ms": 358.3172120270319, "prompt": "compact"}
+{"id": "gsm-train-4966", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " $400", "depths": [4, 4, 4, 4, 4], "ms": 395.28285298729315, "prompt": "baseline"}
+{"id": "gsm-train-4966", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 400", "depths": [4, 4, 4, 4, 4], "ms": 604.5950489933603, "prompt": "examples"}
+{"id": "gsm-train-4966", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 400", "depths": [4, 4, 4, 4, 4], "ms": 397.61777501553297, "prompt": "compact"}
+{"id": "gsm-train-4867", "task": "gsm", "rule": "fixed", "value": 4, "correct": false, "ended": true, "text": " 10 cents", "depths": [4, 4, 4, 4, 4], "ms": 393.65375199122354, "prompt": "baseline"}
+{"id": "gsm-train-4867", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 482.9927060054615, "prompt": "examples"}
+{"id": "gsm-train-4867", "task": "gsm", "rule": "fixed", "value": 4, "correct": true, "ended": true, "text": " 10", "depths": [4, 4, 4, 4], "ms": 333.3649180131033, "prompt": "compact"}

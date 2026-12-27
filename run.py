@@ -16,20 +16,27 @@ def write(file, obj):
         f.write("\n")
 
 
-def supervise():
+def supervise(*, confirmation=False):
     from data import ADJUDICATION, BLIND, LABELS, PILOT_MANIFEST, digest, verify_sources, MANIFEST
 
     verify_sources()
-    ROOT.mkdir(parents=True, exist_ok=True)
+    root = Path("results/confirm") if confirmation else ROOT
+    root.mkdir(parents=True, exist_ok=True)
     # An interrupted supervisor leaves its reservation in place. Fail closed on restart.
-    attempts = sorted(ROOT.glob("attempt-*"))
+    attempts = sorted(root.glob("attempt-*"))
     used = sum(json.loads((d / "budget.json").read_text())["seconds"] for d in attempts)
+    prior = []
+    if confirmation:
+        prior = sorted(ROOT.glob("attempt-*/budget.json"))
+        if ROOT / "attempt-01/budget.json" not in prior:
+            raise RuntimeError("Missing extended-pilot budget")
+        used += sum(json.loads(b.read_text())["seconds"] for b in prior)
     if any((d / "freeze.json").exists() for d in attempts):
         raise RuntimeError("Test already unlocked. Do not rerun held-out selection.")
     remaining = int(10 * 3600 - 50 - used)
     if remaining < 60:
         raise TimeoutError("No GPU allocation left for a run")
-    out = ROOT / f"attempt-{len(attempts) + 1:02d}"
+    out = root / f"attempt-{len(attempts) + 1:02d}"
     out.mkdir()
     budget = out / "budget.json"
     write(budget, dict(seconds=remaining, reserved=True))
@@ -46,6 +53,16 @@ def supervise():
         Path("protocol.md"),
         Path("pyproject.toml"),
     ]
+    if confirmation:
+        files.extend(
+            [
+                Path("confirmation.md"),
+                *sorted(Path("data/confirm").glob("*")),
+                *prior,
+                ROOT / "attempt-01/weights.json",
+                ROOT / "attempt-01/freeze.json",
+            ]
+        )
     write(
         out / "inputs.json",
         dict(
@@ -58,7 +75,12 @@ def supervise():
     status = "timeout"
     try:
         process = subprocess.run(
-            [sys.executable, "-u", "-c", "import run; run.experiment()"],
+            [
+                sys.executable,
+                "-u",
+                "-c",
+                f"import run; run.experiment(confirmation={confirmation!r})",
+            ],
             timeout=remaining,
             env=dict(
                 os.environ,
@@ -77,7 +99,7 @@ def supervise():
         raise RuntimeError(f"Incomplete run ({status}) in {out}")
 
 
-def experiment():
+def experiment(*, confirmation=False):
     import platform
     import torch
     import transformers
@@ -88,18 +110,27 @@ def experiment():
     from data import MANIFEST, SEED, CAL_PER_TASK, TEST_PER_TASK, build, digest, windows
     from quant import make_variant
 
+    if confirmation:
+        import confirm
+        import confirm_data
     out = Path(os.environ["OUTPUT"])
     deadline = float(os.environ["DEADLINE"])
     inputs = json.loads((out / "inputs.json").read_text())
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads((confirm_data.DATA if confirmation else MANIFEST).read_text())
     torch.manual_seed(SEED)
     tokenizer = AutoTokenizer.from_pretrained(".cache/ouro", local_files_only=True)
-    if manifest != build(tokenizer):
+    if manifest != (confirm_data.build if confirmation else build)(tokenizer):
         raise ValueError("Manifest or tokenizer drift")
     problems = manifest["problems"]
     debug = [p for p in problems if p["split"] == "debug"]
     cal = [p for p in problems if p["split"] == "cal"]
-    if len(debug) != 4 or any(
+    if confirmation:
+        debug = [confirm.debug_prompt(p, tokenizer) for p in debug]
+        if len(debug) != 8 or any(
+            sum(p["task"] == task for p in cal) != n for task, n in confirm_data.CAL.items()
+        ):
+            raise ValueError("Incomplete confirmation inputs")
+    elif len(debug) != 4 or any(
         sum(p["task"] == task for p in cal) != CAL_PER_TASK for task in pilot.TASKS
     ):
         raise ValueError("Incomplete development split")
@@ -158,12 +189,17 @@ def experiment():
         moments, masses = checks.collect(model, windows(tokenizer, manifest, "train"))
         write(out / "loop_masses.json", masses)
         stamp("moments")
-        for name, weights in [("rtn", None), ("loop", moments)]:
+        variants = [("loop", moments)] if confirmation else [("rtn", None), ("loop", moments)]
+        for name, weights in variants:
             models[name] = make_variant(model, weights).eval()
             stamp("pack_" + name)
             write(out / f"parity-{name}.json", checks.parity(models[name], debug))
             stamp("parity_" + name)
         weights = checks.audit_weights(models)
+        if confirmation:
+            original = json.loads((ROOT / "attempt-01/weights.json").read_text())
+            if any(v != original[k] for k, v in weights.items()):
+                raise ValueError("Confirmation weights differ from reference")
         write(out / "weights.json", weights)
         diagnostic = checks.traces(
             models, windows(tokenizer, manifest, "validation"), out / "logits.pt"
@@ -185,6 +221,10 @@ def experiment():
         if not all(set(r["depths"]) == {4} for r in overhead):
             raise ValueError("Controller failed forced-four")
         stamp("overhead")
+        if confirmation:
+            return confirm.evaluate(
+                models, tokenizer, problems, out, inputs, deadline, stamp, times
+            )
         grid = pilot.candidates(models, tokenizer, cal)
         stamp("grid")
         calibration = pilot.measure(

@@ -1,0 +1,19 @@
+{
+  "python": "3.12.14",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.54.1",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "capability": [
+    8,
+    6
+  ],
+  "driver": "595.112.07",
+  "free_total": [
+    7555579904,
+    8220377088
+  ],
+  "compile": false,
+  "offloaded": false,
+  "kv_bytes": 0
+}

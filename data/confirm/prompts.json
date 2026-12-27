@@ -1,0 +1,5 @@
+{
+  "baseline": "Give only the integer answer.\nQ: Natalia sold 48 clips in April and half as many in May. How many in total?\nA: 72\nQ: {question}\nA:",
+  "examples": "Write the final number only, without units.\nQ: Luis has 6 boxes of 8 pears. He gives 13 away. How many remain?\nA: 35\nQ: Kim pays $9 each for 3 books with $50. How much change does she get?\nA: 23\nQ: Four friends share 60 marbles equally. How many per friend?\nA: 15\nQ: {question}\nA:",
+  "compact": "Math problems. Solve carefully. Report one integer.\n7 bags of 6, plus 8 more. Total?\nAnswer: 50\nA $40 item costs 25% less. Price?\nAnswer: 30\n{question}\nAnswer:"
+}

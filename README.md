@@ -1,6 +1,8 @@
 # Do halting rules survive quantization?
 
-[Extended results on 300 test problems](EXTENDED_RESULTS.md) · [Extended protocol](extended.md) · [Original 16-problem pilot](RESULTS.md)
+[Architecture and data flow](ARCHITECTURE.md) · [560-problem confirmation](CONFIRMATION_RESULTS.md) · [Confirmation protocol](confirmation.md) · [300-problem extension](EXTENDED_RESULTS.md) · [Extended protocol](extended.md) · [16-problem pilot](RESULTS.md)
+
+On 400 fresh GSM8K questions, the transferred native gate scored 51/400 on INT4 and the matched recalibration scored 50/400 at 2.6% higher latency. Full depth scored 59/400 in BF16 and 52/400 in INT4. Recalibration showed no accuracy benefit at similar cost. The separate addition replication used 160 fresh sums.
 
 This directory implements research question 1.23. See [protocol](protocol.md) for the preregistered choices. Results are local to cache-free greedy inference on one consumer GPU. The inference adapter uses no KV state, so every later token pays for recomputing all its prefix positions to the requested depth.
 
@@ -27,6 +29,16 @@ sha256sum --check sources.sha256
 ```
 
 Run `.venv/bin/python run.py` only in a fresh experiment checkout with no previous results and its own authorized budget. One supervising process charges the whole child wall time, including setup and failed attempts. This extended runner reserves a safety margin against the 36,000-second allocation and rejects another attempt once thresholds have been frozen. Use `.venv/bin/python report.py results/extended/attempt-01` for the extension or `.venv/bin/python report.py results/attempt-01` for the pilot to recheck scoring, reproduce selection and regenerate summaries offline without GPU work. Raw fixed-prefix logits are stored locally in the attempt folder and excluded from Git. Prefix signals, target losses and request-level logs are versioned.
+
+### Confirmation
+
+With the locked dependencies installed, recheck the completed confirmation offline from the project root. This reads the committed logs and regenerates the summary, paired comparisons and diagnostics without model downloads or GPU work.
+
+```bash
+.venv/bin/python confirm_report.py results/confirm/attempt-01
+```
+
+The confirmation uses the earlier extension's weights digest, threshold, manifest and budget records. Its inference revision is `1d95bd7`. With the pinned inputs available, `.venv/bin/python confirm_data.py` regenerates the confirmation manifest. The GPU entry point is `.venv/bin/python confirm.py`. It requires the extended run and an unused confirmation test set. Preserve completed attempts.
 
 ## Provenance and design
 
