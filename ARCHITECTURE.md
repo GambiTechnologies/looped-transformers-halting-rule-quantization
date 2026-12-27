@@ -1,12 +1,31 @@
 # How the halting experiment works
 
-This project runs one language model on one local GPU and measures how quickly it answers arithmetic questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time.
+This project runs one language model on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time.
 
 The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
 
 In the [confirmation](CONFIRMATION_RESULTS.md), full-depth accuracy was 14.75% in BF16 and 13.00% in INT4 on 400 GSM8K questions. The INT4 native gate scored 12.75% with the original threshold and 12.50% with a matched refit. On 160 additions, both thresholds were identical and scored 92.50%.
 
-## Data flow and responsibilities
+## Science questions with a one-token answer
+
+The [ARC protocol](arc_protocol.md) uses the same pinned Ouro model, tokenizer and INT4 weights as the arithmetic confirmation. One prompt has four options. We score the four possible answer tokens after each pass. This isolates the effect of choosing a depth on the same input, without earlier generated tokens changing the question.
+
+```text
+AI2 ARC Parquet -> arc_data.py -> data/arc.json (IDs, keys and prompt hashes)
+                                        |
+arc_budget.py -> arc_study.py <---------+
+   scope limits      |  checks.py + quant.py + engine.py
+                     v
+             depth traces and timed requests -> results/arc/<stage>/
+                     |
+                stage decision -> halt or admit next stage
+```
+
+For example, `Mercury_SC_401340` has key index 2 (C). On this 37-token development prompt the INT4 [trace](results/arc/dev/dev-traces.jsonl) records choices D, C, C, C. A fixed two-loop request therefore returns C. The timed path checks its choice, depth and unconstrained top token against that trace. A discrepancy stops the run.
+
+The [budget supervisor](arc_budget.py) reserves independent GPU wall and CPU core seconds. It monitors the process tree in an isolated Linux cgroup. A failed admission, inconsistent hashes or an existing stage directory prevents a new stage. The original [feasibility screen](ARC_FEASIBILITY.md) stopped at the upper accuracy limit. [Policy selection](arc_policy.py), [crossed predictions](arc_cross.py) and [paired estimates](arc_stats.py) implement the planned follow-up comparisons. Estimates for a single constrained choice cannot establish multi-token serving performance.
+
+## Arithmetic data flow and responsibilities
 
 ```text
 Pinned model, tokenizer, code           GSM8K questions + checked keys
