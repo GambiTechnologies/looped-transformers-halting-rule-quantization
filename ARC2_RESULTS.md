@@ -94,7 +94,7 @@ The 600 held-out control questions are a prescheduled subset of the 3,000, separ
 | INT4, fixed two | 284 | 53.88 |
 | INT4, fixed three | 477 | 78.30 |
 | INT4, fixed four | 515 | 102.67 |
-| INT4, assigned mix of three and four | 481 | 81.94 |
+| INT4, assigned mix of three and four | 481 | 81.93 |
 | INT4, transfer | 490 | 81.63 |
 | INT4, refit | 492 | 81.60 |
 | INT4, scalar transfer / selected | 487 | 81.20 / 81.20 |
