@@ -79,3 +79,26 @@ The [manifest](data/confirm/manifest.json) contains `add-confirm-debug-0`. Its p
 Preparation used OpenAI Codex workers to solve the [question-only sample](data/confirm/questions.jsonl) once. The recorded model IDs were `gpt-6.2-sol` (batches 1, 5, 8), `gpt-6.1-terra` (2, 4, 7) and `gpt-6-luna-codex` (3, 6). Exact hosted weight revisions are unknown. Their integer answers and rationales are in `data/confirm/check-*.tsv`. There were 18 disagreements with the published answers across 544 questions. Ambiguity and shared training data can cause correlated errors. The report also scores the published key and excludes disputed items in a sensitivity check. Reproduction uses these saved records and needs no hosted calls.
 
 Each run records source fingerprints, device details, packed weights' digest, reference parity, coverage and termination. These are offline checks. There is no live deployment or production monitoring. The short numeric format, potential benchmark overlap and single GPU limit generalization. Changes to the checkpoint, kernels, cache policy or workload would need a fresh validation and calibration study.
+
+## Separate ARC successor
+
+The [successor protocol](arc2_protocol.md) adds two independently chosen stopping thresholds and a counterbalanced check of answer position. It keeps the same model, precision, data, cache policy and scoring. Its own supervisor includes the original charges. It verifies the original negative decision before any new run.
+
+```text
+Pinned ARC files -> arc2_data.py -> local stage inputs + data/arc2_audit.json
+                                             |
+arc2_budget.py -> arc2_study.py <------------+
+                       |    arc2_checks.py checks resident inference
+                       v
+             original-order fit and validation traces
+                       |    arc2_policy.py + arc2_selection.py
+                       v
+               frozen decision and schedule -> results/arc2/fit/
+                       |                       + three rotated traces
+                       |                       -> arc2_diagnostics.py
+                only if admitted
+                       v
+             key-free test requests -> results/arc2/test/
+```
+
+For example, validation item `Mercury_7014123` has key D. One left rotation moves its correct option to C. The verifier checks the source text and key in both orders. The original order contributes to validation. The average over all four orders contributes to the diagnostic. A rotation cannot change the selected policy. [Replay checks](arc2_replay.py) enforce exact agreement between live predictions and traces. If either precision misses its validation target or INT4 has no distinct choice within budget, the supervisor keeps the test closed.

@@ -1,0 +1,44 @@
+{
+  "manifest": "da754cf61048634b408919578098ecd70ea48e212f0cfef984d8fbfe40f29974",
+  "choice_ids": [
+    330,
+    389,
+    340,
+    422
+  ],
+  "hashes": {
+    "debug": "8e5d8b3983c185163f72c04b4ef6caa3c15b6d00f1d0f15af4fc5cf0c53e7b0b",
+    "fit": "7b4dc24c4ef0cf4c8a58372726f92beaf0edff69e7b9dfd54d5ca78dbe2feb2e",
+    "val": "1f9bac56a13f7a0fdf90ebd3573579a6cc45a874e724450860d0a262be65d22c",
+    "order1": "33e0ceef2b299d0587a661378c6d77ff8fa35025c71f64167ee74492d5e9ccbc",
+    "order2": "03423922a2f6c8415f03c21f7082e1bdff52352f1382efb84b9efce2463f3226",
+    "order3": "d70223bbe4ff025d90bc5a38eb1bc79b5bc466b3cb11b77b6232c37a9a66371a",
+    "test": "6a739faa7cbd083af755647d992c3e9a0f8599412f429847fbef48dcf390d121",
+    "schedule": "3323fccd5456b30d8e5b5f85b82fdfc23e18e7d65b92d7779190d3291748c20f"
+  },
+  "counts": {
+    "debug": 12,
+    "fit": 1800,
+    "val": 600,
+    "order1": 600,
+    "order2": 600,
+    "order3": 600,
+    "test": 3000,
+    "schedule": 3000
+  },
+  "checked": 5562,
+  "max_tokens": {
+    "debug": 111,
+    "fit": 193,
+    "val": 178,
+    "order1": 178,
+    "order2": 178,
+    "order3": 178,
+    "test": 202,
+    "schedule": 202
+  },
+  "near_duplicates": [],
+  "possible_order_references": [
+    "Mercury_7014123"
+  ]
+}

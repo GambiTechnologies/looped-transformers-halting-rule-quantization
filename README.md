@@ -10,6 +10,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 The [ARC follow-up](ARC_FEASIBILITY.md) asks the model to choose one letter on each science question. The original feasibility screen stopped because BF16 got 142 of 150 questions right, above the planned 90% ceiling. The screen cannot answer whether recalibration helps.
 
+The [separate ARC successor](arc2_protocol.md) checks whether a two-loop preference for B persists when the choices change places. It reserves the 3,000 test questions for a comparison of distinct stopping rules at similar latency.
+
 ## What happens inside a loop?
 
 In a typical transformer, each prediction goes through a fixed sequence of layers. Each layer takes a numerical representation of the text so far and updates it. The model we used, ByteDance's Ouro-1.4B, can feed the result of its 24 layers back through those same layers. One trip through the stack is a **loop**. Ouro can run up to four loops per token, reusing the same weights each time.
