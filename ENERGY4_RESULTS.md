@@ -242,12 +242,17 @@ from hashlib import sha256
 from pathlib import Path
 import json
 from energy4_inference import fingerprint
-from energy4_transfer import ROOT, VECTORS, inputs, verify_frozen
+from energy4_transfer import ROOT, VECTORS, REFERENCE, inputs, previous_basis, verify_frozen
 
 def read(name):
     return json.loads((ROOT / name).read_bytes())
 
 data = inputs()
+# The rejected package used the previous A100 run to compress the vectors.
+inventory = json.loads(REFERENCE.read_bytes())["inventory"]
+data["basis"] = sha256(previous_basis(inventory)).hexdigest()
+# Restore the historical JSON order before checking its serialized fingerprint.
+data["frozen"] = data.pop("frozen")
 pre = read("preflight.json")
 rehearsal = read("transport.json")
 assert sha256(VECTORS.read_bytes()).hexdigest() == data["frozen"]["vectors_sha256"]

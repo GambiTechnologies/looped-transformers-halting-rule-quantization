@@ -3,7 +3,10 @@ set -euo pipefail
 test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
 mkdir -m700 validation
 cd validation
-printf "%s" "$@" | base64 -d | tar -xzf -
+test "$#" -eq 1
+printf "%s" "$1" | base64 -d | python -c 'import sys, tarfile
+with tarfile.open(fileobj=sys.stdin.buffer, mode="r|xz") as archive:
+    archive.extractall(filter="data")'
 set --
 export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 python -m pip --isolated install --target "$PWD/deps" --only-binary=:all: \
@@ -26,7 +29,10 @@ for name, version in {
     if module.__version__ != version or not Path(module.__file__).resolve().is_relative_to(Path.cwd() / "deps"):
         raise RuntimeError(f"Unexpected dependency {name}")
 import torch
+import json
 import energy4_inference, arc2_checks, arc_study, energy4_transfer
+frozen = json.loads(Path("inputs.json").read_bytes())["frozen"]
+energy4_transfer.read_mounted(energy4_transfer.MOUNTED, frozen["vectors_sha256"])
 if torch.__version__ != "2.11.0+cu128" or torch.version.cuda != "12.8" or torch.cuda.is_initialized():
     raise RuntimeError("Unexpected PyTorch build or premature CUDA initialization")
 print("CPU imports verified")
