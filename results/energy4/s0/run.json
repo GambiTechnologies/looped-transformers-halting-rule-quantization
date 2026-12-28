@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "0683d1bce6ff8c7489f51f77935d0b95bd6fdee0aa2b06dfcab668981c2e656f",
+  "billing": {
+    "completedAt": "2026-12-28T02:55:38.000Z",
+    "hardwareFlavor": "a100-large",
+    "startedAt": "2026-12-28T02:55:36.000Z",
+    "totalCostMicroUsd": 41667,
+    "totalMinutes": 1
+  },
+  "code_revision": "3d4ae0c8db9633a868dc6f722f6dc21267433dd7",
+  "job": {
+    "createdAt": "2026-12-28T02:55:32.737Z",
+    "dockerImage": "pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be",
+    "durations": {
+      "runningSecs": 4,
+      "schedulingSecs": 4,
+      "totalSecs": 8
+    },
+    "finishedAt": "2026-12-28T02:55:40.922Z",
+    "flavor": "a100-large",
+    "retry": 0,
+    "startedAt": "2026-12-28T02:55:36.889Z",
+    "status": {
+      "failureCount": 0,
+      "message": "Job failed with exit code: 2. Reason: Error",
+      "stage": "ERROR"
+    },
+    "timeout": 600
+  },
+  "job_sha256": "49099d2353fb8d21d04d2cb5e130677ba6ba189b7b17c7bda06344fc2595a24c",
+  "sha256": {
+    "energy3_meter.py": "c3fc5b2050abbfb585b9f94429bf531cafda7d9f2337bd096cf1ab427b27c830",
+    "energy4_admission.py": "e07c552c05ef03c0342f53d4eb24aa97dd1b756662f539dad86a06091d5ff13c",
+    "energy4_protocol.md": "8af43ea78e20c0752fe53c073b1b8f50a5ff0b6867bdce1b01a4206f0a9a670d",
+    "energy_meter.py": "4fd99299e545bb136b5460d0fac01dc5b63da03de030ffc9c6136dc7579f2dd0",
+    "results/energy4/s0/admission.json": "e7e9d373f22ffd3256c268f0a044f531b0e12048f89de734ff83581007bd8c7b"
+  }
+}
