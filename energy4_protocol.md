@@ -68,6 +68,37 @@ payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
 
 The [runner](energy4_polling.py) emits numbered gzip packets in the private log. Download the lines in order. Run `decode(lines)` and `replay(events)` in the pinned local environment. Reject an incomplete or corrupt stream. Use the original [audit](energy3_audit.py) for the window sequence, counter boundaries, cadence and [integration](energy_audit.py). Require the CPU usage counter to advance. Archive the screen, raw events, charges and reconstructed decision. Admission alone cannot justify an inference comparison.
 
+## Phase B on the cloud
+
+The [validation runner](energy4_inference.py) requires a successful [Phase A replay](energy4_polling.py). The [packager](energy4_bundle.py) checks that replay, reads the verified local ARC debug panel and strips all labels. The job receives twelve prompts, four token IDs, the [five frozen policies](results/arc2/fit/design.json), eight training-window references, the expected packed digest, source hashes and allowlisted Python files. No model weights, keys or evaluation prompts are sent from the workstation. The job downloads the public [Ouro-1.4B checkpoint](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) and [training parquet](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1). Hash verification precedes any model code execution.
+
+Repeat the admission screen. Use [the historical loader](arc_study.py) to require both models on CUDA, identical packed weights and reference parity on this board. Require matching greedy tokens, maximum absolute logit difference ≤0.001, the correct number of layer calls, kernel checks and [real activation checks](arc2_checks.py) on all 168 packed projections. Stop on mismatch. Keep the historical order for parity and sorted IDs for measurement. Check predictions and depth against the new four-loop traces.
+
+Use [the blocked schedule](energy4_validation.py) with seed 23123. Each policy occupies four distinct positions across four blocks. Within policy, each mode occupies each position once and precedes each other mode once. The two off windows use endpoint checks only. Pool their counts, time and counter joules within each block. Compare both monitored throughputs against the pooled rate. Report both individual sensitivities and off2/off1 minus one. Use the original B/A and H/F ratio checks. Keep the 600 alternating conditioning requests, 120 same-policy lead requests per quartet and the existing idle, temperature and time limits. Finish every 12-request cycle. Never replace a short or otherwise invalid window.
+
+A planning calculation at 120 ms per request allows 2,640 seconds for measurement, up to 115.2 extra seconds for finishing cycles, 360 seconds for leads and conditioning, 150.2 seconds for idle and rest and 420 seconds for setup and other overhead. That totals 3,685.4 seconds inside a 65-minute provider timeout. Actual time varies. Reserve 70 minutes, cancel independently by minute 68 including startup, allow at most 30 minutes in the unbilled queue and reconcile charges before another job.
+
+The following command incurs charges. It requires a private namespace and a separate budget and cancellation supervisor. Use the same immutable image as Phase A.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(.venv/bin/python -B -c 'import base64, energy4_bundle as b; print(base64.b64encode(b.archive()).decode())')
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 65m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    mkdir -m700 validation
+    cd validation
+    echo "$1" | base64 -d | tar -xzf -
+    export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+    python -m pip install --no-input --no-cache-dir --disable-pip-version-check -q \
+      transformers==4.54.1 numpy==2.3.5 pyarrow==21.0.0 huggingface-hub==0.36.2 \
+      tokenizers==0.21.4 safetensors==0.8.0
+    python -B -u energy4_inference.py' phase-b "$payload"
+```
+
+Require 86 complete events, including a new assignment screen, setup, 83 windows and a closing identity and CPU record. Reconstruct the result with `energy4_inference.replay(events, energy4_bundle.inputs())`. A rejected or incomplete run never authorizes evaluation.
+
 ## Conditional follow-up
 
 The following stages require passing receipts. Freeze the stage-specific implementation, environment, predictions used for runtime estimates and analysis settings before the corresponding evaluation. Keep old study artifacts immutable.

@@ -21,7 +21,7 @@ def encode(index, event):
         yield f"E4 {index} {i} {parts} {data[i * width : (i + 1) * width]}"
 
 
-def decode(lines):
+def decode(lines, *, count=len(schedule("A")) + 2):
     events, chunks = [], []
     for line in lines:
         if not line.startswith("E4 "):
@@ -44,7 +44,7 @@ def decode(lines):
             except (EOFError, OSError, zlib.error) as exc:
                 raise ValueError("corrupt packet") from exc
             chunks.clear()
-    if chunks or len(events) != len(schedule("A")) + 2:
+    if chunks or len(events) != count:
         raise ValueError("incomplete polling log")
     return events
 

@@ -1,4 +1,4 @@
-# A100 hardware screening
+# A100 power and energy measurements
 
 **The revised meter can read instantaneous power and cumulative energy on the tested A100.** Neither screening job ran a language model. Neither establishes an INT4 energy benefit. The 480 reserved ARC questions remain unused.
 
@@ -31,6 +31,27 @@ The counter calls took 4.33–4.91 ms. These brief capability windows would exce
 The [identity check](energy_meter.py) compared CUDA and NVML device identifiers and PCI handles before recording a device hash. The assignment showed a full A100-SXM4-80GB with GPU partitioning disabled and [passthrough mode](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlVirtualGpuEnums.html). [NVIDIA documents](https://docs.nvidia.com/vgpu/16.0/grid-vgpu-user-guide/index.html) that passthrough assigns the board to one virtual machine. [Hugging Face describes a Job as a virtual machine](https://huggingface.co/docs/huggingface_hub/concepts/sandbox). No clients were present at startup. Every observed compute process list contained only our PID, 63, and there were no graphics clients. This supports board attribution during the screen. Transient activity between observations could go undetected. Repeat the checks on each new assignment.
 
 Scheduling took 220 seconds and execution took 12 seconds according to the Jobs API. Billing attributed one minute at $0.041667, bringing both screens to **$0.083334**.
+
+## Phase A on the A100
+
+**Frequent energy queries did not reproduce the [RTX 3070 discrepancy](ENERGY3_RESULTS.md).** The [A100 crossover](energy4_protocol.md#phase-a-on-the-cloud) completed all 32 windows on one board. The [run record](results/energy4/A/run.json) identifies the image and code. All 3,664 health samples showed the caller alone, the limit stayed at 400 W and peak temperature was 64 °C. The 24 billed minutes cost $1.000008. Together with the two screens that brings usage to $1.083342.
+
+Each row combines four windows. Counter watts divide total counter joules by elapsed seconds. Sampled watts use the time integral of instantaneous power over those same seconds. The signed gap is 100 × (1 − counter joules / integrated joules). The last column shows the individual gaps in chronological block order. All modes query energy at the boundaries. Only slow and fast make extra energy queries inside each window.
+
+| Work | Mode | Extra reads/s | Counter W | Sampled W | Gap | Block gaps (%) |
+|---|---|---:|---:|---:|---:|---|
+| Idle | Off | 0 | 82.63 | — | — | — |
+| Idle | 5 Hz power | 0 | 82.76 | 82.82 | 0.07% | +0.223, −0.088, −0.104, +0.259 |
+| Idle | Slow | 0.96 | 82.33 | 82.39 | 0.07% | −0.102, +0.224, +0.237, −0.075 |
+| Idle | Fast | 66.28 | 82.52 | 82.60 | 0.09% | −0.064, +0.243, +0.248, −0.067 |
+| Load | Off | 0 | 398.46 | — | — | — |
+| Load | 5 Hz power | 0 | 398.79 | 398.93 | 0.04% | +0.078, −0.015, −0.024, +0.105 |
+| Load | Slow | 0.96 | 398.42 | 398.90 | 0.12% | +0.085, +0.085, −0.082, +0.389 |
+| Load | Fast | 63.99 | 398.95 | 399.07 | 0.03% | −0.101, +0.102, +0.177, −0.061 |
+
+Under load, throughput was 1,761.41, 1,761.99, 1,758.30 and 1,761.00 matrix products/s respectively. Fast polling changed throughput by −0.056% relative to 5 Hz power alone. Mean observed compute clocks for those two modes were 1,266.17 and 1,266.59 MHz, with memory at 1,593 MHz throughout. Idle compute clocks stayed at 1,155 MHz.
+
+The [raw observations](results/energy4/A/events.json.gz) and [reconstructed results](results/energy4/A/decision.json) support proceeding to the [inference check](energy4_protocol.md#phase-b-on-the-cloud). This comparison has four blocks on one device. The two signals may share hardware. Their agreement cannot establish absolute accuracy, isolate the cause of the earlier discrepancy or predict the energy cost of language model inference.
 
 ## Replay on CPU
 
@@ -65,5 +86,19 @@ receipt = json.loads((folder / "admission.json").read_text())
 assert assess(receipt["record"]) == receipt["failures"] == [] and receipt["eligible"] is True
 assert run["billing"]["totalCostMicroUsd"] == 41667
 print("Second screen passed")
+
+import gzip
+from energy4_polling import replay
+
+folder = Path("results/energy4/A")
+run = json.loads((folder / "run.json").read_text())
+for path, digest in run["sha256"].items():
+    data = (Path(path).read_bytes() if path.startswith("results/") else
+            check_output(["git", "show", run["code_revision"] + ":" + path]))
+    assert sha256(data).hexdigest() == digest, path
+events = json.loads(gzip.decompress((folder / "events.json.gz").read_bytes()))
+assert replay(events) == json.loads((folder / "decision.json").read_text())
+assert run["billing"]["totalCostMicroUsd"] == 1000008
+print("All 32 polling windows verified")
 PY
 ```
