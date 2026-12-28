@@ -1,0 +1,119 @@
+{
+  "dataset": {
+    "url": "https://huggingface.co/datasets/MathArena/smallmath/resolve/bac2249b870933b3719bb3cc8b947458afbfe0d9/data/train-00000-of-00001.parquet",
+    "sha256": "507cbe2532a985a96e16c55cfd9e0eba465b6bd0b01a66d54cea276b4872e2ea",
+    "sources": {
+      "https://berkeley.mt/archives/bmmt-2026/individual-problems.pdf": "2026-04-12",
+      "https://berkeley.mt/archives/bmmt-2026/team-problems.pdf": "2026-04-12",
+      "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.pdf": "2026-04-08",
+      "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Cayley%28E%29FINAL.pdf": "2026-02-25",
+      "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Euclid%28E%29FINAL.pdf": "2026-03-31",
+      "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Hypatia%28E%29FINAL.pdf": "2026-04-01",
+      "https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf": "2026-01-31",
+      "https://mathcontest.uh.edu/Exams2026/UH_Precalculus_Contest_2026.pdf": "2026-01-31",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Interschool_Main_Test.pdf": "2026-06-28",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Mu_Area_Volume.pdf": "2026-06-28",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Mu_BC_Calculus.pdf": "2026-06-28",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Mu_Relay_Test.pdf": "2026-06-28",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Open_Comprehensive.pdf": "2026-06-28",
+      "https://mualphatheta.org/sites/default/files/convention_past_tests/2026/2026_Nationals_Open_Probability_Combinatorics.pdf": "2026-06-28",
+      "https://www.una.edu/math/mathcontest/algebra_2026_solns.pdf": "2026-02-28",
+      "https://www.una.edu/math/mathcontest/geometry_2026_solns.pdf": "2026-02-28"
+    },
+    "ids": [
+      "alabama_2026_algebra_31",
+      "alabama_2026_algebra_35",
+      "alabama_2026_geometry_03",
+      "alabama_2026_geometry_07",
+      "alabama_2026_geometry_11",
+      "alabama_2026_geometry_24",
+      "alabama_2026_geometry_26",
+      "alabama_2026_geometry_30",
+      "bmmt_2026_individual_09",
+      "bmmt_2026_individual_19",
+      "bmmt_2026_team_01",
+      "bmmt_2026_team_06",
+      "bmmt_2026_team_08",
+      "houston_2026_calculus_26",
+      "houston_2026_calculus_29",
+      "houston_2026_precalculus_02",
+      "houston_2026_precalculus_08",
+      "houston_2026_precalculus_12",
+      "houston_2026_precalculus_30",
+      "houston_2026_precalculus_33",
+      "mat_national_2026_interschool_main_i_01",
+      "mat_national_2026_mu_area_volume_06",
+      "mat_national_2026_mu_area_volume_12",
+      "mat_national_2026_mu_bc_calculus_28",
+      "mat_national_2026_mu_relay_5_01",
+      "mat_national_2026_open_comprehensive_28",
+      "mat_national_2026_open_probability_combinatorics_12",
+      "waterloo_2026_cayley_13",
+      "waterloo_2026_ctmc_relay_1_b",
+      "waterloo_2026_ctmc_relay_3_a",
+      "waterloo_2026_ctmc_team_01",
+      "waterloo_2026_ctmc_team_02",
+      "waterloo_2026_ctmc_team_04",
+      "waterloo_2026_ctmc_team_09",
+      "waterloo_2026_ctmc_team_16",
+      "waterloo_2026_euclid_02c",
+      "waterloo_2026_hypatia_02a"
+    ]
+  },
+  "models": {
+    "ouro": {
+      "id": "ByteDance/Ouro-1.4B",
+      "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+      "files": {
+        "config.json": "ce9cc13da41591b8b4deca053d7dfee06424c0228628ee862ea86d725bc163f3",
+        "configuration_ouro.py": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "model.safetensors": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+        "modeling_ouro.py": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413",
+        "special_tokens_map.json": "55087bb8409060d9cb0f80495e34f4e0d8a84f68a799a6b0cab3132be0aae319",
+        "tokenizer.json": "fcb808fe5e7642f5299be28aea07fc7f6d4f4364c3ac5e408e15a772cbc8fa8d",
+        "tokenizer_config.json": "7e010da95d71b0fa1aa809552922c74cc1dd98d628f21ba39ca6c35aa18d5d91",
+        "vocab.json": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+      }
+    },
+    "qwen": {
+      "id": "Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "files": {
+        "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+        "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.0-1b-a400m-base",
+      "revision": "d91cbed802d85eb1b32374623331f6ab2b37403a",
+      "files": {
+        "config.json": "d281b6413c613a618863dc613f50a17fc4460a2a9882cf9c8e77c8329280c062",
+        "generation_config.json": "334741599c0d52b5034cf8aeab660ee1be9657bf9c1c9fc2e6a499b292920274",
+        "model-00001-of-00002.safetensors": "acc1df483e5094838cf127a8e8f301b058a1f5d6ec51adbb0702c2dd92bb6980",
+        "model-00002-of-00002.safetensors": "0e59bf9c47f471d140f740f824ed361407cffca07b2affc8d8f759d3451b932d",
+        "model.safetensors.index.json": "4175df20c70ccd95367fb57390012d21ebc8d90d3cadc09d78ad8943698984cc",
+        "special_tokens_map.json": "2f2bba45146f073a7b8a097cb6133a6b4b66d5751e73f2a2aca81083288813e9",
+        "tokenizer.json": "d3b4df07a0ce3940b15c77e2ea17ab5627ca0c4bf982d2eb37966aea0a81c918",
+        "tokenizer_config.json": "0764d3ae3830187f63cfe568c754d99900fed85fc9d071e6cfe2add9f555b6bb"
+      }
+    },
+    "falcon": {
+      "id": "tiiuae/Falcon-H1-1.5B-Base",
+      "revision": "06d7330266253c20784f58b0a846dc09a9d12cee",
+      "files": {
+        "config.json": "7ae20392a453be5f1a59b39b1e1f4fc09522901eacd64492e649672594ea4c77",
+        "generation_config.json": "1689c9ee2a9b2d312bd6bfbc21dde4e0894b998fa429203da89ccbfb0ac3d2f4",
+        "model.safetensors": "9acd2ef3e946e88a6e8cb14d38942f2ffbf6f52a5bc37312c1e0cc64574f1aeb",
+        "special_tokens_map.json": "f7f8082c06e8059eae989095356ba775ad4dcdc2e23af15eda6c74e3aee0d239",
+        "tokenizer.json": "eb7825ecac026cc37e37c03d7e8d06d1f85c7ab8bdefabe81fc1b40f0ed7929a",
+        "tokenizer_config.json": "2ceb6ca0fd46842837d6faf5e02e7b17f0f1e399273f2faff834dc8141782452"
+      }
+    }
+  }
+}
