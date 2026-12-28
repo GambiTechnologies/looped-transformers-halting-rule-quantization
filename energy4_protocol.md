@@ -78,6 +78,12 @@ Use [the blocked schedule](energy4_validation.py) with seed 23123. Each policy o
 
 A planning calculation at 120 ms per request allows 2,640 seconds for measurement, up to 115.2 extra seconds for finishing cycles, 360 seconds for leads and conditioning, 150.2 seconds for idle and rest and 420 seconds for setup and other overhead. That totals 3,685.4 seconds inside a 65-minute provider timeout. Actual time varies. Reserve 70 minutes, cancel independently by minute 68 including startup, allow at most 30 minutes in the unbilled queue and reconcile charges before another job.
 
+### One corrected submission
+
+The [first command](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/blob/5a0e2337ed1b2cd7114f2e8837ce40e4dee4e567/energy4_protocol.md#phase-b-on-the-cloud) failed during installation. Keep [its receipt](results/energy4/B/run.json) unchanged. The approved correction allows one new job (B2) inside the original ceiling. Compare the billing period with all completed jobs, reconcile the reported minutes and cost with the itemized entries, and keep the full B reservation against the ceiling if its terminal error still has no posted item. Never count an absent charge as a saving.
+
+Use [pip's target directory](https://pip.pypa.io/en/stable/cli/pip_install/#cmdoption-t) inside the private working directory. Load Linux wheels at the [locked versions](uv.lock) while keeping PyTorch from the image. Run the import check first on CPU locally against the identical extracted archive, then inside the job before screening. Keep the original archive digest, image, panels, policies, thresholds, timers and measurement criteria. Archive the new outcome separately, including failures. No further retry.
+
 The following command incurs charges. It requires a private namespace and a separate budget and cancellation supervisor. Use the same immutable image as Phase A.
 
 ```bash
@@ -91,10 +97,32 @@ payload=$(.venv/bin/python -B -c 'import base64, energy4_bundle as b; print(base
     cd validation
     echo "$1" | base64 -d | tar -xzf -
     export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-    python -m pip install --no-input --no-cache-dir --disable-pip-version-check -q \
+    python -m pip --isolated install --target "$PWD/deps" --only-binary=:all: \
+      --no-input --no-cache-dir --disable-pip-version-check -q \
       transformers==4.54.1 numpy==2.3.5 pyarrow==21.0.0 huggingface-hub==0.36.2 \
-      tokenizers==0.21.4 safetensors==0.8.0
-    python -B -u energy4_inference.py' phase-b "$payload"
+      tokenizers==0.21.4 safetensors==0.8.0 certifi==2026.11.20 charset-normalizer==3.5.3 \
+      filelock==4.7.0 fsspec==2026.9.0 hf-xet==1.8.2 idna==3.22 packaging==26.4 \
+      pyyaml==6.0.5 regex==2026.12.25 requests==2.34.2 tqdm==4.70.2 \
+      typing-extensions==4.16.0 urllib3==2.8.1
+    export PYTHONPATH="$PWD/deps${PYTHONPATH:+:$PYTHONPATH}"
+    python -B - <<"PY"
+from importlib import import_module
+from pathlib import Path
+
+for name, version in {
+    "transformers": "4.54.1", "numpy": "2.3.5", "pyarrow": "21.0.0",
+    "huggingface_hub": "0.36.2", "tokenizers": "0.21.4", "safetensors": "0.8.0",
+}.items():
+    module = import_module(name)
+    if module.__version__ != version or not Path(module.__file__).resolve().is_relative_to(Path.cwd() / "deps"):
+        raise RuntimeError(f"Unexpected dependency {name}")
+import torch
+import energy4_inference, arc2_checks, arc_study
+if torch.__version__ != "2.11.0+cu128" or torch.version.cuda != "12.8" or torch.cuda.is_initialized():
+    raise RuntimeError("Unexpected PyTorch build or premature CUDA initialization")
+print("CPU imports verified")
+PY
+    python -B -u energy4_inference.py' phase-b2 "$payload"
 ```
 
 Require 86 complete events, including a new assignment screen, setup, 83 windows and a closing identity and CPU record. Reconstruct the result with `energy4_inference.replay(events, energy4_bundle.inputs())`. A rejected or incomplete run never authorizes evaluation.

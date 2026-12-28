@@ -1,0 +1,25 @@
+{
+  "phase": "B2",
+  "complete": false,
+  "failure": "Packing drift",
+  "inference_windows": 0,
+  "log": [
+    "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "CPU imports verified",
+    "E4 0 0 2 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",
+    "E4 0 1 2 v3BttDkdZqet59ulz+3i1qmTML9dhnxLmcIyyu18IfOwMNcmvqVFcH6eF83TS5x1wcr+AMTH/Xwzu308mNFla9BlzzCz8lJmZcb5c3N8mH9ov+Gb/Ok39eXLl/8BwXl3Zi48AAA=",
+    "E4 1 0 1 H4sIAAAAAAAAA5WOwQrCMBBE/2XPtWw32drm7i94ESlRVwjGtiStFEr/3VD14E1vwwzzeDNcrfNyAQNRhrGHDGQ6Sz+4rk3d3vpRdiF0IQ29DYOzHswMNwmt+AjmkDIYQl1l0H7C3U7NyUYXG1mvBnPMIIi3g3tI42ltEAskrgiLkpmUom29ZN84LhX9hONcc12UGmtdamYlG+Q37MX4142SU1WjwsRNcrQcl+UJH60WaSwBAAA=",
+    "Traceback (most recent call last):",
+    "  File \"/workspace/validation/energy4_inference.py\", line 295, in <module>",
+    "    run()",
+    "  File \"/workspace/validation/energy4_inference.py\", line 203, in run",
+    "    request, report = prepare(data, out)",
+    "                      ^^^^^^^^^^^^^^^^^^",
+    "  File \"/workspace/validation/energy4_inference.py\", line 131, in prepare",
+    "    models = arc_study.prepare(out, tok, debug)",
+    "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/workspace/validation/arc_study.py\", line 88, in prepare",
+    "    raise ValueError(\"Packing drift\")",
+    "ValueError: Packing drift"
+  ]
+}

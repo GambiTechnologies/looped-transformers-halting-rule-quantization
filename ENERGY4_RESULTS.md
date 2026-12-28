@@ -1,6 +1,6 @@
 # A100 power and energy measurements
 
-**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [language model job](#phase-b-setup-failure) stopped during dependency installation. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
+**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [corrected language model job](#phase-b2-stopped-at-weight-verification) passed installation and stopped at the weight comparison before any timed requests. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
 
 ## First assignment
 
@@ -57,9 +57,23 @@ The [raw observations](results/energy4/A/events.json.gz) and [reconstructed resu
 
 The [private job](results/energy4/B/run.json) ended with exit code 1. The [setup log](results/energy4/B/setup.json) reports `externally-managed-environment`. The [original command](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/blob/5a0e2337ed1b2cd7114f2e8837ce40e4dee4e567/energy4_protocol.md#phase-b-on-the-cloud) asked pip to install dependencies into the image's [externally managed Python](https://packaging.python.org/en/latest/specifications/externally-managed-environments/). The shell stopped before starting the inference script. No assignment screen, checkpoint download, weight packing, model inference or validation window occurred on this job. There are no observations with which to judge the five policies.
 
-The Jobs API reported 67 seconds from creation to termination and no start or running duration. The billing API had no matching entry at the time recorded in the manifest. **An absent charge is unresolved.** Keep the $2.916690 reservation against the $25 ceiling in addition to $1.083342 in confirmed charges. No retry was submitted.
+The Jobs API reported 67 seconds from creation to termination and no start or running duration. The billing API had no matching entry at the time recorded in the manifest. **An absent charge is unresolved.** Keep the $2.916690 reservation against the $25 ceiling in addition to $1.083342 in confirmed charges. The first attempt ended without an automatic retry.
 
-A proposed correction is to install the pinned dependencies in a fresh [job-local package directory](https://pip.pypa.io/en/stable/cli/pip_install/#cmdoption-t) and verify the resolved imports before touching the GPU. The original failure, data split, thresholds and admission criteria stay fixed. A new submission requires a separate decision.
+The [approved second attempt](energy4_protocol.md#one-corrected-submission) uses an isolated installation. A local CPU preflight verified the six package versions and locations, the PyTorch build and the runner imports on the original archive. The original failure, data split, thresholds and admission criteria stay fixed.
+
+## Phase B2 stopped at weight verification
+
+**The corrected installation worked. The weight check then stopped the experiment before timed inference.** The [second setup log](results/energy4/B2/setup.json) confirms that the job imported the pinned dependencies. The [job record](results/energy4/B2/run.json) has the same experiment archive digest as the [first attempt](results/energy4/B/run.json). Only the surrounding launch procedure changed.
+
+The new A100 passed the [assignment screen](results/energy4/B2/events.json). All 44 samples reported the caller alone, usable instantaneous power and an unsupported average field. Peak temperature was 52 °C. The three synthetic INT4 kernel checks passed. The largest relative L2 error was 0.002656 against a limit of 0.02, with zero basis error. These checks test matrix operations in isolation.
+
+The job verified the public source hashes, loaded Ouro-1.4B, collected calibration statistics for all four loops and built the packed model. The [weight audit](checks.py#L125-L149) confirmed that both models were resident on the GPU and counted 168 packed projections. The [loader](arc_study.py#L80-L94) then raised `Packing drift` because the audit record differed from the [frozen reference](results/confirm/attempt-01/weights.json).
+
+The record compares byte counts and a digest that covers packed values and quantization metadata. The loader saved the new record only on success, so **the differing field is unknown**. The saved evidence cannot distinguish a size change from a digest change or establish a hardware cause. The [previous RTX validation](results/energy3/B/weights.json) did match the frozen reference. The A100 failure tells us nothing about quantized model accuracy or relative energy use. Reference parity, the 80 timed windows and the reserved evaluation never ran.
+
+The Jobs API reported five scheduling seconds and 53 running seconds. Billing attributed two minutes ($0.083334). The [ledger](results/energy4/B2/run.json) records $1.166676 in posted charges across the experiment. Keeping the entire $2.916690 first-attempt reservation leaves $20.916634 available under the $25 cap. The first attempt still had no billing entry when checked. No further job was submitted.
+
+For a future diagnostic, save the observed and expected records before comparing them. If the combined digest differs, compare the packed values and scale and offset metadata separately for each projection on both devices. Keep the equality check and stop before timing on any mismatch.
 
 ## Replay on CPU
 
@@ -121,5 +135,31 @@ assert setup["log"][0] == "error: externally-managed-environment"
 assert not any(line.startswith("E4 ") for line in setup["log"])
 assert setup["events"] == 0 and setup["complete"] is False
 print("Phase B setup failure verified")
+
+from energy4_polling import decode, _screen
+
+folder = Path("results/energy4/B2")
+run = json.loads((folder / "run.json").read_text())
+for path, digest in run["sha256"].items():
+    data = (Path(path).read_bytes() if path.startswith("results/") else
+            check_output(["git", "show", run["code_revision"] + ":" + path]))
+    assert sha256(data).hexdigest() == digest, path
+setup = json.loads((folder / "setup.json").read_text())
+assert run["job"]["status"]["stage"] == "ERROR" and run["job"]["retry"] == 0
+assert run["archive_sha256"] == json.loads(Path("results/energy4/B/run.json").read_text())["archive_sha256"]
+assert "CPU imports verified" in setup["log"] and setup["log"][-1] == "ValueError: Packing drift"
+events = decode(setup["log"], count=2)
+assert events == json.loads((folder / "events.json").read_text())
+_screen(events[0]["screen"])
+assert events[1]["failed"] == "setup" and set(events[1]["partial"]) == {"kernels"}
+kernels = events[1]["partial"]["kernels"]
+assert [(r["k"], r["n"]) for r in kernels] == [(2048, 2048), (2048, 5632), (5632, 2048)]
+assert all(0 <= r["relative_l2"] < 0.02 and 0 <= r["max_basis_error"] <= 0.001 for r in kernels)
+assert setup["inference_windows"] == 0 and setup["complete"] is False
+ledger = run["ledger"]
+assert run["billing"]["totalCostMicroUsd"] == ledger["posted_micro_usd"]["B2"] == 83334
+assert sum(x for x in ledger["posted_micro_usd"].values() if x is not None) == 1166676
+assert 25000000 - 1166676 - ledger["admission"]["prior_b_hold_micro_usd"] == 20916634
+print("Phase B2 stopped before timing at the frozen weight check")
 PY
 ```

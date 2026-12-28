@@ -1,0 +1,1812 @@
+[
+  {
+    "screen": {
+      "schema": 2,
+      "pid": 1,
+      "windows": [
+        {
+          "start": [
+            65191.17854479,
+            11183193138,
+            65191.184295442
+          ],
+          "end": [
+            65195.187959705,
+            11184739442,
+            65195.195150644
+          ],
+          "samples": [
+            {
+              "t": 65191.168242080006,
+              "read_s": 3.8074002077337354e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465903632092,
+                null
+              ],
+              "latency_us": [
+                5,
+                null
+              ],
+              "mw": 86082,
+              "mean_mw": null,
+              "util": 4,
+              "temp": 29,
+              "sm": 1155,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 0,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65191.3786392405,
+              "read_s": 1.586900179972872e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465903842478,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 321686,
+              "mean_mw": null,
+              "util": 4,
+              "temp": 34,
+              "sm": 1155,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 0,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65191.5786351555,
+              "read_s": 1.59070041263476e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465904042474,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 405285,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 41,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65191.778633433,
+              "read_s": 1.4639997971244156e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465904242472,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 410057,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 42,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65191.978624244,
+              "read_s": 1.3146003766451031e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465904442462,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 412527,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 44,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65192.178623781496,
+              "read_s": 1.3296994438860565e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465904642462,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 413916,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 45,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65192.378652927,
+              "read_s": 1.4498000382445753e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465904842491,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 367975,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 44,
+              "sm": 1215,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65192.5786391305,
+              "read_s": 1.5793004422448575e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465905042478,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 376766,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 45,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65192.7786330955,
+              "read_s": 1.5188998077064753e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465905242472,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 414557,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 46,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65192.978619346,
+              "read_s": 9.921997843775898e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465905442456,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 414860,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 47,
+              "sm": 1290,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65193.178613585,
+              "read_s": 6.529997335746884e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465905642448,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 415364,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 47,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65193.3786868115,
+              "read_s": 3.646699769888073e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465905842536,
+                null
+              ],
+              "latency_us": [
+                11,
+                null
+              ],
+              "mw": 364110,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 46,
+              "sm": 1230,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65193.5786234195,
+              "read_s": 1.2098993465770036e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465906042461,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 370867,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 47,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65193.778612430004,
+              "read_s": 7.222006388474256e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465906242448,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 403058,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 47,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65193.978608815,
+              "read_s": 6.575995939783752e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465906442444,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 404990,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 48,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65194.178616260004,
+              "read_s": 1.8131999240722507e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465906642448,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 404529,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 48,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65194.3786347595,
+              "read_s": 1.560500095365569e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465906842474,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 404990,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 48,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65194.578635707,
+              "read_s": 1.5662000805605203e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907042474,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 378155,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 48,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65194.7786329215,
+              "read_s": 1.4684999769087881e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907242472,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 397025,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 48,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65194.9786369105,
+              "read_s": 1.640299888094887e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907442476,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 406374,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 49,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.178638868994,
+              "read_s": 1.4204000763129443e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907642477,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 406374,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 49,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.1953066645,
+              "read_s": 7.986993296071887e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907659142,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 406374,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 49,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            }
+          ],
+          "ticks": []
+        },
+        {
+          "start": [
+            65195.196311055,
+            11184739442,
+            65195.200550474
+          ],
+          "end": [
+            65199.201910244,
+            11186346907,
+            65199.206559096
+          ],
+          "samples": [
+            {
+              "t": 65195.195817736996,
+              "read_s": 4.440000338945538e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907659652,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 406374,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 49,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.396407604,
+              "read_s": 1.6453996067866683e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465907860247,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 417401,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 49,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.596411040504,
+              "read_s": 1.718900603009388e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465908060250,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 379783,
+              "mean_mw": null,
+              "util": 93,
+              "temp": 49,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.7964023665,
+              "read_s": 1.4062999980524182e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465908260240,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 406914,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 50,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65195.996421948,
+              "read_s": 1.98620036826469e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465908460262,
+                null
+              ],
+              "latency_us": [
+                5,
+                null
+              ],
+              "mw": 407216,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 50,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65196.196409338,
+              "read_s": 1.5104000340215862e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465908660248,
+                null
+              ],
+              "latency_us": [
+                4,
+                null
+              ],
+              "mw": 398415,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 50,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65196.396397466495,
+              "read_s": 1.2857002730015665e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465908860235,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 408600,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 50,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65196.596388287,
+              "read_s": 1.1320000339765102e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465909060225,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 381600,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 50,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65196.796384565,
+              "read_s": 9.063995094038546e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465909260221,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 409387,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65196.996378184995,
+              "read_s": 7.442002242896706e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465909460213,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 397572,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65197.196435428996,
+              "read_s": 1.6423997294623405e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465909660275,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 399202,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65197.396395525,
+              "read_s": 1.022800279315561e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465909860232,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 397660,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65197.596386278005,
+              "read_s": 1.050400169333443e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465910060223,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 395190,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65197.796377557,
+              "read_s": 7.340000593103468e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465910260213,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 408921,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65197.9963759725,
+              "read_s": 7.415001164190471e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465910460211,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 397660,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65198.196385811505,
+              "read_s": 7.599002856295556e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465910660221,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 397962,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1260,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65198.3963758995,
+              "read_s": 7.862996426410973e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465910860211,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 383229,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65198.5963876505,
+              "read_s": 1.0331001249141991e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465911060224,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 390504,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 51,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65198.796386809496,
+              "read_s": 1.0780997399706393e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465911260223,
+                null
+              ],
+              "latency_us": [
+                2,
+                null
+              ],
+              "mw": 408756,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 52,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65198.9963873015,
+              "read_s": 1.1288997484371066e-05,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465911460224,
+                null
+              ],
+              "latency_us": [
+                3,
+                null
+              ],
+              "mw": 409517,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 52,
+              "sm": 1275,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65199.196379264,
+              "read_s": 7.198003004305065e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465911660214,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 397962,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 52,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            },
+            {
+              "t": 65199.206719205,
+              "read_s": 7.05000275047496e-06,
+              "query_status": 0,
+              "field_ids": [
+                186,
+                185
+              ],
+              "field_status": [
+                0,
+                3
+              ],
+              "types": [
+                1,
+                null
+              ],
+              "nvml_us": [
+                1798465911670554,
+                null
+              ],
+              "latency_us": [
+                1,
+                null
+              ],
+              "mw": 397962,
+              "mean_mw": null,
+              "util": 99,
+              "temp": 52,
+              "sm": 1245,
+              "mem": 1593,
+              "pstate": 0,
+              "limit": 400000,
+              "reasons": 4,
+              "compute": [],
+              "graphics": [],
+              "pids": [
+                1
+              ]
+            }
+          ],
+          "ticks": []
+        }
+      ],
+      "errors": [],
+      "cpu": {
+        "quota": "1200000 100000",
+        "memory": "152999997440",
+        "throttled_us": 0,
+        "before_us": 21074565,
+        "after_us": 29752645
+      },
+      "clients_before": [],
+      "mig": [
+        0,
+        0
+      ],
+      "virtualization": 1,
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "device_count": 1,
+      "identity": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "driver": "595.112.13",
+        "id_hash": "32c0e440235509e25bd28ecb09073abd38b1813d47bac7a3c050615b1c302a8c",
+        "limit_mw": 400000
+      },
+      "vram_bytes": 85094825984,
+      "cpu_end": {
+        "usage": 29752645,
+        "quota": "1200000 100000",
+        "memory": "152999997440",
+        "throttled_us": 0
+      }
+    }
+  },
+  {
+    "failed": "setup",
+    "exception": "ValueError",
+    "partial": {
+      "kernels": [
+        {
+          "k": 2048,
+          "n": 2048,
+          "max_basis_error": 0.0,
+          "relative_l2": 0.00010258201655233279
+        },
+        {
+          "k": 2048,
+          "n": 5632,
+          "max_basis_error": 0.0,
+          "relative_l2": 5.45916409464553e-05
+        },
+        {
+          "k": 5632,
+          "n": 2048,
+          "max_basis_error": 0.0,
+          "relative_l2": 0.002655890304595232
+        }
+      ]
+    }
+  }
+]
