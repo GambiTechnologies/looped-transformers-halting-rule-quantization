@@ -6,6 +6,7 @@ from io import BytesIO
 import json
 import gzip
 import lzma
+import os
 from pathlib import Path
 import tarfile
 
@@ -19,6 +20,17 @@ from run import write
 ROOT = Path("results/energy4/B3")
 REFERENCE = Path("results/energy4/packing/rtx.json")
 VECTORS = ROOT / "rtx.bin"
+MOUNTED = Path("/mnt/calibration/rtx.bin")
+VECTOR_BYTES = 1_130_496
+
+
+def read_mounted(path, expected):
+    """Accept only the complete frozen file from the private read-only volume."""
+    with open(path, "rb", opener=lambda p, flags: os.open(p, flags | os.O_NOFOLLOW)) as stream:
+        blob = stream.read(VECTOR_BYTES + 1)
+    if len(blob) != VECTOR_BYTES or sha256(blob).hexdigest() != expected:
+        raise ValueError("Mounted calibration differs from the frozen file")
+    return blob
 
 
 def difference(target, anchor):
@@ -119,20 +131,7 @@ def frozen(model, samples, receipt):
     tokens = sha256(json.dumps(batches).encode()).hexdigest()
     if tokens != data["frozen"]["tokens_sha256"]:
         raise ValueError("Calibration token drift")
-    if receipt == "frozen":
-        from checks import collect
-
-        native, _ = collect(model, batches)
-        anchor = basis(inventory, native)
-        anchor_hash = sha256(anchor).hexdigest()
-        write(Path("diagnostics/basis.json"), anchor_hash)
-        if anchor_hash != data["basis"]:
-            raise ValueError("A100 transport basis changed")
-        blob = recover(anchor, Path("correction.xz").read_bytes(), data["frozen"]["vectors_sha256"])
-        with Path("rtx.bin").open("xb") as stream:
-            stream.write(blob)
-    else:
-        blob = Path("rtx.bin").read_bytes()
+    blob = read_mounted(MOUNTED, data["frozen"]["vectors_sha256"])
     observed = signature(blob, inventory, tokens)
     if observed != data["frozen"]:
         raise ValueError("Calibration provenance mismatch")
@@ -168,7 +167,6 @@ def inputs():
     blob = VECTORS.read_bytes()
     inventory = rtx["inventory"]
     unpack(blob, inventory)
-    data["basis"] = sha256(previous_basis(inventory)).hexdigest()
     data["frozen"] = signature(blob, inventory, rtx["tokens_sha256"])
     return data
 
@@ -183,17 +181,6 @@ def archive():
         files = {name: tar.extractfile(name).read() for name in tar.getnames()}
     files["inputs.json"] = json.dumps(inputs()).encode()
     files["inventory.json"] = json.dumps(json.loads(REFERENCE.read_text())["inventory"]).encode()
-    anchor = previous_basis(json.loads(files["inventory.json"]))
-    files["correction.xz"] = difference(VECTORS.read_bytes(), anchor)
-    if (
-        recover(
-            anchor,
-            files["correction.xz"],
-            json.loads(files["inputs.json"])["frozen"]["vectors_sha256"],
-        )
-        != VECTORS.read_bytes()
-    ):
-        raise ValueError("Transport changed calibration")
     for path in ("energy4_transfer.py", "energy4_diagnostic.py"):
         files[path] = Path(path).read_bytes()
 
@@ -223,11 +210,11 @@ def archive():
         "    def request(key, plan):",
         """    from energy4_transfer import verify_frozen
     report["oracle_frozen"] = json.loads((out / "oracle_frozen.json").read_text())
-    verify_frozen(report,data)
+    verify_frozen(report, data)
 
     def request(key, plan):""",
     )
-    return bundle._archive_bytes(files)
+    return lzma.compress(gzip.decompress(bundle._archive_bytes(files)))
 
 
 def replay(events):
@@ -235,16 +222,15 @@ def replay(events):
 
     data = inputs()
     verify_frozen(events[1], data)
-    if events[1]["basis"] != data["basis"]:
-        raise ValueError("A100 basis mismatch")
     if events[1]["observed"] != events[1]["weights"]:
         raise ValueError("Pre-gate and post-gate weight records differ")
     return energy4_inference.replay(events, data)
 
 
 def command():
-    """Pass the private archive as separate arguments below Linux's single-string limit."""
+    """Only code, debug inputs and fingerprints travel in the command."""
     payload = base64.b64encode(archive()).decode("ascii")
     script = Path("energy4_transfer.sh").read_text()
-    chunks = [payload[i : i + 96000] for i in range(0, len(payload), 96000)]
-    return ["bash", "-c", script, "phase-b3", *chunks]
+    if len(payload) + len(script) > 96_000:
+        raise ValueError("Oversized mounted validation command")
+    return ["bash", "-c", script, "phase-b3", payload]

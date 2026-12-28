@@ -6,7 +6,7 @@ This prospective extension starts with one Hugging Face Jobs A100. The [RTX 3070
 
 The total ceiling is **$25**. Recheck [rates and billing](https://huggingface.co/docs/hub/jobs-pricing) before admission. Starting and Running minutes, setup, downloads, conditioning, failures and shutdown count. At the quoted $2.50 per hour the A100 core allows 545 minutes (about $22.71). Reserve 15 for screening, 35 for the polling crossover, 70 for 1.4B validation, 2 × 65 for its two evaluation sessions, 60 for 2.6B calibration and parity, 75 for validation and 2 × 80 for evaluation. These are ceilings, not measured runtimes.
 
-Use one job at a time, a provider timeout inside each envelope and an independent elapsed-time cancellation check. Reconcile each job before the next reservation, rounding up at the live per-minute rate. Stop on uncertain status or insufficient funds. No added storage, ports or billing changes. A new assignment requires fresh identity and health checks. Prioritize complete 1.4B sessions. Defer larger models if validation or complete sessions cannot fit. After the core, only measured savings can admit a full 250-minute L4 1.4B replication ($3.34 rounded up). Next priority is 25 minutes of A100 Huginn feasibility. No A10G run.
+Use one job at a time, a provider timeout inside each envelope and an independent elapsed-time cancellation check. Reconcile each job before the next reservation, rounding up at the live per-minute rate. Stop on uncertain status or insufficient funds. No added storage except the [temporary B3 mount](#private-calibration-mount). No ports or billing changes. A new assignment requires fresh identity and health checks. Prioritize complete 1.4B sessions. Defer larger models if validation or complete sessions cannot fit. After the core, only measured savings can admit a full 250-minute L4 1.4B replication ($3.34 rounded up). Next priority is 25 minutes of A100 Huginn feasibility. No A10G run.
 
 ## S0 · Admission only
 
@@ -183,7 +183,7 @@ After the [packing diagnostic](ENERGY4_RESULTS.md#packing-diagnostic), reverse t
 
 * Recreate the original eight-window calibration with `energy4_diagnostic.prepare()` under inference mode on the RTX 3070. Require the complete audit, all recurrence totals and every projection fingerprint to match [the archived record](results/energy4/packing/rtx.json). Concatenate the 96 distinct FP32 vectors as little-endian bytes in ascending SHA-256 order. The [frozen file](results/energy4/B3/rtx.bin) covers 168 projections because several share inputs.
 * [The packager](energy4_transfer.py) verifies the original B2 archive before adapting the private copy. Both the model packer and the independent activation check load the frozen vectors. Check the actual tokens, each BF16 source projection, every vector and the mapping from names to digests in each path. Write the observed weight record before applying the unchanged equality check. Require both calibration receipts before timing. No model weights, answer keys or evaluation questions go into the job. The only prompts are the 12 label-free debug problems.
-* Preflight the [launch script](energy4_transfer.sh), dependency imports and packing on the RTX 3070. Use the same image and isolated dependencies as B2 for one private A100 job. Pass the compressed package in bounded command arguments through the Jobs API. Require fresh hardware admission, the full B2 reference, kernel and activation checks and exactly the original 80-window validation. Keep the same monitoring criteria, order, thresholds, warmup, time limits and stop rules. The initial setup failure retains its full reservation if still unposted.
+* Preflight the [launch script](energy4_transfer.sh), dependency imports and packing on the RTX 3070. Use the same image and isolated dependencies as B2 for one private A100 job. Send the compressed code and fingerprints through the Jobs API. Use the private mount below for the file. Require fresh hardware admission, the full B2 reference, kernel and activation checks and exactly the original 80-window validation. Keep the same monitoring criteria, order, thresholds, warmup, time limits and stop rules. The initial setup failure retains its full reservation if still unposted.
 * Reserve 70 minutes ($2.916690 at the checked rate), set a 65-minute provider timeout and independently cancel by 68 minutes including startup. Allow at most 30 minutes of unbilled queueing. Do not resubmit a failed job. Reconcile billing and replay the complete evidence offline before considering any masked evaluation.
 
 ### Lossless delivery of the statistics
@@ -192,21 +192,32 @@ Hugging Face [rejected the direct request](results/energy4/B3/rejected-request.j
 
 The job recalculates the A100 calibration solely to unpack the file. Require the exact earlier A100 vector hash before adding the differences back. Check the complete RTX file digest and each vector against the independent RTX inventory before packing. The activation check uses the restored RTX file too. A different A100 calibration stops setup. The A100 statistics never replace the frozen values in either check.
 
-The following submission incurs charges and requires the separate budget and cancellation supervisor. Use the pinned project environment from the repository root and the current user's private namespace.
+### Private calibration mount
+
+The [compressed difference](results/energy4/B3/rejected-delta.json) also exceeded the request size limit. Both attempts stopped before creating a job. Their [historical code](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/05a87aa57284227821c362716f8b3b14e803b74c) remains available for audit. The approved replacement uses one temporary private [Hugging Face bucket](https://huggingface.co/docs/hub/storage-buckets) and one [read-only volume](https://huggingface.co/docs/huggingface_hub/guides/jobs#mount-a-volume). It needs no new A100 calibration. Keep the same one-job reservation, time limits, assignment screen, packing, reference and energy checks.
+
+1. Run `energy4_transfer.command()` in the locked project environment. Serialize its list as JSON for the submission client. Check the archive digest against the [local rehearsal](results/energy4/B3m/preflight.json). Only the host submission client uses `huggingface_hub==2.8.0`. The model process retains version 0.36.2.
+2. Verify the [included storage allowance](https://huggingface.co/docs/hub/storage-limits) against total account usage and the additional 1,130,496 bytes. Create a new private bucket with a random name in the job owner's namespace. Check ownership, privacy, anonymous denial and emptiness. Upload only [rtx.bin](results/energy4/B3/rtx.bin), list the single object, download and compare it byte for byte. No credentials, answer keys or model files travel in the command or bucket.
+3. Recheck billing and the rate. The following excerpt **incurs charges** and assumes the independent cancellation supervisor is active. It uses the verified command, bucket ID and owner. Inspect the actual job for the same limits, mount, empty secrets and environment, disabled SSH and no exposed ports. Stop on any mismatch.
 
 ```python
-from huggingface_hub import HfApi
-from energy4_transfer import command
+from huggingface_hub import HfApi, Volume
 
-api = HfApi()
-job = api.run_job(
+mount = Volume(type="bucket", source=bucket_id, mount_path="/mnt/calibration", read_only=True)
+job = HfApi().run_job(
     image="pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be",
-    namespace=api.whoami()["name"],
-    command=command(),
+    namespace=owner,
+    command=verified_command,
+    volumes=[mount],
     flavor="a100-large",
     timeout="65m",
+    scheduling_timeout="30m",
+    attempts=1,
 )
 ```
+
+4. The [launcher](energy4_transfer.sh) verifies the file before model download. Both reads in the [model setup](energy4_transfer.py) independently reject a symlink, wrong length, wrong digest or changed vector mapping. Recheck the original weight record. No live calibration fallback is allowed.
+5. Remove only this new bucket on exit, including failure. Check the object list before deletion and verify absence afterwards. Reconcile any billed minutes and retain the full hold on missing charges.
 
 Reconstruct the private log with `energy4_polling.decode(lines, count=86)`. Use `energy4_transfer.replay(events)` to check the two calibration receipts, pre- and post-gate audits, and the same inference and energy criteria as before.
 

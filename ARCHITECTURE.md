@@ -226,4 +226,16 @@ For example, the query projection in layer 0 takes 2,048 input channels. Each ch
 
 For the first query projection, the A100 must receive the same 2,048 calibration values as the RTX. Before measurement, the loader saves the observed weight record, compares it with the original reference and verifies model behavior on the 12 debug prompts. A failed check stops the job. The local replay verifies both receipts before evaluating monitoring effects. No change is made to the inference policies or the energy estimator.
 
-Both [command formats](ENERGY4_RESULTS.md#frozen-calibration-preflight) exceeded the provider's request size limit before job creation. The [lossless transfer](energy4_protocol.md#lossless-delivery-of-the-statistics) sends the differences between the RTX and previous A100 statistics. For instance, a fresh A100 must reproduce the prior calibration file exactly to decode the RTX values. A digest check protects each end of this operation. This introduces a dependence on repeatable calibration on the allocated GPU. It leaves the deployed weight requirement unchanged.
+Both [command formats](ENERGY4_RESULTS.md#frozen-calibration-preflight) exceeded the provider's request size limit before job creation. The [approved transport](energy4_protocol.md#private-calibration-mount) puts only the 1,130,496-byte file in a temporary private Hugging Face bucket. The host verifies a download and mounts it read-only. The command carries code, debug inputs and fingerprints. The container receives no account credentials. The launcher verifies the file before model download, then the quantizer and activation check verify it independently. This eliminates a dependency on repeating A100 calibration. It introduces temporary storage, so the host verifies the included allowance first and removes the bucket after the job.
+
+```text
+RTX 3070 frozen vectors → private bucket → read-only /mnt/calibration/rtx.bin
+                                                      ↓
+Pinned code + fingerprints → loader → weight audit and activation checks
+                                                      ↓
+                            private log ← eligible debug measurement windows
+                                  ↓
+                         local replay and billing check
+```
+
+The [A100 deployment](ENERGY4_RESULTS.md#frozen-rtx-calibration-on-the-a100) matched the original packed weights, passed all 168 activation checks and completed 80 timed windows. The host verified the temporary bucket was gone. The [CPU replay](ENERGY4_RESULTS.md#reproduce-the-a100-rejection) rejected a group with a 6 °C spread in starting temperatures against the preset 4 °C limit. The cloud job can finish successfully while the experiment fails validation. The [decision](results/energy4/B3m/decision.json) records that failure separately from the [provider receipt](results/energy4/B3m/run.json). The [diagnostics](results/energy4/B3m/diagnostics.json) retain all 20 groups and compare monitoring modes only. The 480 held-out questions remain sealed.
