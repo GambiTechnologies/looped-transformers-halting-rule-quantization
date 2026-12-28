@@ -10,6 +10,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 **Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [The hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) covers memory and time. We [traced a large energy discrepancy to frequent counter queries](ENERGY3_RESULTS.md). Two throughput checks still failed, so electricity savings remain unknown.
 
+**How does Ouro compare with other models at 16 bits?** We ran [four base models on the same 37 recent math questions](RESIDENCY_RESULTS.md). Ouro got 4 right and occupied 3,190 MiB of GPU memory after warmup. Falcon-H1 got 6 right and occupied 4,646 MiB, rising to 6,184 MiB after the first pass. Qwen was fastest and Granite used the least memory. The scores were too low to establish which architecture gives better accuracy for the memory it uses.
+
 **Earlier arithmetic study.** On 400 math word problems, the quantized model got 52 right using every pass, 51 with its original stopping rule and 50 after we adjusted the rule. With the adjusted rule, answers took 2.6% longer. We saw no accuracy benefit at similar response times.
 
 [Arithmetic results](CONFIRMATION_RESULTS.md) · [Arithmetic protocol](confirmation.md)
