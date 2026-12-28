@@ -127,6 +127,56 @@ PY
 
 Require 86 complete events, including a new assignment screen, setup, 83 windows and a closing identity and CPU record. Reconstruct the result with `energy4_inference.replay(events, energy4_bundle.inputs())`. A rejected or incomplete run never authorizes evaluation.
 
+## Targeted packing diagnostic
+
+The [B2 rejection](ENERGY4_RESULTS.md#phase-b2-stopped-at-weight-verification) did not identify the mismatched field. This approved follow-up stops at packing, even on a match. Its only model inputs are the same eight public training windows used for weight calibration. No ARC prompts, labels or evaluation data enter the archive. No prediction timing or energy comparison is permitted here.
+
+1. Reproduce the [confirmation audit](results/confirm/attempt-01/weights.json) and [four recurrence totals per projection](results/confirm/attempt-01/loop_masses.json) on the RTX 3070. Require exact equality before submitting a cloud job. Use the same checkpoint, tokenizer, 24 layers, four loops, eager cache-free BF16 calibration and group-128 INT4 packing. SHA-256 covers each public source file and the token sequences.
+2. Reserve 15 minutes for one private A100 job with the B2 image, isolated install, a 12-minute timeout and independent cancellation by minute 14 including startup. Allow 30 minutes of unbilled queue time. Verify the rate, reconcile the previous jobs and count the unposted B reservation in full. At $0.041667 per minute the diagnostic reserves $0.625005. No automatic retry.
+3. Repeat the assignment screen. Save the expected and observed records and the separate fingerprints for each BF16 source matrix, FP32 calibration vector, packed tensor, BF16 scale and BF16 offset before applying the same equality check. Keep all 168 projections. Return each distinct calibration vector once as little-endian FP32 bytes from the public training data. Record the closing identity and CPU usage. A mismatch still exits with an error.
+4. Compare the two inventories only after checking the screen, identity, source files, token sequences, dimensions, coverage and vector hashes. If the models differ, hold the RTX weights and quantizer fixed and replace only the calibration vectors with the A100 values. Check the reconstructed codes and metadata against the actual packed tensors. Report the number of altered values by projection, distinguish the local substitution from direct device observations, and check whether it gives the complete A100 audit. This cannot identify a particular numerical kernel as the cause.
+
+Run `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python -B energy4_diagnostic.py local` for the RTX calibration. The following private command incurs charges and requires an independent supervisor. Keep the earlier B2 command and receipts unchanged.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(.venv/bin/python -B -c 'import base64, energy4_diagnostic as b; print(base64.b64encode(b.archive()).decode())')
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 12m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    mkdir -m700 validation
+    cd validation
+    echo "$1" | base64 -d | tar -xzf -
+    export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+    python -m pip --isolated install --target "$PWD/deps" --only-binary=:all: \
+      --no-input --no-cache-dir --disable-pip-version-check -q \
+      transformers==4.54.1 numpy==2.3.5 pyarrow==21.0.0 huggingface-hub==0.36.2 \
+      tokenizers==0.21.4 safetensors==0.8.0 certifi==2026.11.20 charset-normalizer==3.5.3 \
+      filelock==4.7.0 fsspec==2026.9.0 hf-xet==1.8.2 idna==3.22 packaging==26.4 \
+      pyyaml==6.0.5 regex==2026.12.25 requests==2.34.2 tqdm==4.70.2 \
+      typing-extensions==4.16.0 urllib3==2.8.1
+    export PYTHONPATH="$PWD/deps${PYTHONPATH:+:$PYTHONPATH}"
+    python -B - <<"PY"
+from importlib import import_module
+from pathlib import Path
+
+for name, version in {
+    "transformers": "4.54.1", "numpy": "2.3.5", "pyarrow": "21.0.0",
+    "huggingface_hub": "0.36.2", "tokenizers": "0.21.4", "safetensors": "0.8.0",
+}.items():
+    module = import_module(name)
+    if module.__version__ != version or not Path(module.__file__).resolve().is_relative_to(Path.cwd() / "deps"):
+        raise RuntimeError(f"Unexpected dependency {name}")
+import torch
+import energy4_diagnostic
+if torch.__version__ != "2.11.0+cu128" or torch.version.cuda != "12.8" or torch.cuda.is_initialized():
+    raise RuntimeError("Unexpected PyTorch build or premature CUDA initialization")
+print("CPU imports verified")
+PY
+    python -B -u energy4_diagnostic.py remote' packing-diagnostic "$payload"
+```
+
 ## Conditional follow-up
 
 The following stages require passing receipts. Freeze the stage-specific implementation, environment, predictions used for runtime estimates and analysis settings before the corresponding evaluation. Keep old study artifacts immutable.
