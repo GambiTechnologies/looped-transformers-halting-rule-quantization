@@ -46,6 +46,28 @@ payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
 
 Record the job identifier privately and inspect status until terminal. Cancel at 12 minutes elapsed including startup, leaving three minutes for settlement. Recover only the `S0 ` line payloads in order, remove the prefix, base64-decode, decompress and parse as JSON. Check the recorded decision against `assess(record)` on CPU. Missing receipts, errors, ambiguous charges or any failed check stop admission. Do not resubmit.
 
+## Phase A on the cloud
+
+Require the [second screening receipt](results/energy4/s0b/admission.json), the billing record and an independent check of isolation before submission. A new Job repeats the entire schema 2 screen in its own process. Require the same CPU, process, passthrough, CUDA and NVML checks on the new assignment. A different physical A100 is acceptable across jobs. Within the job the board and power limit must remain fixed.
+
+Use the original [Phase A schedule](energy3_plan.py) and [polling modes](energy3_protocol.md#phase-a-polling-experiment). Run 32 synchronized windows of 30.1 seconds, with 45 seconds of conditioning before each four-window group. The loaded workload multiplies 4096-square BF16 matrices, synchronizing every eight products. Use seed 23123. Keep idle and loaded results separate. Emit each window after its final observation. Stop on a failed screen or observed health, client, field or counter integrity failure. Apply the full cadence, timing and sequence audit offline before proceeding. A difference between power and counter energy is an outcome in this phase.
+
+The following private command incurs charges. Reserve 35 minutes, set a 30-minute provider timeout and cancel independently at 33 minutes including startup. Allow at most 30 minutes in the unbilled scheduling queue. Log and reconcile the job separately. No automatic retry.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
+  energy_meter.py energy3_meter.py energy4_admission.py energy3_plan.py energy4_polling.py | base64 -w0)
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 30m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    echo "$1" | base64 -d | tar -xzf -
+    python -B -u energy4_polling.py' phase-a "$payload"
+```
+
+The [runner](energy4_polling.py) emits numbered gzip packets in the private log. Download the lines in order. Run `decode(lines)` and `replay(events)` in the pinned local environment. Reject an incomplete or corrupt stream. Use the original [audit](energy3_audit.py) for the window sequence, counter boundaries, cadence and [integration](energy_audit.py). Require the CPU usage counter to advance. Archive the screen, raw events, charges and reconstructed decision. Admission alone cannot justify an inference comparison.
+
 ## Conditional follow-up
 
 The following stages require passing receipts. Freeze the stage-specific implementation, environment, predictions used for runtime estimates and analysis settings before the corresponding evaluation. Keep old study artifacts immutable.

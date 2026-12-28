@@ -46,6 +46,11 @@ def _window(raw, pid, limit, previous, fields):
     samples = raw["samples"]
     if len(samples) < 3 or samples[0]["t"] > start[0] or samples[-1]["t"] < end[2]:
         return "missing boundary or interior samples"
+    return sample_health(samples, pid, limit, fields)
+
+
+def sample_health(samples, pid, limit, fields):
+    """Shared A100 client, field and health checks for a complete sample sequence."""
     last = None
     for s in samples:
         if s.get("errors"):
