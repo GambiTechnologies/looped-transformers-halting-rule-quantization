@@ -4,9 +4,12 @@ import base64
 from hashlib import sha256
 from io import BytesIO
 import json
+import gzip
+import lzma
 from pathlib import Path
 import tarfile
 
+import numpy as np
 import torch
 
 import energy4_bundle as bundle
@@ -16,6 +19,60 @@ from run import write
 ROOT = Path("results/energy4/B3")
 REFERENCE = Path("results/energy4/packing/rtx.json")
 VECTORS = ROOT / "rtx.bin"
+
+
+def difference(target, anchor):
+    """Subtract raw 32-bit patterns modulo 2**32, then compress byte planes."""
+    if not anchor or len(anchor) % 4 or len(target) != len(anchor):
+        raise ValueError("Mismatched calibration buffer sizes")
+    delta = np.frombuffer(target, "<u4") - np.frombuffer(anchor, "<u4")
+    return lzma.compress(delta.astype("<u4", copy=False).view("u1").reshape(-1, 4).T.tobytes())
+
+
+def recover(anchor, correction, expected):
+    decoder = lzma.LZMADecompressor(memlimit=64 << 20)
+    try:
+        raw = decoder.decompress(correction, max_length=len(anchor) + 1)
+    except lzma.LZMAError as exc:
+        raise ValueError("Damaged correction") from exc
+    if not (
+        anchor
+        and len(anchor) % 4 == 0
+        and len(raw) == len(anchor)
+        and decoder.eof
+        and not decoder.unused_data
+    ):
+        raise ValueError("Invalid correction length")
+    delta = np.frombuffer(raw, "u1").reshape(4, -1).T.copy().view("<u4").reshape(-1)
+    result = (np.frombuffer(anchor, "<u4") + delta).astype("<u4", copy=False).tobytes()
+    if sha256(result).hexdigest() != expected:
+        raise ValueError("RTX vector digest mismatch")
+    return result
+
+
+def basis(inventory, moments):
+    from energy4_diagnostic import raw
+
+    if moments.keys() != inventory.keys():
+        raise ValueError("Mismatched vector coverage")
+    unique = {}
+    for name, row in inventory.items():
+        value = raw(moments[name])
+        if unique.setdefault(row["moment"], value) != value:
+            raise ValueError("Inconsistent shared calibration vector")
+    return b"".join(unique[k] for k in sorted(unique))
+
+
+def previous_basis(inventory):
+    from energy4_compare import vectors
+    from energy4_polling import decode
+
+    path = REFERENCE.with_name("a100.log.json.gz")
+    manifest = json.loads(REFERENCE.with_name("run.json").read_text())
+    if sha256(path.read_bytes()).hexdigest() != manifest["sha256"][str(path)]:
+        raise ValueError("A100 basis log changed")
+    _, report, unique = decode(json.loads(gzip.decompress(path.read_bytes())), count=3)
+    return basis(inventory, vectors(report["inventory"], unique))
 
 
 def unpack(blob, inventory):
@@ -58,8 +115,24 @@ def frozen(model, samples, receipt):
     """Used separately for packing and the real-activation oracle, never for timing."""
     data = json.loads(Path("inputs.json").read_text())
     inventory = json.loads(Path("inventory.json").read_text())
-    blob = Path("rtx.bin").read_bytes()
-    tokens = sha256(json.dumps(list(samples)).encode()).hexdigest()
+    batches = list(samples)
+    tokens = sha256(json.dumps(batches).encode()).hexdigest()
+    if tokens != data["frozen"]["tokens_sha256"]:
+        raise ValueError("Calibration token drift")
+    if receipt == "frozen":
+        from checks import collect
+
+        native, _ = collect(model, batches)
+        anchor = basis(inventory, native)
+        anchor_hash = sha256(anchor).hexdigest()
+        write(Path("diagnostics/basis.json"), anchor_hash)
+        if anchor_hash != data["basis"]:
+            raise ValueError("A100 transport basis changed")
+        blob = recover(anchor, Path("correction.xz").read_bytes(), data["frozen"]["vectors_sha256"])
+        with Path("rtx.bin").open("xb") as stream:
+            stream.write(blob)
+    else:
+        blob = Path("rtx.bin").read_bytes()
     observed = signature(blob, inventory, tokens)
     if observed != data["frozen"]:
         raise ValueError("Calibration provenance mismatch")
@@ -95,6 +168,7 @@ def inputs():
     blob = VECTORS.read_bytes()
     inventory = rtx["inventory"]
     unpack(blob, inventory)
+    data["basis"] = sha256(previous_basis(inventory)).hexdigest()
     data["frozen"] = signature(blob, inventory, rtx["tokens_sha256"])
     return data
 
@@ -109,7 +183,17 @@ def archive():
         files = {name: tar.extractfile(name).read() for name in tar.getnames()}
     files["inputs.json"] = json.dumps(inputs()).encode()
     files["inventory.json"] = json.dumps(json.loads(REFERENCE.read_text())["inventory"]).encode()
-    files["rtx.bin"] = VECTORS.read_bytes()
+    anchor = previous_basis(json.loads(files["inventory.json"]))
+    files["correction.xz"] = difference(VECTORS.read_bytes(), anchor)
+    if (
+        recover(
+            anchor,
+            files["correction.xz"],
+            json.loads(files["inputs.json"])["frozen"]["vectors_sha256"],
+        )
+        != VECTORS.read_bytes()
+    ):
+        raise ValueError("Transport changed calibration")
     for path in ("energy4_transfer.py", "energy4_diagnostic.py"):
         files[path] = Path(path).read_bytes()
 
@@ -151,6 +235,8 @@ def replay(events):
 
     data = inputs()
     verify_frozen(events[1], data)
+    if events[1]["basis"] != data["basis"]:
+        raise ValueError("A100 basis mismatch")
     if events[1]["observed"] != events[1]["weights"]:
         raise ValueError("Pre-gate and post-gate weight records differ")
     return energy4_inference.replay(events, data)

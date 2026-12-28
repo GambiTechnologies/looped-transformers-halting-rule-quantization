@@ -1,0 +1,57 @@
+{
+  "scope": "RTX 3070 local package preflight, using the archived A100 calibration in place of a live A100 collection. Recovered bytes compared directly with rtx.bin. No remote timing.",
+  "archive_sha256": "e91f485c1a02b2b034e3a2d7fb9579e6a3676e0d85f8d7702bed89b93e05c9b4",
+  "command_characters": 949874,
+  "identical_to_preflight_fields": [
+    "early",
+    "frozen",
+    "kernels",
+    "observed",
+    "oracle",
+    "oracle_frozen",
+    "parity-bf16",
+    "parity-loop",
+    "traces",
+    "weights"
+  ],
+  "device": {
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.54.1",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "cuda": "12.8",
+    "kernel_s": 0.328455809969455,
+    "load_s": 0.8885029230732471,
+    "moments_s": 3.293676984962076,
+    "pack_s": 2.155397341004573,
+    "setup_s": 32.89992642099969,
+    "peak": 3572527616,
+    "resident": 3536610816,
+    "cache": false,
+    "compile": false
+  },
+  "inputs": "7286a11c8b5409d664b8719a3227d13780930e38951f59202081dc2046c5893e",
+  "basis": "6bab378ff1fccd6859f3cff50fc1a9b379a3b774b16a17a7fbd15f9e8f837cc2",
+  "frozen": {
+    "vectors_sha256": "e25d2d56cd86a51e470e7b310869f798985aff3239ebae0ef36e0224277a7530",
+    "tokens_sha256": "33a2dd0c9636d2383274371636d0483f988bb369c44c3bd4ead9dd7bdc9a1408",
+    "inventory_sha256": "6f247aa9cc60e695ab5663de27890a0bdd08ed2195fa76db471e12fc54570a63"
+  },
+  "oracle_frozen": {
+    "vectors_sha256": "e25d2d56cd86a51e470e7b310869f798985aff3239ebae0ef36e0224277a7530",
+    "tokens_sha256": "33a2dd0c9636d2383274371636d0483f988bb369c44c3bd4ead9dd7bdc9a1408",
+    "inventory_sha256": "6f247aa9cc60e695ab5663de27890a0bdd08ed2195fa76db471e12fc54570a63"
+  },
+  "observed": {
+    "bf16": {
+      "bytes": 2869305346,
+      "packed": 0,
+      "packed_hash": null
+    },
+    "loop": {
+      "bytes": 1058152450,
+      "packed": 168,
+      "packed_hash": "19a10c66ba2218ccd6d994d55e967390f51d1230ebdf3a30590da92f514a6317"
+    }
+  }
+}

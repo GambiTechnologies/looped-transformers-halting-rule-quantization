@@ -186,6 +186,12 @@ After the [packing diagnostic](ENERGY4_RESULTS.md#packing-diagnostic), reverse t
 * Preflight the [launch script](energy4_transfer.sh), dependency imports and packing on the RTX 3070. Use the same image and isolated dependencies as B2 for one private A100 job. Pass the compressed package in bounded command arguments through the Jobs API. Require fresh hardware admission, the full B2 reference, kernel and activation checks and exactly the original 80-window validation. Keep the same monitoring criteria, order, thresholds, warmup, time limits and stop rules. The initial setup failure retains its full reservation if still unposted.
 * Reserve 70 minutes ($2.916690 at the checked rate), set a 65-minute provider timeout and independently cancel by 68 minutes including startup. Allow at most 30 minutes of unbilled queueing. Do not resubmit a failed job. Reconcile billing and replay the complete evidence offline before considering any masked evaluation.
 
+### Lossless delivery of the statistics
+
+Hugging Face [rejected the direct request](results/energy4/B3/rejected-request.json) with HTTP 413 before creating a job. For the same one-job reservation, transmit a compressed difference against the [archived A100 calibration](results/energy4/packing/a100.log.json.gz). Interpret each FP32 value as its 32-bit pattern. Subtract those unsigned integers modulo 2³², group the bytes by position and compress with LZMA. No rounding or truncation occurs.
+
+The job recalculates the A100 calibration solely to unpack the file. Require the exact earlier A100 vector hash before adding the differences back. Check the complete RTX file digest and each vector against the independent RTX inventory before packing. The activation check uses the restored RTX file too. A different A100 calibration stops setup. The A100 statistics never replace the frozen values in either check.
+
 The following submission incurs charges and requires the separate budget and cancellation supervisor. Use the pinned project environment from the repository root and the current user's private namespace.
 
 ```python
