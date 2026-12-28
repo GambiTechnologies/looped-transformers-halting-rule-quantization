@@ -14,23 +14,26 @@ The script returned its rejection code 2. Hugging Face marked the job as an erro
 
 We carried over a requirement for two power fields from the RTX 3070. [NVIDIA's field reference](https://docs.nvidia.com/deploy/nvml-api/620/api/group__nvmlFieldValueEnums.html) excludes GA100 from one-second average power (field 185). [NVIDIA identifies GA100 as the chip in A100](https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/). The original [meter](energy3_meter.py) requires both fields to succeed. This makes the check incompatible with the documented A100 capabilities. The log lacks the failing function or field ID, so the exact source of this error is unresolved.
 
-The [energy integral](energy_audit.py) uses instantaneous power (field 186). A new screen could log each capability separately and let field 185 be absent on A100. It would still require instantaneous power, endpoint energy, observable clients and all the throughput and agreement checks. The original rejection would remain in the record.
+The [energy integral](energy_audit.py) uses instantaneous power (field 186). The [second screen](energy4_protocol.md#amendment-for-a-second-a100-assignment) records per-field status and allows a consistently unsupported field 185 on A100. It still requires instantaneous power, endpoint energy, observable clients and all the throughput and agreement checks.
 
 ## Replay on CPU
 
-At revision `3d4ae0c` the three program files and the protocol were frozen. The following check uses their local copies and the archived result. It requires no GPU, network access or payment.
+The first screen ran at revision `3d4ae0c`. The following check verifies the frozen files in local Git history and replays the original receipt through the current validator. It requires no GPU, network access or payment.
 
 ```bash
 .venv/bin/python - <<'PY'
 from hashlib import sha256
 import json
 from pathlib import Path
+from subprocess import check_output
 from energy4_admission import assess
 
 folder = Path("results/energy4/s0")
 run = json.loads((folder / "run.json").read_text())
 for path, digest in run["sha256"].items():
-    assert sha256(Path(path).read_bytes()).hexdigest() == digest, path
+    data = (Path(path).read_bytes() if path.startswith("results/") else
+            check_output(["git", "show", f"3d4ae0c8db9633a868dc6f722f6dc21267433dd7:{path}"]))
+    assert sha256(data).hexdigest() == digest, path
 receipt = json.loads((folder / "admission.json").read_text())
 reasons = assess(receipt["record"])
 assert reasons == receipt["failures"] and reasons and receipt["eligible"] is False

@@ -16,6 +16,18 @@ Use the private user namespace. Send only [the screening program](energy4_admiss
 2. Warm up and synchronize a small synthetic matrix workload. Collect two short windows with endpoint energy reads and 5 Hz power samples. Record cumulative millijoules, power fields 186 and 185, timestamps, temperatures, clocks, limits and client lists. Require usable advancing readings, stable power limits, temperature at most 80 °C and no thermal slowdown. Retain partial observations on failure.
 3. Reconstruct the decision offline. A technical pass is necessary. Independently check board assignment and isolation as well. An isolated VM or an empty client list alone cannot establish exclusive board use. These windows establish capabilities only. They cannot verify physical energy accuracy or a quantization effect.
 
+### Amendment for a second A100 assignment
+
+The first screen stopped before its initial sample. Preserve [that rejection](results/energy4/s0/admission.json) and its $0.041667 charge. The approved amendment allows **one** new private screen within the original $25, on the same image, with the same time limits and no automatic retry. Save a separate receipt in `results/energy4/s0b/`. Check the combined charge before any later reservation.
+
+[NVIDIA excludes GA100](https://docs.nvidia.com/deploy/nvml-api/620/api/group__nvmlFieldValueEnums.html) from the one-second average power reading. The only change in eligibility concerns that auxiliary measurement. The [energy calculation](energy_audit.py) continues to integrate instantaneous power. Never substitute one reading for another.
+
+* Schema 2 records the power query status and both field IDs and statuses in order, instantaneous (186) then average (185). Require query success and a valid instantaneous reading every time.
+* On a verified A100, accept field 185 returning `NVML_ERROR_NOT_SUPPORTED` (3) only when it does so consistently. In that case its power, field type, timestamp and latency must be null. Otherwise require the original two valid fields. Reject every other error, missing status or change in availability.
+* Retain both synchronized four-second workloads with 5 Hz monitoring and two endpoint-only energy reads per window. Keep every client, identity, health, time, accounting and CPU replay check. Missing or mismatched process IDs still disqualify the assignment. Keep partial diagnostics on failure. Neither an absent auxiliary field nor a successful admission establishes energy accuracy.
+
+This amendment applies prospectively. The [original protocol and code](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/3d4ae0c8db9633a868dc6f722f6dc21267433dd7) remain the reference for the first screen. The polling and inference gates below are unchanged.
+
 ### Reproducing admission
 
 The following command incurs charges. Use only with a fresh budget, reviewed clean sources and a private Jobs namespace. Verify the account, live price and image digest first. The archive contains exactly three files. The container prints a compressed receipt in bounded lines to its private log. Exit 2 signals rejection. Inspect the receipt even when the job fails.
