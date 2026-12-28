@@ -9,7 +9,7 @@ import re
 import sys
 from time import monotonic
 
-from energy_meter import Process, UINT
+from energy_meter import Field, Process, UINT, U64
 from energy3_meter import Meter, record
 
 
@@ -17,7 +17,22 @@ def _number(x, low=0, high=float("inf")):
     return type(x) in (int, float) and isfinite(x) and low <= x <= high
 
 
-def _window(raw, pid, limit, previous):
+def _power_count(sample):
+    """Number of usable power fields. Only the second field can be unsupported."""
+    status = sample["field_status"]
+    if (
+        type(sample["query_status"]) is not int
+        or sample["query_status"] != 0
+        or sample["field_ids"] != [186, 185]
+        or not all(type(x) is int for x in sample["field_ids"])
+        or status not in ([0, 0], [0, 3])
+        or not all(type(x) is int for x in status)
+    ):
+        raise ValueError("invalid NVML power query")
+    return 1 if status[1] == 3 else 2
+
+
+def _window(raw, pid, limit, previous, fields):
     """Check repeatability prerequisites. Phase B alone tests measurement agreement."""
     start, end = raw["start"], raw["end"]
     for t, mj, after in (start, end):
@@ -31,34 +46,43 @@ def _window(raw, pid, limit, previous):
     samples = raw["samples"]
     if len(samples) < 3 or samples[0]["t"] > start[0] or samples[-1]["t"] < end[2]:
         return "missing boundary or interior samples"
+    return sample_health(samples, pid, limit, fields)
+
+
+def sample_health(samples, pid, limit, fields):
+    """Shared A100 client, field and health checks for a complete sample sequence."""
     last = None
     for s in samples:
+        if s.get("errors"):
+            return "incomplete GPU sample"
         if s["compute"] != [] or s["graphics"] != [] or s["pids"] != [pid]:
             return "cannot attribute GPU clients to caller"
-        for key in ("mw", "mean_mw", "limit", "reasons", "temp", "util", "sm", "mem", "pstate"):
+        for key in ("limit", "reasons", "temp", "util", "sm", "mem", "pstate"):
             if type(s[key]) is not int or s[key] < 0:
                 return f"invalid {key} reading"
         if s["util"] > 100 or s["pstate"] > 15 or not s["sm"] or not s["mem"]:
             return "invalid utilization, performance state or clocks"
-        if (
-            not isinstance(s["types"], list)
-            or len(s["types"]) != 2
-            or any(type(kind) is not int or kind not in (1, 2, 3) for kind in s["types"])
-        ):
-            return "invalid power field types"
         if s["limit"] != limit or s["reasons"] & 0x60 or s["temp"] > 80:
             return "power limit change, thermal slowdown or invalid temperature"
         if not (_number(s["t"]) and _number(s["read_s"])) or (last and s["t"] <= last["t"]):
             return "invalid sample time"
-        if not all(_number(s[k], 1, 1_999_999) for k in ("mw", "mean_mw")):
-            return "invalid power"
-        for key, minimum in (("nvml_us", 1), ("latency_us", 0)):
-            if len(s[key]) != 2 or not all(type(x) is int and x >= minimum for x in s[key]):
+        values = [s["mw"], s["mean_mw"]]
+        for pair in (values, s["types"], s["nvml_us"], s["latency_us"]):
+            if not isinstance(pair, list) or len(pair) != 2:
+                return "invalid power field shape"
+            if fields == 1 and pair[1] is not None:
+                return "unsupported average must be null"
+            if any(type(x) is not int for x in pair[:fields]):
+                return "missing or malformed power evidence"
+        for i in range(fields):
+            if not 0 < values[i] < 2_000_000 or s["types"][i] not in (1, 2, 3):
+                return "invalid power"
+            if s["nvml_us"][i] <= 0 or s["latency_us"][i] < 0:
                 return "invalid field timing"
-        if last and any(x < y for x, y in zip(s["nvml_us"], last["nvml_us"])):
+        if last and any(s["nvml_us"][i] < last["nvml_us"][i] for i in range(fields)):
             return "field time went backwards"
         last = s
-    if any(x <= y for x, y in zip(last["nvml_us"], samples[0]["nvml_us"])):
+    if any(last["nvml_us"][i] <= samples[0]["nvml_us"][i] for i in range(fields)):
         return "stale power field"
     return None
 
@@ -67,6 +91,8 @@ def assess(record: dict) -> list[str]:
     """Replay a JSON receipt on CPU. Any failure disqualifies the assignment."""
     failures = []
     try:
+        if "schema" in record and (type(record["schema"]) is not int or record["schema"] != 2):
+            return ["unknown schema"]
         if record.get("errors") or "partial_window" in record:
             failures.append("incomplete collection")
         if record.get("clients_before") != []:
@@ -102,9 +128,17 @@ def assess(record: dict) -> list[str]:
         windows = record["windows"]
         if len(windows) != 2:
             failures.append("need two complete windows")
+        fields = 2
+        samples = [s for w in windows for s in w["samples"]]
+        if "schema" in record and samples:
+            fields = _power_count(samples[0])
+            if any(_power_count(s) != fields for s in samples):
+                failures.append("power field availability changed")
+        elif any(k in s for s in samples for k in ("field_ids", "field_status", "query_status")):
+            failures.append("field statuses without schema")
         previous = None
         for i, raw in enumerate(windows, 1):
-            issue = _window(raw, pid, info["limit_mw"], previous)
+            issue = _window(raw, pid, info["limit_mw"], previous, fields)
             if issue:
                 failures.append(f"window {i}: {issue}")
             previous = raw["end"]
@@ -144,6 +178,71 @@ class AdmissionMeter(Meter):
         current, pending = UINT(), UINT()
         self.check(self.lib.nvmlDeviceGetMigMode(self.handle, c.byref(current), c.byref(pending)))
         return [current.value, pending.value]
+
+
+class A100Meter(AdmissionMeter):
+    """Retain separate capability results, including partial observations on error."""
+
+    def _power(self, sample):
+        fields = (Field * 2)(Field(id=186), Field(id=185))
+        start = monotonic()
+        status = self.lib.nvmlDeviceGetFieldValues(self.handle, 2, fields)
+        end = monotonic()
+        sample.update(
+            t=(start + end) / 2,
+            read_s=end - start,
+            query_status=status,
+            field_ids=[f.id for f in fields],
+            field_status=[f.status if status == 0 else None for f in fields],
+        )
+        for key, attr in (("types", "kind"), ("nvml_us", "timestamp"), ("latency_us", "latency")):
+            sample[key] = [getattr(f, attr) if not (status or f.status) else None for f in fields]
+        for key, f in zip(("mw", "mean_mw"), fields, strict=True):
+            sample[key] = None
+            if not (status or f.status):
+                sample[key] = UINT(f.value).value if f.kind == 1 else f.value
+        _power_count(sample)
+
+    def _utilization(self):
+        util = (UINT * 2)()
+        self.check(self.lib.nvmlDeviceGetUtilizationRates(self.handle, util))
+        return util[0]
+
+    def sample(self):
+        sample = {}
+        self.pending["samples"].append(sample)
+        errors = []
+        try:
+            self._power(sample)
+        except Exception as exc:
+            errors.append(f"power fields 186/185: {exc}")
+        queries = {
+            "util": self._utilization,
+            "temp": lambda: self.get("Temperature", 0),
+            "sm": lambda: self.get("ClockInfo", 1),
+            "mem": lambda: self.get("ClockInfo", 2),
+            "pstate": lambda: self.get("PerformanceState"),
+            "limit": lambda: self.get("EnforcedPowerLimit"),
+            "reasons": lambda: self.get("CurrentClocksEventReasons", kind=U64),
+            "compute": lambda: self.clients("Compute"),
+            "graphics": lambda: self.clients("Graphics"),
+            "pids": lambda: self.pids("Compute"),
+        }
+        for key, query in queries.items():
+            try:
+                sample[key] = query()
+            except Exception as exc:
+                errors.append(f"{key}: {exc}")
+        if errors:
+            sample["errors"] = errors
+            raise RuntimeError(", ".join(errors))
+        return sample
+
+    def counter(self):
+        try:
+            return super().counter()
+        except Exception as exc:
+            raise RuntimeError(f"TotalEnergyConsumption: {exc}") from exc
 
 
 def _cpu():
@@ -192,7 +291,7 @@ def _load(meter, result):
 
 
 def collect():
-    result = dict(pid=os.getpid(), windows=[], errors=[])
+    result = dict(schema=2, pid=os.getpid(), windows=[], errors=[])
 
     def attempt(label, query):
         try:
@@ -202,7 +301,7 @@ def collect():
 
     attempt("cpu", _cpu)
     try:
-        meter = AdmissionMeter()
+        meter = A100Meter()
         try:
             attempt("clients_before", lambda: meter.pids("Compute") + meter.pids("Graphics"))
             attempt("mig", meter.mig_mode)

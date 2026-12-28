@@ -16,6 +16,18 @@ Use the private user namespace. Send only [the screening program](energy4_admiss
 2. Warm up and synchronize a small synthetic matrix workload. Collect two short windows with endpoint energy reads and 5 Hz power samples. Record cumulative millijoules, power fields 186 and 185, timestamps, temperatures, clocks, limits and client lists. Require usable advancing readings, stable power limits, temperature at most 80 °C and no thermal slowdown. Retain partial observations on failure.
 3. Reconstruct the decision offline. A technical pass is necessary. Independently check board assignment and isolation as well. An isolated VM or an empty client list alone cannot establish exclusive board use. These windows establish capabilities only. They cannot verify physical energy accuracy or a quantization effect.
 
+### Amendment for a second A100 assignment
+
+The first screen stopped before its initial sample. Preserve [that rejection](results/energy4/s0/admission.json) and its $0.041667 charge. The approved amendment allows **one** new private screen within the original $25, on the same image, with the same time limits and no automatic retry. Save a separate receipt in `results/energy4/s0b/`. Check the combined charge before any later reservation.
+
+[NVIDIA excludes GA100](https://docs.nvidia.com/deploy/nvml-api/620/api/group__nvmlFieldValueEnums.html) from the one-second average power reading. The only change in eligibility concerns that auxiliary measurement. The [energy calculation](energy_audit.py) continues to integrate instantaneous power. Never substitute one reading for another.
+
+* Schema 2 records the power query status and both field IDs and statuses in order, instantaneous (186) then average (185). Require query success and a valid instantaneous reading every time.
+* On a verified A100, accept field 185 returning `NVML_ERROR_NOT_SUPPORTED` (3) only when it does so consistently. In that case its power, field type, timestamp and latency must be null. Otherwise require the original two valid fields. Reject every other error, missing status or change in availability.
+* Retain both synchronized four-second workloads with 5 Hz monitoring and two endpoint-only energy reads per window. Keep every client, identity, health, time, accounting and CPU replay check. Missing or mismatched process IDs still disqualify the assignment. Keep partial diagnostics on failure. Neither an absent auxiliary field nor a successful admission establishes energy accuracy.
+
+This amendment applies prospectively. The [original protocol and code](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/3d4ae0c8db9633a868dc6f722f6dc21267433dd7) remain the reference for the first screen. The polling and inference gates below are unchanged.
+
 ### Reproducing admission
 
 The following command incurs charges. Use only with a fresh budget, reviewed clean sources and a private Jobs namespace. Verify the account, live price and image digest first. The archive contains exactly three files. The container prints a compressed receipt in bounded lines to its private log. Exit 2 signals rejection. Inspect the receipt even when the job fails.
@@ -33,6 +45,59 @@ payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
 ```
 
 Record the job identifier privately and inspect status until terminal. Cancel at 12 minutes elapsed including startup, leaving three minutes for settlement. Recover only the `S0 ` line payloads in order, remove the prefix, base64-decode, decompress and parse as JSON. Check the recorded decision against `assess(record)` on CPU. Missing receipts, errors, ambiguous charges or any failed check stop admission. Do not resubmit.
+
+## Phase A on the cloud
+
+Require the [second screening receipt](results/energy4/s0b/admission.json), the billing record and an independent check of isolation before submission. A new Job repeats the entire schema 2 screen in its own process. Require the same CPU, process, passthrough, CUDA and NVML checks on the new assignment. A different physical A100 is acceptable across jobs. Within the job the board and power limit must remain fixed.
+
+Use the original [Phase A schedule](energy3_plan.py) and [polling modes](energy3_protocol.md#phase-a-polling-experiment). Run 32 synchronized windows of 30.1 seconds, with 45 seconds of conditioning before each four-window group. The loaded workload multiplies 4096-square BF16 matrices, synchronizing every eight products. Use seed 23123. Keep idle and loaded results separate. Emit each window after its final observation. Stop on a failed screen or observed health, client, field or counter integrity failure. Apply the full cadence, timing and sequence audit offline before proceeding. A difference between power and counter energy is an outcome in this phase.
+
+The following private command incurs charges. Reserve 35 minutes, set a 30-minute provider timeout and cancel independently at 33 minutes including startup. Allow at most 30 minutes in the unbilled scheduling queue. Log and reconcile the job separately. No automatic retry.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
+  energy_meter.py energy3_meter.py energy4_admission.py energy3_plan.py energy4_polling.py | base64 -w0)
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 30m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    echo "$1" | base64 -d | tar -xzf -
+    python -B -u energy4_polling.py' phase-a "$payload"
+```
+
+The [runner](energy4_polling.py) emits numbered gzip packets in the private log. Download the lines in order. Run `decode(lines)` and `replay(events)` in the pinned local environment. Reject an incomplete or corrupt stream. Use the original [audit](energy3_audit.py) for the window sequence, counter boundaries, cadence and [integration](energy_audit.py). Require the CPU usage counter to advance. Archive the screen, raw events, charges and reconstructed decision. Admission alone cannot justify an inference comparison.
+
+## Phase B on the cloud
+
+The [validation runner](energy4_inference.py) requires a successful [Phase A replay](energy4_polling.py). The [packager](energy4_bundle.py) checks that replay, reads the verified local ARC debug panel and strips all labels. The job receives twelve prompts, four token IDs, the [five frozen policies](results/arc2/fit/design.json), eight training-window references, the expected packed digest, source hashes and allowlisted Python files. No model weights, keys or evaluation prompts are sent from the workstation. The job downloads the public [Ouro-1.4B checkpoint](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) and [training parquet](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1). Hash verification precedes any model code execution.
+
+Repeat the admission screen. Use [the historical loader](arc_study.py) to require both models on CUDA, identical packed weights and reference parity on this board. Require matching greedy tokens, maximum absolute logit difference ≤0.001, the correct number of layer calls, kernel checks and [real activation checks](arc2_checks.py) on all 168 packed projections. Stop on mismatch. Keep the historical order for parity and sorted IDs for measurement. Check predictions and depth against the new four-loop traces.
+
+Use [the blocked schedule](energy4_validation.py) with seed 23123. Each policy occupies four distinct positions across four blocks. Within policy, each mode occupies each position once and precedes each other mode once. The two off windows use endpoint checks only. Pool their counts, time and counter joules within each block. Compare both monitored throughputs against the pooled rate. Report both individual sensitivities and off2/off1 minus one. Use the original B/A and H/F ratio checks. Keep the 600 alternating conditioning requests, 120 same-policy lead requests per quartet and the existing idle, temperature and time limits. Finish every 12-request cycle. Never replace a short or otherwise invalid window.
+
+A planning calculation at 120 ms per request allows 2,640 seconds for measurement, up to 115.2 extra seconds for finishing cycles, 360 seconds for leads and conditioning, 150.2 seconds for idle and rest and 420 seconds for setup and other overhead. That totals 3,685.4 seconds inside a 65-minute provider timeout. Actual time varies. Reserve 70 minutes, cancel independently by minute 68 including startup, allow at most 30 minutes in the unbilled queue and reconcile charges before another job.
+
+The following command incurs charges. It requires a private namespace and a separate budget and cancellation supervisor. Use the same immutable image as Phase A.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(.venv/bin/python -B -c 'import base64, energy4_bundle as b; print(base64.b64encode(b.archive()).decode())')
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 65m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    mkdir -m700 validation
+    cd validation
+    echo "$1" | base64 -d | tar -xzf -
+    export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+    python -m pip install --no-input --no-cache-dir --disable-pip-version-check -q \
+      transformers==4.54.1 numpy==2.3.5 pyarrow==21.0.0 huggingface-hub==0.36.2 \
+      tokenizers==0.21.4 safetensors==0.8.0
+    python -B -u energy4_inference.py' phase-b "$payload"
+```
+
+Require 86 complete events, including a new assignment screen, setup, 83 windows and a closing identity and CPU record. Reconstruct the result with `energy4_inference.replay(events, energy4_bundle.inputs())`. A rejected or incomplete run never authorizes evaluation.
 
 ## Conditional follow-up
 

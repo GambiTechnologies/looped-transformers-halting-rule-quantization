@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "f69d49a7fdea03010c423e7cf3fece82404cd4b05091836bda682c59cb14b1d1",
+  "billing": {
+    "completedAt": "2026-12-28T12:51:46.000Z",
+    "hardwareFlavor": "a100-large",
+    "startedAt": "2026-12-28T12:51:35.000Z",
+    "totalCostMicroUsd": 41667,
+    "totalMinutes": 1
+  },
+  "code_revision": "0311b82d899070eb6ea92e93af47a4c4d6087131",
+  "job": {
+    "createdAt": "2026-12-28T12:47:55.487Z",
+    "dockerImage": "pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be",
+    "durations": {
+      "runningSecs": 12,
+      "schedulingSecs": 220,
+      "totalSecs": 232
+    },
+    "finishedAt": "2026-12-28T12:51:48.267Z",
+    "flavor": "a100-large",
+    "retry": 0,
+    "startedAt": "2026-12-28T12:51:36.056Z",
+    "status": {
+      "failureCount": 0,
+      "message": null,
+      "stage": "COMPLETED"
+    },
+    "timeout": 600
+  },
+  "job_sha256": "7a04b0ca5d006a23751933acfc344fd5e716331677d619e7c13179f3dc430870",
+  "sha256": {
+    "energy3_meter.py": "c3fc5b2050abbfb585b9f94429bf531cafda7d9f2337bd096cf1ab427b27c830",
+    "energy4_admission.py": "04d61be8b87d36e79094b6e9004936c002cb8881afdd76da30b08fc7218cb514",
+    "energy4_protocol.md": "8183b7e67bf0faee4a3c48f67bc8539f2b68b1dc36856343711ecd794f7802c6",
+    "energy_meter.py": "4fd99299e545bb136b5460d0fac01dc5b63da03de030ffc9c6136dc7579f2dd0",
+    "results/energy4/s0b/admission.json": "39a5f4f9cea215a70796f9df4f84c352611e9d060121599a3c60d142c37652c9"
+  }
+}

@@ -189,7 +189,7 @@ three files  -----> energy4_admission.py                     bounded job timer
                     |                                         |
                     +-- CPU usage from Linux cgroups          +-- cancel on deadline
                     +-- CUDA identity and matrix work
-                    +-- energy3_meter.py -> energy_meter.py -> NVML
+                    +-- energy3_meter.py timer -> A100Meter -> NVML
                     |
                     +-- JSON receipt -> private job log ----> assess(record) on CPU
                                                               |
@@ -200,4 +200,14 @@ A Linux cgroup tracks resource use by processes together. NVIDIA's Management Li
 
 The script returns a JSON object with the raw record, an eligibility flag and reasons. It keeps observations from interrupted measurement windows where available. A rejection exits with status 2. Missing records also stop the study. A successful hardware check still requires independent review of isolation before the polling experiment.
 
-The [first A100 receipt](results/energy4/s0/admission.json) failed during initial GPU sampling. The [run manifest](results/energy4/s0/run.json) identifies the source, image and charge. The [report and CPU replay](ENERGY4_RESULTS.md) explain the failure. The proposed Ouro scaling and Huginn feasibility stages have no results from this check.
+The [revised screen](energy4_protocol.md#amendment-for-a-second-a100-assignment) records the two power readings separately. For example, status codes `[0, 3]` mean instantaneous power succeeded and the GPU does not support a one-second average. The latter is stored as null. An unsupported instantaneous reading still fails. The earlier receipt format continues to require both fields.
+
+The [first A100 receipt](results/energy4/s0/admission.json) failed during initial GPU sampling. The [second receipt](results/energy4/s0b/admission.json) passed with instantaneous power available in all 44 observations. Each run manifest identifies the source, image and charge. The [report and CPU replay](ENERGY4_RESULTS.md) cover both outcomes. Neither screen used Ouro or Huginn.
+
+For the [cloud polling crossover](energy4_protocol.md#phase-a-on-the-cloud), the job also receives the [schedule](energy3_plan.py) and [runner](energy4_polling.py). It repeats the screen, then alternates idle and synthetic work. For example, the fast mode asks for another energy reading after a 10 ms wait while the power timer targets 5 Hz. Each completed window goes to the private log in numbered, compressed pieces. A local decoder verifies the sequence before the original audit reconstructs the timing and energy comparisons. Missing pieces or failed integrity checks block inference. GPU power and energy can disagree without invalidating the collection itself.
+
+The [A100 crossover passed](ENERGY4_RESULTS.md#phase-a-on-the-a100). For the next stage, [the packager](energy4_bundle.py) replays that result before assembling model code, public file hashes, label-free debug inputs and the existing 1.4B thresholds. The [inference job](energy4_inference.py) fetches the public files and verifies each digest before loading the checkpoint. It repeats the screen, checks resident weights and compares each implementation to the reference on that GPU.
+
+For example, policy T applies the BF16 gate thresholds to INT4. For each debug prompt the job records its ID, exit depth, constrained option, top vocabulary token and elapsed milliseconds. The decoder compares those values with the untimed trace, checking time separately. The [analysis](energy4_validation.py) pools two counter-only windows within each block and policy, then compares 5 Hz and 10 Hz monitoring with that baseline. Incomplete logs, parity failures or a failed measurement criterion keep the 480 evaluation questions sealed.
+
+The [first Phase B attempt](ENERGY4_RESULTS.md#phase-b-setup-failure) reached the dependency installation step and stopped before starting this runner. The original launcher assumed a writable system Python environment. An isolated package installation is proposed. All downstream steps remain unverified on the A100.
