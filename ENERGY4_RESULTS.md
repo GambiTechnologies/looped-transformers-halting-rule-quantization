@@ -1,6 +1,6 @@
 # A100 power and energy measurements
 
-**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [corrected language model job](#phase-b2-stopped-at-weight-verification) passed installation and stopped at the weight comparison before any timed requests. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
+**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [corrected language model job](#phase-b2-stopped-at-weight-verification) passed installation and stopped at the weight comparison before any timed requests. A [targeted diagnostic](#packing-diagnostic) reproduced the A100 packing result on the RTX 3070 by substituting the A100 calibration statistics. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
 
 ## First assignment
 
@@ -69,11 +69,42 @@ The new A100 passed the [assignment screen](results/energy4/B2/events.json). All
 
 The job verified the public source hashes, loaded Ouro-1.4B, collected calibration statistics for all four loops and built the packed model. The [weight audit](checks.py#L125-L149) confirmed that both models were resident on the GPU and counted 168 packed projections. The [loader](arc_study.py#L80-L94) then raised `Packing drift` because the audit record differed from the [frozen reference](results/confirm/attempt-01/weights.json).
 
-The record compares byte counts and a digest that covers packed values and quantization metadata. The loader saved the new record only on success, so **the differing field is unknown**. The saved evidence cannot distinguish a size change from a digest change or establish a hardware cause. The [previous RTX validation](results/energy3/B/weights.json) did match the frozen reference. The A100 failure tells us nothing about quantized model accuracy or relative energy use. Reference parity, the 80 timed windows and the reserved evaluation never ran.
+The record compares byte counts and a digest that covers packed values and quantization metadata. The loader saved the new record only on success, so **the differing field in B2 is unknown**. The saved evidence cannot distinguish a size change from a digest change or establish a hardware cause. The [previous RTX validation](results/energy3/B/weights.json) did match the frozen reference. The A100 failure tells us nothing about quantized model accuracy or relative energy use. Reference parity, the 80 timed windows and the reserved evaluation never ran.
 
-The Jobs API reported five scheduling seconds and 53 running seconds. Billing attributed two minutes ($0.083334). The [ledger](results/energy4/B2/run.json) records $1.166676 in posted charges across the experiment. Keeping the entire $2.916690 first-attempt reservation leaves $20.916634 available under the $25 cap. The first attempt still had no billing entry when checked. No further job was submitted.
+The Jobs API reported five scheduling seconds and 53 running seconds. Billing attributed two minutes ($0.083334). The [ledger](results/energy4/B2/run.json) records $1.166676 in posted charges across the experiment. Keeping the entire $2.916690 first-attempt reservation leaves $20.916634 available under the $25 cap. The first attempt still had no billing entry when checked. The experiment stopped at this gate.
 
-For a future diagnostic, save the observed and expected records before comparing them. If the combined digest differs, compare the packed values and scale and offset metadata separately for each projection on both devices. Keep the equality check and stop before timing on any mismatch.
+## Packing diagnostic
+
+**Changing only the calibration statistics on the RTX 3070 reproduced the A100 packed model exactly.** This identifies a reproducible source of the mismatch. The earlier B2 job never saved its observed weight record, so we cannot retroactively verify which field differed in that run.
+
+### What changed
+
+The [RTX 3070 baseline](results/energy4/packing/rtx.json) matched the frozen weight audit and all 672 historical activation totals (168 projections × four loops). The [new A100 run](results/energy4/packing/a100.json) used the same verified public files and token sequences. All 168 original BF16 projection matrices matched byte for byte by SHA-256. Both models had the expected byte counts and the INT4 model contained 168 packed projections. Only `loop.packed_hash` differed in the aggregate audit.
+
+The quantizer uses calibration statistics to decide how much of each group’s range to keep. In a group of 128 weights, [the implementation](quant.py#L12-L49) tries three clipping factors and chooses the one with the smallest weighted reconstruction error. The statistics determine how much weight to give each input channel. A small change can alter the winner for a group.
+
+| Measurement | Different entries | Total | Share |
+|---|---:|---:|---:|
+| FP32 calibration statistics | 430,067 | 430,080 | 99.9970% |
+| Four-bit codes | 133,385 | 1,233,125,376 | 0.0108% |
+| BF16 scales | 7,220 | 9,633,792 | 0.0749% |
+| BF16 offsets | 6,973 | 9,633,792 | 0.0724% |
+
+Every projection had at least one difference in each of these four categories. The table counts exact changes, without measuring their magnitude. Several projections share the same input, so entries in the first row are correlated. The final three rows come from the verified reconstruction below. Changing a scale or offset can change a decoded weight even if its code stays the same. **The share of different codes cannot predict accuracy loss.**
+
+For example, the first layer’s query projection had 2,047 differing calibration statistics out of 2,048. Only 133 of its 4,194,304 codes changed, along with eight scales and seven offsets.
+
+### How we isolated the difference
+
+1. The A100 emitted its [screen, fingerprints and channel statistics](results/energy4/packing/a100.log.json.gz) before the unchanged equality check rejected the pack. The job ended with `Packing drift`, as required on any mismatch. All three diagnostic events were complete.
+2. As a control, we encoded and decoded the RTX statistics, then repacked locally. All codes, scales and offsets matched. For the substitution we reproduced the RTX baseline again and changed only the FP32 channel statistics to the A100 values.
+3. The [substitution](results/energy4/packing/substitution.json) reproduced the A100 aggregate record and every individual packed, scale and offset fingerprint. The [comparison](energy4_compare.py) regenerated the logical four-bit codes in 256-row chunks, packed them again and verified them against each packed layer before counting differences.
+
+The result shows that the calibration vectors alone suffice to reproduce this particular change. We did not isolate the upstream operation responsible. Both runs used PyTorch 2.11.0 with CUDA 12.8 and Transformers 4.54.1. GPU, driver and Python patch version varied. This was a single A100 assignment and the reverse substitution has not been tested. No inference timing, energy comparison, accuracy measurement or evaluation prompt was part of the diagnostic.
+
+**Next test.** Freeze the original RTX calibration vectors, verify their fingerprints, and pack on the A100 using those vectors. Keep the historical digest and parity requirements. Test this direction before attempting inference validation.
+
+The [receipt](results/energy4/packing/run.json) reports 82 running seconds, two billed minutes and $0.083334 for the diagnostic. The three local GPU processes used 67.39 wall seconds combined. Total posted charges were $1.250010. The first setup failure still lacked a billing entry. Holding its full $2.916690 reservation leaves **$20.833300** of the original $25.
 
 ## Replay on CPU
 
@@ -161,5 +192,34 @@ assert run["billing"]["totalCostMicroUsd"] == ledger["posted_micro_usd"]["B2"] =
 assert sum(x for x in ledger["posted_micro_usd"].values() if x is not None) == 1166676
 assert 25000000 - 1166676 - ledger["admission"]["prior_b_hold_micro_usd"] == 20916634
 print("Phase B2 stopped before timing at the frozen weight check")
+
+from energy4_compare import ROOT, compare, totals
+run = json.loads((ROOT / "run.json").read_text())
+for path, digest in run["sha256"].items():
+    rev = run["analysis_revision"] if path == "energy4_compare.py" else run["code_revision"]
+    data = (Path(path).read_bytes() if path.startswith("results/") else
+            check_output(["git", "show", rev + ":" + path]))
+    assert sha256(data).hexdigest() == digest, path
+logs = json.loads(gzip.decompress((ROOT / "a100.log.json.gz").read_bytes()))
+assert logs[-1] == "ValueError: Packing drift" and run["job"]["retry"] == 0
+events = decode(logs, count=3)
+local = json.loads((ROOT / "rtx.json").read_text())
+remote = json.loads((ROOT / "a100.json").read_text())
+swap = json.loads((ROOT / "substitution.json").read_text())
+assert remote == events[1]
+summary, moments = compare(local, events)
+assert summary["fields"] == ["loop.packed_hash"] and len(moments) == 168
+assert not summary["projections"]["source"]
+assert all(len(summary["projections"][k]) == 168 for k in ("moment", "packed", "scale", "offset"))
+assert swap["observed"] == remote["observed"] and swap["inventory"] == remote["inventory"]
+counts = totals(local, remote, swap)
+assert counts == dict(codes=133385, weights=1233125376, scale=7220, offset=6973,
+                      groups=9633792, moments=430067, channels=430080)
+assert run["billing"]["totalCostMicroUsd"] == 83334
+assert run["ledger"]["remaining_after_hold_micro_usd"] == 20833300
+print("Packing diagnostic and stored substitution verified", counts)
 PY
 ```
+
+
+This CPU check verifies the saved observations, fingerprints and totals. Regenerating the logical codes requires the original GPU environment and cached public sources. With the [local prerequisites](README.md) in place, run `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python -B energy4_compare.py substitute` to print a fresh substitution record for comparison. The command does not submit a cloud job.
