@@ -174,6 +174,8 @@ The [energy protocol](energy_protocol.md) defines the gates. The original comman
 
 The [second probe](ENERGY2_RESULTS.md) stopped when the GPU counter and sampled power disagreed under load. Our [polling study](energy3_protocol.md) reproduced the discrepancy in all four blocks. With only start and end queries, both readings agreed within 0.3% in each loaded block. The [validation report](ENERGY3_RESULTS.md) explains why the method still failed on real inference and how to check the archived results on CPU. All 480 reserved questions remain unused.
 
+The [A100 hardware check](ENERGY4_RESULTS.md) stopped before the first energy reading. One power field required by our meter is unsupported on A100. The log leaves the exact failing query unresolved. The [cloud protocol](energy4_protocol.md) and [architecture](ARCHITECTURE.md#checking-a-rented-gpu-before-using-the-model) explain the checks needed before comparing models.
+
 ## Provenance and design
 
 The [first pilot's protocol](protocol.md) records the initial design. The pilot is preserved on branch `q1-23-pilot` at `1c700ca`. The extended runner uses [fresh samples and adjudicated labels](extended.md) from the same pinned sources. Commit `fce2162` contains the extended inputs and runner before the new measurements.

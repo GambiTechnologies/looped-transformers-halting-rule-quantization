@@ -178,3 +178,26 @@ energy3_plan.py -> blocked orders -> energy3_budget.py -> energy3_study.py
 For example, a 5 Hz window has two cumulative energy reads plus approximately five observations of power per second. If a 30-second interval averages 100 W, its integral is 3,000 J. A counter difference of 2,900 J would give a 3.45% discrepancy. The verifier rebuilds measurements from the raw timestamps and checks the GPU, clients, frozen inputs and exact model replay. Phase B also asks whether doubling power sampling changes the result and whether the monitor slows inference. An inconsistency can reject the method. Agreement cannot prove physical accuracy without independent calibration.
 
 In the [completed study](ENERGY3_RESULTS.md), frequent polling reduced the counter reading under both idle and loaded conditions. Switching to endpoint reads brought the two energy estimates within 2.57% in all monitored inference windows. The verifier rejected the method because two BF16 throughput changes exceeded 3% in absolute value. [The figure generator](energy3_figure.py) reads both decisions and reproduces [the plot](results/energy3/polling.svg) without touching the GPU. There is no path from this diagnostic to scoring the reserved questions.
+
+## Checking a rented GPU before using the model
+
+The [cloud protocol](energy4_protocol.md) first asks whether the rented GPU exposes enough information to attribute energy to our workload. This initial check uses no language model. It multiplies matrices for a few seconds. The A100 runs in a private Hugging Face Job with a pinned PyTorch image. Only the [admission script](energy4_admission.py) and the two historical meter modules travel with the job. The CLI uses local authentication. The command passes no secrets, prompts or answer keys to the container.
+
+```text
+Local operator      Private A100 Job                          Local operator
+three files  -----> energy4_admission.py                     bounded job timer
+                    |                                         |
+                    +-- CPU usage from Linux cgroups          +-- cancel on deadline
+                    +-- CUDA identity and matrix work
+                    +-- energy3_meter.py -> energy_meter.py -> NVML
+                    |
+                    +-- JSON receipt -> private job log ----> assess(record) on CPU
+                                                              |
+                                                 reject or inspect isolation
+```
+
+A Linux cgroup tracks resource use by processes together. NVIDIA's Management Library (NVML) reports board energy, power, health and visible clients. The older meter filters out the current process. Here a second query preserves its unfiltered process list so we can check whether our own process is visible. For example, if the script has process ID 42 and sees an empty list during computation, the receipt fails even when energy readings look reasonable. A container can hide or translate IDs. That failure leaves isolation unresolved.
+
+The script returns a JSON object with the raw record, an eligibility flag and reasons. It keeps observations from interrupted measurement windows where available. A rejection exits with status 2. Missing records also stop the study. A successful hardware check still requires independent review of isolation before the polling experiment.
+
+The [first A100 receipt](results/energy4/s0/admission.json) failed during initial GPU sampling. The [run manifest](results/energy4/s0/run.json) identifies the source, image and charge. The [report and CPU replay](ENERGY4_RESULTS.md) explain the failure. The proposed Ouro scaling and Huginn feasibility stages have no results from this check.

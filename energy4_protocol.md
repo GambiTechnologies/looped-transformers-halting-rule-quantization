@@ -1,0 +1,48 @@
+# Can we measure quantization on an isolated cloud GPU?
+
+This prospective extension starts with one Hugging Face Jobs A100. The [RTX 3070 study](ENERGY3_RESULTS.md) found that frequent energy queries changed the counter. Endpoint queries agreed with integrated power, but two throughput checks failed. That result stands. Here we first test whether the cloud environment can support a defensible comparison. **Stop at the first failed stage.** Save the rejection and its cost. No automatic retries, substitute metrics or opening answer keys on failure.
+
+## Spending and data boundaries
+
+The total ceiling is **$25**. Recheck [rates and billing](https://huggingface.co/docs/hub/jobs-pricing) before admission. Starting and Running minutes, setup, downloads, conditioning, failures and shutdown count. At the quoted $2.50 per hour the A100 core allows 545 minutes (about $22.71). Reserve 15 for screening, 35 for the polling crossover, 70 for 1.4B validation, 2 × 65 for its two evaluation sessions, 60 for 2.6B calibration and parity, 75 for validation and 2 × 80 for evaluation. These are ceilings, not measured runtimes.
+
+Use one job at a time, a provider timeout inside each envelope and an independent elapsed-time cancellation check. Reconcile each job before the next reservation, rounding up at the live per-minute rate. Stop on uncertain status or insufficient funds. No added storage, ports or billing changes. A new assignment requires fresh identity and health checks. Prioritize complete 1.4B sessions. Defer larger models if validation or complete sessions cannot fit. After the core, only measured savings can admit a full 250-minute L4 1.4B replication ($3.34 rounded up). Next priority is 25 minutes of A100 Huginn feasibility. No A10G run.
+
+## S0 · Admission only
+
+Use the private user namespace. Send only [the screening program](energy4_admission.py) and the two existing [NVML](energy_meter.py) [adapters](energy3_meter.py). Supply no tokens, other secrets, model weights, evaluation data or answer keys. Reject an unexpected Hub token variable without logging it. Use the Linux x86-64 PyTorch 2.11.0 CUDA 12.8 cuDNN 9 runtime image pinned to `pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be`. Do not rely on user systemd in a container.
+
+1. Check one full 80 GB A100 with matching CUDA and NVIDIA Management Library (NVML) identity, Multi-Instance GPU (MIG) disabled, direct device passthrough, visible process accounting and advancing container CPU usage. Require no prior GPU clients and positive identification of our own CUDA process under load. A missing or mismatched process ID means visibility is unresolved.
+2. Warm up and synchronize a small synthetic matrix workload. Collect two short windows with endpoint energy reads and 5 Hz power samples. Record cumulative millijoules, power fields 186 and 185, timestamps, temperatures, clocks, limits and client lists. Require usable advancing readings, stable power limits, temperature at most 80 °C and no thermal slowdown. Retain partial observations on failure.
+3. Reconstruct the decision offline. A technical pass is necessary. Independently check board assignment and isolation as well. An isolated VM or an empty client list alone cannot establish exclusive board use. These windows establish capabilities only. They cannot verify physical energy accuracy or a quantization effect.
+
+### Reproducing admission
+
+The following command incurs charges. Use only with a fresh budget, reviewed clean sources and a private Jobs namespace. Verify the account, live price and image digest first. The archive contains exactly three files. The container prints a compressed receipt in bounded lines to its private log. Exit 2 signals rejection. Inspect the receipt even when the job fails.
+
+```bash
+set -euo pipefail
+image=pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be
+payload=$(tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf - \
+  energy_meter.py energy3_meter.py energy4_admission.py | base64 -w0)
+.venv/bin/hf jobs run --detach --flavor a100-large --timeout 10m "$image" \
+  bash -c 'set -euo pipefail
+    test -z "${HF_TOKEN:-}${HUGGING_FACE_HUB_TOKEN:-}${HUGGINGFACE_HUB_TOKEN:-}"
+    echo "$1" | base64 -d | tar -xzf -
+    python -B -u energy4_admission.py | gzip -n | base64 | sed "s/^/S0 /"' s0 "$payload"
+```
+
+Record the job identifier privately and inspect status until terminal. Cancel at 12 minutes elapsed including startup, leaving three minutes for settlement. Recover only the `S0 ` line payloads in order, remove the prefix, base64-decode, decompress and parse as JSON. Check the recorded decision against `assess(record)` on CPU. Missing receipts, errors, ambiguous charges or any failed check stop admission. Do not resubmit.
+
+## Conditional follow-up
+
+The following stages require passing receipts. Freeze the stage-specific implementation, environment, predictions used for runtime estimates and analysis settings before the corresponding evaluation. Keep old study artifacts immutable.
+
+* **Polling.** Repeat [Phase A](energy3_protocol.md) with four balanced blocks of idle and synthetic load under the original four polling modes. Require completeness and integrity. Document both replication and failure to replicate the counter discrepancy.
+* **Inference validation.** For each Ouro checkpoint keep BF16 and packed group-128 INT4 resident, with BF16 activations, embeddings, normalizations, gate and output head. Preserve the [ARC inference boundary](energy2_protocol.md), one prompt, no cache, eager computation, one constrained answer. Check reference parity, quantization coverage and replay before timing. Freeze separate weight calibration, stopping calibration and debug sets. For 2.6B resolve the [model card](https://huggingface.co/ByteDance/Ouro-2.6B#model-details) and [configuration](https://huggingface.co/ByteDance/Ouro-2.6B/blob/main/config.json) layer discrepancy against pinned tensors before packing.
+* **Five policies.** Compare BF16 and INT4 at four loops, BF16 native halting, INT4 with the same model's BF16 thresholds, and INT4 with thresholds refitted at deployed precision. No weight retraining. Validate each in four randomized blocks with two independent counter-only windows, 5 Hz and 10 Hz. This means 80 windows per model, at least 33 seconds each. Balance order, synchronize and include tokenization, projections, halting, logging in memory and decoding. Separate setup and warmup.
+* **Measurement gates.** Apply the [existing checks](energy3_protocol.md#phase-b-validation-under-inference), with pooled counter-only throughput as baseline. Report the separate off/off difference and both individual sensitivities. Require ≤5% disagreement per monitored window, <2% change in joules/request across frequencies, <3% absolute throughput change per monitored arm and frequency, and all existing ratio stability and health checks. Rejection ends measurement. Never select a favorable frequency after the fact.
+* **Masked evaluation.** Preserve the [480 reserved questions](data/energy2.json), with two disjoint sessions each containing 120 short and 120 long prompts. Use four paired blocks per band per session, 40 windows per session. Fix equal whole-panel passes across policies from disjoint pilot timings with 30% forecast headroom, at least 33 seconds per window. Never truncate. Freeze both sessions and all admitted comparisons before joining keys locally. Count each question once per policy for accuracy.
+* **Inference.** Primary outcome is short-prompt 1.4B fixed-four INT4/BF16 gross GPU joules per request from integrated 5 Hz instantaneous power. Use the [paired order- and session-aware interval and sensitivity checks](energy2_protocol.md#inference-after-successful-collection), including counter-only sensitivity. Require the full 98.75% interval below one and consistent direction for a saving. Report longer prompts, scaling and stopping contrasts as exploratory. Show absolute accuracy, fixed-four quantization loss, harmful and beneficial exits, their difference (within-precision regret), paired question uncertainty, latency, memory and joules per correct answer charging all errors. Leave the latter undefined at zero successes. Repeated windows add no new questions.
+
+Keep results device-specific. GPU telemetry excludes host, cooling and electricity conversion losses. Rental price depends on time and instance type. No claim about wall energy, general autoregressive generation or a matched-energy recovery. [Huginn](https://huggingface.co/tomg-group-umd/huginn-0125) would use only seeded BF16 fixed recurrence for feasibility. Its width of 5,280 does not divide evenly into the existing groups of 128.
