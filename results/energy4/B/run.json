@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "e357dcf77982bd02f30949e59b0442b5b8c8aa2a79b099f20bec02f7b3b22265",
+  "billing": null,
+  "billing_checked_utc": "2026-12-28T13:29:49.511715+00:00",
+  "code_revision": "5a0e2337ed1b2cd7114f2e8837ce40e4dee4e567",
+  "job": {
+    "createdAt": "2026-12-28T13:27:08.100Z",
+    "dockerImage": "pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be",
+    "durations": {
+      "totalSecs": 67
+    },
+    "finishedAt": "2026-12-28T13:28:15.600Z",
+    "flavor": "a100-large",
+    "retry": 0,
+    "startedAt": null,
+    "status": {
+      "failureCount": 0,
+      "message": "Job failed with exit code: 1. Reason: Error",
+      "stage": "ERROR"
+    },
+    "timeout": 3900
+  },
+  "job_sha256": "ff4148ee3cabcf9bdedd25bf676e9c561b7cf3efd9e45dd5009abb436c89eeea",
+  "reserved_micro_usd": 2916690,
+  "sha256": {
+    "arc2_budget.py": "339caa0bc2e0473724eea91b28d3ac8ad0837bf4f576d441458549b856f9f8a5",
+    "arc2_checks.py": "2b7d2f99f2a37506e82fedd81960fae66a6d317d391783ca8aa5a3d67cc8ba10",
+    "arc2_replay.py": "b7905ed554e5adbc2890113fd817b5ae02afcca691953bbf05dd2449efe7616a",
+    "arc_budget.py": "b9f72c021c4886953c20471e25f57521781c800c95196470d2ba3dd31f77e3ab",
+    "arc_data.py": "8b5ed7def5c302cb94e25e491db0593608a6fec642e2ec4c09867cf8208d5e04",
+    "arc_policy.py": "1061bd06c03781fa3f39a98d749341265929220bab1595d873d5a3f8691261af",
+    "arc_study.py": "f2ac636fa5dc4f1f77042d72b1841e917172cfa78649d68243bcbdc87781281f",
+    "checks.py": "89051e1b3ab149441a33671f1163ba907cb303a513991efe3dc4af97e6f2023a",
+    "data.py": "6696dea777108bc583f325f9daa2e8641a37225d4123e3f512b3257b3b0e5ffc",
+    "data/arc2_audit.json": "2a76a91ad6ae96ba59528ab22319a9cefc1a130bf8a1d8f8fd6a6d0725acea16",
+    "data/extended.json": "6763bcb95bbd82a293efb4951da429361c1a7b4595788a2eb040073c10fb2b80",
+    "energy3_meter.py": "c3fc5b2050abbfb585b9f94429bf531cafda7d9f2337bd096cf1ab427b27c830",
+    "energy3_plan.py": "6e7ab057e9aa3b960177611f0da8826d16f5b9e688e905659ac59eea0f59f98a",
+    "energy3_stats.py": "988ac15cb8f91876e25c44a763aac6923bcc6f2aaadf4c603c8d4fb0c9de613c",
+    "energy4_admission.py": "fa4ec52d3128a04ebad955fd20a17f851943c8e356b0ccacdfd93016fe2a8b1b",
+    "energy4_bundle.py": "00ebd0df4344ad6bb743ddfd3416836914025eb56306745db6cb8f4213aac000",
+    "energy4_inference.py": "e11bf932d2cb2a9a2462e9c7803d2a6591cb86cf82771eb38e5d435e911f7948",
+    "energy4_polling.py": "f52918bb59c34d67aeb36ef11efe92b5c43bf4d8c418a278fce94429512d45c5",
+    "energy4_protocol.md": "88480bd13969740b744e4c521812687b0924645128e799dd57e012f503e1bde8",
+    "energy4_validation.py": "5c50b7f2a4e0ebebd4ffa849ffbd9d29307cb3519f4059472d378a6064496372",
+    "energy_meter.py": "4fd99299e545bb136b5460d0fac01dc5b63da03de030ffc9c6136dc7579f2dd0",
+    "engine.py": "eed9f01b6ae34948febf7ef9f218c5cd670d4f4e44156c88317970d8b4f7f013",
+    "quant.py": "d8aa82377926cfb3d7bca62a807aeb601fb70838aa81d54cdea89118ae04b416",
+    "results/arc2/fit/design.json": "b735d028ea9fcf04f1e526fb0152ba3068f1a96060db3c7a716663744e4ad452",
+    "results/confirm/attempt-01/weights.json": "9e537e56c3fc65628d704b07264f50ad342b36a506ea084b55ae71fe32bafc9b",
+    "results/energy4/B/setup.json": "cde433888042df0d38c56b9217a78ab68d2e08c8625af3f4fc256117fe2ba6d3",
+    "run.py": "e565ea5dc5b337cfac091626e8aeef5fc5822a70b1e0bf441787d5b7d43bef4b",
+    "sources.sha256": "01174ba718475147eab95b097e121f955fbaf23b133ceeaaa45bbbb34ca975eb"
+  }
+}

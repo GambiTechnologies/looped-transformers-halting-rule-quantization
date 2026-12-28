@@ -1,6 +1,6 @@
 # A100 power and energy measurements
 
-**The revised meter can read instantaneous power and cumulative energy on the tested A100.** Neither screening job ran a language model. Neither establishes an INT4 energy benefit. The 480 reserved ARC questions remain unused.
+**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [language model job](#phase-b-setup-failure) stopped during dependency installation. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
 
 ## First assignment
 
@@ -53,6 +53,14 @@ Under load, throughput was 1,761.41, 1,761.99, 1,758.30 and 1,761.00 matrix prod
 
 The [raw observations](results/energy4/A/events.json.gz) and [reconstructed results](results/energy4/A/decision.json) support proceeding to the [inference check](energy4_protocol.md#phase-b-on-the-cloud). This comparison has four blocks on one device. The two signals may share hardware. Their agreement cannot establish absolute accuracy, isolate the cause of the earlier discrepancy or predict the energy cost of language model inference.
 
+## Phase B setup failure
+
+The [private job](results/energy4/B/run.json) ended with exit code 1. The [setup log](results/energy4/B/setup.json) reports `externally-managed-environment`. The [original command](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/blob/5a0e2337ed1b2cd7114f2e8837ce40e4dee4e567/energy4_protocol.md#phase-b-on-the-cloud) asked pip to install dependencies into the image's [externally managed Python](https://packaging.python.org/en/latest/specifications/externally-managed-environments/). The shell stopped before starting the inference script. No assignment screen, checkpoint download, weight packing, model inference or validation window occurred on this job. There are no observations with which to judge the five policies.
+
+The Jobs API reported 67 seconds from creation to termination and no start or running duration. The billing API had no matching entry at the time recorded in the manifest. **An absent charge is unresolved.** Keep the $2.916690 reservation against the $25 ceiling in addition to $1.083342 in confirmed charges. No retry was submitted.
+
+A proposed correction is to install the pinned dependencies in a fresh [job-local package directory](https://pip.pypa.io/en/stable/cli/pip_install/#cmdoption-t) and verify the resolved imports before touching the GPU. The original failure, data split, thresholds and admission criteria stay fixed. A new submission requires a separate decision.
+
 ## Replay on CPU
 
 The first screen ran at revision `3d4ae0c`. The following check verifies the frozen files in local Git history and replays the original receipt through the current validator. It requires no GPU, network access or payment.
@@ -100,5 +108,18 @@ events = json.loads(gzip.decompress((folder / "events.json.gz").read_bytes()))
 assert replay(events) == json.loads((folder / "decision.json").read_text())
 assert run["billing"]["totalCostMicroUsd"] == 1000008
 print("All 32 polling windows verified")
+
+folder = Path("results/energy4/B")
+run = json.loads((folder / "run.json").read_text())
+for path, digest in run["sha256"].items():
+    data = (Path(path).read_bytes() if path.startswith("results/") else
+            check_output(["git", "show", run["code_revision"] + ":" + path]))
+    assert sha256(data).hexdigest() == digest, path
+setup = json.loads((folder / "setup.json").read_text())
+assert run["job"]["status"]["stage"] == "ERROR" and run["job"]["retry"] == 0
+assert setup["log"][0] == "error: externally-managed-environment"
+assert not any(line.startswith("E4 ") for line in setup["log"])
+assert setup["events"] == 0 and setup["complete"] is False
+print("Phase B setup failure verified")
 PY
 ```
