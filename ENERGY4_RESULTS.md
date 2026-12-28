@@ -57,9 +57,9 @@ The [raw observations](results/energy4/A/events.json.gz) and [reconstructed resu
 
 The [private job](results/energy4/B/run.json) ended with exit code 1. The [setup log](results/energy4/B/setup.json) reports `externally-managed-environment`. The [original command](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/blob/5a0e2337ed1b2cd7114f2e8837ce40e4dee4e567/energy4_protocol.md#phase-b-on-the-cloud) asked pip to install dependencies into the image's [externally managed Python](https://packaging.python.org/en/latest/specifications/externally-managed-environments/). The shell stopped before starting the inference script. No assignment screen, checkpoint download, weight packing, model inference or validation window occurred on this job. There are no observations with which to judge the five policies.
 
-The Jobs API reported 67 seconds from creation to termination and no start or running duration. The billing API had no matching entry at the time recorded in the manifest. **An absent charge is unresolved.** Keep the $2.916690 reservation against the $25 ceiling in addition to $1.083342 in confirmed charges. No retry was submitted.
+The Jobs API reported 67 seconds from creation to termination and no start or running duration. The billing API had no matching entry at the time recorded in the manifest. **An absent charge is unresolved.** Keep the $2.916690 reservation against the $25 ceiling in addition to $1.083342 in confirmed charges. The first attempt ended without an automatic retry.
 
-A proposed correction is to install the pinned dependencies in a fresh [job-local package directory](https://pip.pypa.io/en/stable/cli/pip_install/#cmdoption-t) and verify the resolved imports before touching the GPU. The original failure, data split, thresholds and admission criteria stay fixed. A new submission requires a separate decision.
+The [approved second attempt](energy4_protocol.md#one-corrected-submission) uses an isolated installation. A local CPU preflight verified the six package versions and locations, the PyTorch build and the runner imports on the original archive. The original failure, data split, thresholds and admission criteria stay fixed.
 
 ## Replay on CPU
 
