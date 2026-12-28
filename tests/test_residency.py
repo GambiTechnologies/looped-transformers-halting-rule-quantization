@@ -181,3 +181,28 @@ def test_bad_download_is_never_installed_and_can_retry(tmp_path, monkeypatch):
     assert not list(tmp_path.iterdir())
     fetch(dest, "https://example.org", hashlib.sha256(b"model").hexdigest())
     assert dest.read_bytes() == b"model"
+
+
+def test_report_rejects_relaxed_execution(tmp_path):
+    import json
+    from pathlib import Path
+    import residency
+
+    manifest = json.loads(residency.MANIFEST.read_bytes())
+    receipt = dict(
+        model="ouro",
+        revision=manifest["models"]["ouro"]["revision"],
+        manifest=residency.digest(residency.MANIFEST),
+        runner=residency.digest(Path(residency.__file__)),
+        deterministic=True,
+        cublas_workspace=":4096:8",
+        parameters=1,
+        resident=2,
+        reserved=2,
+        peak=2,
+        peak_reserved=2,
+    )
+    for change in (dict(deterministic=False), dict(cublas_workspace="")):
+        (tmp_path / "ouro.json").write_text(json.dumps(receipt | change))
+        with pytest.raises(ValueError, match="protocol discrepancy"):
+            residency.report(tmp_path, manifest, [])

@@ -39,6 +39,12 @@ Use the same deliberately easy, nonrandom pilot panel for every model. Level 1 h
 * Record the process's resident GPU memory reported by `nvidia-smi` after warmup and between passes. Record PyTorch's live allocation after warmup and the maximum live allocation over both passes, including weights and working tensors. Reset peaks after warmup. Keep allocator reservations separate. PyTorch excludes CUDA context and some external allocations. Process snapshots include more overhead but can miss transient peaks. Neither is total board use. The first process snapshot is the primary residency measure. Exclude model loading from request times.
 * Verify the exact data and file hashes before use. Reject mismatched inputs, missing measurements, offloaded weights, nonfinite logits and changed outputs on repeat. No dropping problems. Retain a record of any failed attempts. End the original pilot within one hour of local GPU use.
 
+## Repeatability correction
+
+The [first run](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/commit/1e4d4e5c07aaf2fcc82d8340dc6d5ea81b3c7e1b) failed the exact repeat check. Granite changed four answers between passes. Its [expert combination](https://github.com/huggingface/transformers/blob/v4.54.1/src/transformers/models/granitemoe/modeling_granitemoe.py#L364) uses CUDA `index_add`, a [potentially nondeterministic operation](https://docs.pytorch.org/docs/2.11/generated/torch.use_deterministic_algorithms.html). This is a possible explanation. We did not isolate the cause.
+
+Preserve the first attempt and repeat the entire panel once for **all four models** under strict PyTorch deterministic algorithms with [cuBLAS workspace](https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility) set to `:4096:8` before loading PyTorch. These settings can affect both memory use and timing. Compare only runs made under the same settings. Keep all inputs, scoring, rejection rules and the combined one-hour cap unchanged. If this attempt also fails, report the failure and stop.
+
 ## Reproduction
 
 From the project root with the [environment installed](README.md#reproduction), use a fresh local directory with room for 15 GB of public files. The first command below downloads data and checkpoints. The four measurement processes use local files. Set `WORK` to that directory and choose a fresh output directory. Keep the original receipts intact.

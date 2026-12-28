@@ -178,10 +178,12 @@ def gpu_state():
 
 
 def measure(key, path, spec, rows):
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     import torch
     import transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    torch.use_deterministic_algorithms(True)
     verify_model(path, spec)
     if torch.cuda.device_count() != 1 or not torch.cuda.is_bf16_supported():
         raise RuntimeError("Require one BF16-capable GPU")
@@ -242,6 +244,9 @@ def measure(key, path, spec, rows):
         torch=torch.__version__,
         cuda=torch.version.cuda,
         transformers=transformers.__version__,
+        deterministic=torch.are_deterministic_algorithms_enabled()
+        and not torch.is_deterministic_algorithms_warn_only_enabled(),
+        cublas_workspace=os.environ["CUBLAS_WORKSPACE_CONFIG"],
         load_s=load_s,
         eos=eos,
         parameters=sum(p.numel() for p in model.parameters()),
@@ -318,6 +323,8 @@ def report(out, manifest, rows):
             and r["revision"] == manifest["models"][key]["revision"]
             and r["manifest"] == digest(MANIFEST)
             and r["runner"] == digest(Path(__file__))
+            and r["deterministic"] is True
+            and r["cublas_workspace"] == ":4096:8"
             and 0 < 2 * r["parameters"] <= r["resident"] <= r["peak"] <= r["peak_reserved"]
             and r["resident"] <= r["reserved"] <= r["peak_reserved"]
         ):
