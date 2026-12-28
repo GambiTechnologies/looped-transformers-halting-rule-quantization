@@ -177,6 +177,33 @@ PY
     python -B -u energy4_diagnostic.py remote' packing-diagnostic "$payload"
 ```
 
+## Phase B3 with frozen RTX calibration
+
+After the [packing diagnostic](ENERGY4_RESULTS.md#packing-diagnostic), reverse the substitution. Use the historical RTX 3070 statistics on one A100. Verify **the original** packed digest and byte counts before any parity or timing requests. This tests a model calibrated once and then deployed. Keep the prior failures and their costs.
+
+* Recreate the original eight-window calibration with `energy4_diagnostic.prepare()` under inference mode on the RTX 3070. Require the complete audit, all recurrence totals and every projection fingerprint to match [the archived record](results/energy4/packing/rtx.json). Concatenate the 96 distinct FP32 vectors as little-endian bytes in ascending SHA-256 order. The [frozen file](results/energy4/B3/rtx.bin) covers 168 projections because several share inputs.
+* [The packager](energy4_transfer.py) verifies the original B2 archive before adapting the private copy. Both the model packer and the independent activation check load the frozen vectors. Check the actual tokens, each BF16 source projection, every vector and the mapping from names to digests in each path. Write the observed weight record before applying the unchanged equality check. Require both calibration receipts before timing. No model weights, answer keys or evaluation questions go into the job. The only prompts are the 12 label-free debug problems.
+* Preflight the [launch script](energy4_transfer.sh), dependency imports and packing on the RTX 3070. Use the same image and isolated dependencies as B2 for one private A100 job. Pass the compressed package in bounded command arguments through the Jobs API. Require fresh hardware admission, the full B2 reference, kernel and activation checks and exactly the original 80-window validation. Keep the same monitoring criteria, order, thresholds, warmup, time limits and stop rules. The initial setup failure retains its full reservation if still unposted.
+* Reserve 70 minutes ($2.916690 at the checked rate), set a 65-minute provider timeout and independently cancel by 68 minutes including startup. Allow at most 30 minutes of unbilled queueing. Do not resubmit a failed job. Reconcile billing and replay the complete evidence offline before considering any masked evaluation.
+
+The following submission incurs charges and requires the separate budget and cancellation supervisor. Use the pinned project environment from the repository root and the current user's private namespace.
+
+```python
+from huggingface_hub import HfApi
+from energy4_transfer import command
+
+api = HfApi()
+job = api.run_job(
+    image="pytorch/pytorch@sha256:eee11b3b3872a8c838e35ef48f08b2d5def2080902c7f666831310ca1a0ef2be",
+    namespace=api.whoami()["name"],
+    command=command(),
+    flavor="a100-large",
+    timeout="65m",
+)
+```
+
+Reconstruct the private log with `energy4_polling.decode(lines, count=86)`. Use `energy4_transfer.replay(events)` to check the two calibration receipts, pre- and post-gate audits, and the same inference and energy criteria as before.
+
 ## Conditional follow-up
 
 The following stages require passing receipts. Freeze the stage-specific implementation, environment, predictions used for runtime estimates and analysis settings before the corresponding evaluation. Keep old study artifacts immutable.
