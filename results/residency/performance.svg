@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460" role="img" aria-labelledby="title desc">
+  <title id="title">Correct answers and resident GPU memory</title>
+  <desc id="desc">Each point represents one BF16 model on 37 questions. Ouro answered 4 correctly using 3190 MiB. Qwen answered 1 correctly using 3390 MiB. Granite answered 0 correctly using 2826 MiB. Falcon-H1 answered 6 correctly using 4646 MiB.</desc>
+  <rect width="940" height="460" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#192f48">
+    <text x="42" y="43" font-size="24" font-weight="bold">Correct answers and resident GPU memory</text>
+    <text x="43" y="72" font-size="15" fill="#475c70">37 SmallMath questions  ·  BF16  ·  Single RTX 3070  ·  No cache</text>
+    <g font-size="15" fill="#475c70" text-anchor="end">
+      <path d="M108 355H858" stroke="#7790a5"/>
+      <text x="92" y="360">0</text>
+      <path d="M108 295H858" stroke="#dce5ec"/>
+      <text x="92" y="300">2</text>
+      <path d="M108 235H858" stroke="#dce5ec"/>
+      <text x="92" y="240">4</text>
+      <path d="M108 175H858" stroke="#dce5ec"/>
+      <text x="92" y="180">6</text>
+      <path d="M108 115H858" stroke="#dce5ec"/>
+      <text x="92" y="120">8</text>
+    </g>
+    <g font-size="15" fill="#475c70" text-anchor="middle">
+      <text transform="translate(47 235) rotate(-90)">Correct out of 37</text>
+      <path d="M108 355v6" stroke="#7790a5"/>
+      <text x="108" y="385">2,500</text>
+      <path d="M258 355v6" stroke="#7790a5"/>
+      <text x="258" y="385">3,000</text>
+      <path d="M408 355v6" stroke="#7790a5"/>
+      <text x="408" y="385">3,500</text>
+      <path d="M558 355v6" stroke="#7790a5"/>
+      <text x="558" y="385">4,000</text>
+      <path d="M708 355v6" stroke="#7790a5"/>
+      <text x="708" y="385">4,500</text>
+      <path d="M858 355v6" stroke="#7790a5"/>
+      <text x="858" y="385">5,000</text>
+      <text x="483" y="427" font-size="17">Process memory after warmup (MiB)</text>
+    </g>
+    <g transform="translate(315 235)" fill="#00746a" text-anchor="start">
+      <circle r="8" stroke="#fff" stroke-width="2"/>
+      <text x="17" y="-6" font-size="17" font-weight="bold">Ouro</text>
+      <text x="17" y="15" font-size="15">4/37 · 3,190 MiB</text>
+    </g>
+    <g transform="translate(375 325)" fill="#2a4d82" text-anchor="start">
+      <circle r="8" stroke="#fff" stroke-width="2"/>
+      <text x="17" y="-6" font-size="17" font-weight="bold">Qwen</text>
+      <text x="17" y="15" font-size="15">1/37 · 3,390 MiB</text>
+    </g>
+    <g transform="translate(205.8 355)" fill="#2a4d82" text-anchor="start">
+      <circle r="8" stroke="#fff" stroke-width="2"/>
+      <text x="17" y="-23" font-size="17" font-weight="bold">Granite</text>
+      <text x="17" y="-2" font-size="15">0/37 · 2,826 MiB</text>
+    </g>
+    <g transform="translate(751.8 175)" fill="#2a4d82" text-anchor="end">
+      <circle r="8" stroke="#fff" stroke-width="2"/>
+      <text x="-17" y="-6" font-size="17" font-weight="bold">Falcon-H1</text>
+      <text x="-17" y="15" font-size="15">6/37 · 4,646 MiB</text>
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # How the halting experiment works
 
-This project runs one language model on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time.
+The main experiment runs Ouro on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time. A [separate pilot](#gpu-memory-across-four-base-models) compares Ouro at full depth with three other models.
 
 The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
 
@@ -239,3 +239,23 @@ Pinned code + fingerprints → loader → weight audit and activation checks
 ```
 
 The [A100 deployment](ENERGY4_RESULTS.md#frozen-rtx-calibration-on-the-a100) matched the original packed weights, passed all 168 activation checks and completed 80 timed windows. The host verified the temporary bucket was gone. The [CPU replay](ENERGY4_RESULTS.md#reproduce-the-a100-rejection) rejected a group with a 6 °C spread in starting temperatures against the preset 4 °C limit. The cloud job can finish successfully while the experiment fails validation. The [decision](results/energy4/B3m/decision.json) records that failure separately from the [provider receipt](results/energy4/B3m/run.json). The [diagnostics](results/energy4/B3m/diagnostics.json) retain all 20 groups and compare monitoring modes only. The 480 held-out questions remain sealed.
+
+## GPU memory across four base models
+
+How much memory does each model occupy while ready to answer a short question? The [local pilot](residency_protocol.md) uses one fresh process per checkpoint so that the previous model's memory reservations disappear. All weights stay on the GPU in BF16, a 16-bit floating-point format. ByteDance Ouro repeats the same layers four times. Alibaba Qwen uses a conventional stack of layers. IBM Granite routes each token to selected experts but keeps all experts in memory. TII Falcon-H1 combines attention with layers that track a running state.
+
+**Data flow for the local comparison**
+
+```text
+Pinned SmallMath file → date, level and ID checks → 37 questions ──┐
+                                                                 ↓
+Verified model files → local model and tokenizer → two warmups → two timed passes
+                                                                 ↓
+PyTorch and nvidia-smi → GPU memory measurements ───────────→ per-model JSON
+                                                                 ↓
+Official integers → CPU grading and paired comparisons ─────→ summary.json
+```
+
+The [manifest](data/residency.json) identifies the exact checkpoints, tokenizers, source dates and file hashes. [The runner](residency.py) uses Transformers and the pinned Ouro implementation. It sends only the question and three fixed examples to the model. For example, the unscored warmup asks about 17 boxes of four pencils. A continuation of ` 068` followed by a newline would parse as 68. On a measured question the runner saves the token IDs, first line, stopping reason and times for each pass. The CPU grader checks the repeated output, looks up the official answer by ID and counts the question once. A malformed answer counts as wrong. A file mismatch, missing question or inconsistent repeat invalidates the run.
+
+Each model recomputes the prefix for every token. This removes the need to match different cache implementations and limits the comparison to short uncached requests. The [results](RESIDENCY_RESULTS.md) give the measured memory, accuracy and latency for each checkpoint and explain the impact of Falcon's fallback implementation. The [receipts](results/residency) record memory, temperature and clock snapshots before and after the passes. No hosted inference or online monitoring is involved.

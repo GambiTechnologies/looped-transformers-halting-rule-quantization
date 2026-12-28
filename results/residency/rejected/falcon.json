@@ -1,0 +1,1161 @@
+{
+  "model": "falcon",
+  "revision": "06d7330266253c20784f58b0a846dc09a9d12cee",
+  "manifest": "c5acbe7571db201459d5844cfca361470a31ee1d48571ea20d86f3edfc5ba234",
+  "runner": "9c5acde68e7660d1057d5f1c583ffb32c6616a95f1477957166169f875dd3154",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "4.54.1",
+  "load_s": 1.1656532950000837,
+  "eos": [
+    11
+  ],
+  "parameters": 1554859392,
+  "resident": 3118600704,
+  "reserved": 4628414464,
+  "peak": 5641563648,
+  "peak_reserved": 6241124352,
+  "states": [
+    {
+      "temp_c": 59,
+      "clock_mhz": 1650,
+      "free_mib": 2670,
+      "process_mib": 4610
+    },
+    {
+      "temp_c": 59,
+      "clock_mhz": 1650,
+      "free_mib": 1132,
+      "process_mib": 6148
+    },
+    {
+      "temp_c": 59,
+      "clock_mhz": 1650,
+      "free_mib": 1132,
+      "process_mib": 6148
+    }
+  ],
+  "passes": [
+    [
+      {
+        "id": "houston_2026_calculus_26",
+        "input_tokens": 158,
+        "tokens": [
+          731,
+          544,
+          545,
+          864
+        ],
+        "line": " 56",
+        "stop": "newline",
+        "first_ms": 655.1243859576061,
+        "total_ms": 2619.911410030909
+      },
+      {
+        "id": "waterloo_2026_ctmc_relay_1_b",
+        "input_tokens": 130,
+        "tokens": [
+          731,
+          540,
+          544,
+          864
+        ],
+        "line": " 15",
+        "stop": "newline",
+        "first_ms": 652.5874639628455,
+        "total_ms": 2611.495670978911
+      },
+      {
+        "id": "mat_national_2026_mu_area_volume_12",
+        "input_tokens": 162,
+        "tokens": [
+          731,
+          527,
+          540,
+          539,
+          539,
+          538,
+          212,
+          527,
+          864
+        ],
+        "line": " $100/\\pi$",
+        "stop": "newline",
+        "first_ms": 654.7389240004122,
+        "total_ms": 5894.616928999312
+      },
+      {
+        "id": "alabama_2026_geometry_11",
+        "input_tokens": 179,
+        "tokens": [
+          731,
+          536,
+          540,
+          545,
+          864
+        ],
+        "line": " -16",
+        "stop": "newline",
+        "first_ms": 657.4425610015169,
+        "total_ms": 3281.7082789260894
+      },
+      {
+        "id": "bmmt_2026_individual_09",
+        "input_tokens": 121,
+        "tokens": [
+          731,
+          540,
+          541,
+          539,
+          864
+        ],
+        "line": " 120",
+        "stop": "newline",
+        "first_ms": 336.8959780782461,
+        "total_ms": 1682.5490680057555
+      },
+      {
+        "id": "mat_national_2026_mu_area_volume_06",
+        "input_tokens": 150,
+        "tokens": [
+          731,
+          542,
+          545,
+          864
+        ],
+        "line": " 36",
+        "stop": "newline",
+        "first_ms": 653.9343890035525,
+        "total_ms": 2615.7483550487086
+      },
+      {
+        "id": "mat_national_2026_mu_relay_5_01",
+        "input_tokens": 141,
+        "tokens": [
+          731,
+          536,
+          544,
+          864
+        ],
+        "line": " -5",
+        "stop": "newline",
+        "first_ms": 652.7490809094161,
+        "total_ms": 2613.0266439868137
+      },
+      {
+        "id": "bmmt_2026_individual_19",
+        "input_tokens": 168,
+        "tokens": [
+          731,
+          536,
+          540,
+          864
+        ],
+        "line": " -1",
+        "stop": "newline",
+        "first_ms": 654.5619290554896,
+        "total_ms": 2620.9284890210256
+      },
+      {
+        "id": "waterloo_2026_hypatia_02a",
+        "input_tokens": 153,
+        "tokens": [
+          731,
+          548,
+          548,
+          548,
+          548,
+          548,
+          731,
+          536,
+          731,
+          540,
+          541,
+          542,
+          543,
+          544,
+          731,
+          552
+        ],
+        "line": " 99999 - 12345 =",
+        "stop": "limit",
+        "first_ms": 654.6737510943785,
+        "total_ms": 10475.769750075415
+      },
+      {
+        "id": "mat_national_2026_interschool_main_i_01",
+        "input_tokens": 196,
+        "tokens": [
+          731,
+          527,
+          108,
+          614,
+          540,
+          2610,
+          540,
+          543,
+          7841,
+          864
+        ],
+        "line": " $\\frac{1}{14}$",
+        "stop": "newline",
+        "first_ms": 659.8929079482332,
+        "total_ms": 6597.359906998463
+      },
+      {
+        "id": "alabama_2026_algebra_31",
+        "input_tokens": 170,
+        "tokens": [
+          731,
+          541,
+          539,
+          11
+        ],
+        "line": " 20",
+        "stop": "eos",
+        "first_ms": 657.6632999349385,
+        "total_ms": 2622.587895952165
+      },
+      {
+        "id": "bmmt_2026_team_01",
+        "input_tokens": 154,
+        "tokens": [
+          731,
+          542,
+          539,
+          541,
+          539,
+          864
+        ],
+        "line": " 3020",
+        "stop": "newline",
+        "first_ms": 656.3012670958415,
+        "total_ms": 3928.417506045662
+      },
+      {
+        "id": "houston_2026_precalculus_08",
+        "input_tokens": 140,
+        "tokens": [
+          731,
+          541,
+          544,
+          864
+        ],
+        "line": " 25",
+        "stop": "newline",
+        "first_ms": 652.953208074905,
+        "total_ms": 2611.842859070748
+      },
+      {
+        "id": "houston_2026_precalculus_30",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          548,
+          11
+        ],
+        "line": " 9",
+        "stop": "eos",
+        "first_ms": 653.7919390248135,
+        "total_ms": 1962.7667240565643
+      },
+      {
+        "id": "mat_national_2026_mu_bc_calculus_28",
+        "input_tokens": 158,
+        "tokens": [
+          731,
+          540,
+          547,
+          864
+        ],
+        "line": " 18",
+        "stop": "newline",
+        "first_ms": 655.0574189750478,
+        "total_ms": 2618.1255439296365
+      },
+      {
+        "id": "alabama_2026_geometry_30",
+        "input_tokens": 157,
+        "tokens": [
+          731,
+          540,
+          542,
+          864
+        ],
+        "line": " 13",
+        "stop": "newline",
+        "first_ms": 654.5755650149658,
+        "total_ms": 2617.260933970101
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_02",
+        "input_tokens": 131,
+        "tokens": [
+          731,
+          541,
+          544,
+          864
+        ],
+        "line": " 25",
+        "stop": "newline",
+        "first_ms": 653.333880007267,
+        "total_ms": 2611.8915419792756
+      },
+      {
+        "id": "bmmt_2026_team_06",
+        "input_tokens": 128,
+        "tokens": [
+          731,
+          544,
+          548,
+          864
+        ],
+        "line": " 59",
+        "stop": "newline",
+        "first_ms": 342.6716710673645,
+        "total_ms": 2299.0461520384997
+      },
+      {
+        "id": "houston_2026_calculus_29",
+        "input_tokens": 148,
+        "tokens": [
+          731,
+          540,
+          539,
+          11
+        ],
+        "line": " 10",
+        "stop": "eos",
+        "first_ms": 657.502104062587,
+        "total_ms": 2617.460762965493
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_16",
+        "input_tokens": 168,
+        "tokens": [
+          731,
+          540,
+          541,
+          11
+        ],
+        "line": " 12",
+        "stop": "eos",
+        "first_ms": 655.3195259766653,
+        "total_ms": 2619.7958110133186
+      },
+      {
+        "id": "houston_2026_precalculus_12",
+        "input_tokens": 165,
+        "tokens": [
+          731,
+          540,
+          545,
+          864
+        ],
+        "line": " 16",
+        "stop": "newline",
+        "first_ms": 656.4539669780061,
+        "total_ms": 2619.2502670455724
+      },
+      {
+        "id": "alabama_2026_geometry_24",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          543,
+          548,
+          11
+        ],
+        "line": " 49",
+        "stop": "eos",
+        "first_ms": 655.747257056646,
+        "total_ms": 2617.0774860074744
+      },
+      {
+        "id": "mat_national_2026_open_probability_combinatorics_12",
+        "input_tokens": 169,
+        "tokens": [
+          731,
+          527,
+          108,
+          614,
+          540,
+          539,
+          2610,
+          541,
+          540,
+          7841,
+          864
+        ],
+        "line": " $\\frac{10}{21}$",
+        "stop": "newline",
+        "first_ms": 656.0291220666841,
+        "total_ms": 7210.2616630727425
+      },
+      {
+        "id": "waterloo_2026_cayley_13",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          545,
+          539,
+          864
+        ],
+        "line": " 60",
+        "stop": "newline",
+        "first_ms": 654.2505479883403,
+        "total_ms": 2616.050647920929
+      },
+      {
+        "id": "alabama_2026_geometry_03",
+        "input_tokens": 147,
+        "tokens": [
+          731,
+          540,
+          541,
+          539,
+          11
+        ],
+        "line": " 120",
+        "stop": "eos",
+        "first_ms": 653.6749670049176,
+        "total_ms": 3269.414655980654
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_09",
+        "input_tokens": 156,
+        "tokens": [
+          731,
+          543,
+          540,
+          864
+        ],
+        "line": " 41",
+        "stop": "newline",
+        "first_ms": 655.1091470755637,
+        "total_ms": 2618.772461079061
+      },
+      {
+        "id": "houston_2026_precalculus_33",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          536,
+          543,
+          11
+        ],
+        "line": " -4",
+        "stop": "eos",
+        "first_ms": 653.6553290206939,
+        "total_ms": 2614.9616530165076
+      },
+      {
+        "id": "bmmt_2026_team_08",
+        "input_tokens": 164,
+        "tokens": [
+          731,
+          527,
+          540,
+          546,
+          539,
+          527,
+          11
+        ],
+        "line": " $170$",
+        "stop": "eos",
+        "first_ms": 655.6525970809162,
+        "total_ms": 4587.308084010147
+      },
+      {
+        "id": "mat_national_2026_open_comprehensive_28",
+        "input_tokens": 176,
+        "tokens": [
+          731,
+          544,
+          864
+        ],
+        "line": " 5",
+        "stop": "newline",
+        "first_ms": 656.8593750707805,
+        "total_ms": 1980.343496077694
+      },
+      {
+        "id": "alabama_2026_geometry_07",
+        "input_tokens": 159,
+        "tokens": [
+          731,
+          542,
+          539,
+          11
+        ],
+        "line": " 30",
+        "stop": "eos",
+        "first_ms": 654.7946200007573,
+        "total_ms": 2622.0374919939786
+      },
+      {
+        "id": "waterloo_2026_ctmc_relay_3_a",
+        "input_tokens": 141,
+        "tokens": [
+          731,
+          527,
+          541,
+          539,
+          585,
+          195,
+          527,
+          864
+        ],
+        "line": " $20^\\circ$",
+        "stop": "newline",
+        "first_ms": 653.8629629649222,
+        "total_ms": 5238.488279981539
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_04",
+        "input_tokens": 162,
+        "tokens": [
+          731,
+          541,
+          539,
+          11
+        ],
+        "line": " 20",
+        "stop": "eos",
+        "first_ms": 655.4906900273636,
+        "total_ms": 2620.263368007727
+      },
+      {
+        "id": "waterloo_2026_euclid_02c",
+        "input_tokens": 144,
+        "tokens": [
+          731,
+          540,
+          541,
+          864
+        ],
+        "line": " 12",
+        "stop": "newline",
+        "first_ms": 653.0884340172634,
+        "total_ms": 2615.039451047778
+      },
+      {
+        "id": "alabama_2026_geometry_26",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          540,
+          545,
+          864
+        ],
+        "line": " 16",
+        "stop": "newline",
+        "first_ms": 654.1342979762703,
+        "total_ms": 2615.5843939632177
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_01",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          540,
+          547,
+          864
+        ],
+        "line": " 18",
+        "stop": "newline",
+        "first_ms": 654.8696020618081,
+        "total_ms": 2617.959639057517
+      },
+      {
+        "id": "houston_2026_precalculus_02",
+        "input_tokens": 150,
+        "tokens": [
+          731,
+          536,
+          540,
+          864
+        ],
+        "line": " -1",
+        "stop": "newline",
+        "first_ms": 654.544816003181,
+        "total_ms": 2616.358692990616
+      },
+      {
+        "id": "alabama_2026_algebra_35",
+        "input_tokens": 159,
+        "tokens": [
+          731,
+          540,
+          540,
+          864
+        ],
+        "line": " 11",
+        "stop": "newline",
+        "first_ms": 656.0259249527007,
+        "total_ms": 2618.1459319777787
+      }
+    ],
+    [
+      {
+        "id": "alabama_2026_algebra_35",
+        "input_tokens": 159,
+        "tokens": [
+          731,
+          540,
+          540,
+          864
+        ],
+        "line": " 11",
+        "stop": "newline",
+        "first_ms": 655.6626060046256,
+        "total_ms": 2620.243179029785
+      },
+      {
+        "id": "houston_2026_precalculus_02",
+        "input_tokens": 150,
+        "tokens": [
+          731,
+          536,
+          540,
+          864
+        ],
+        "line": " -1",
+        "stop": "newline",
+        "first_ms": 654.8673579236493,
+        "total_ms": 2616.328334901482
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_01",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          540,
+          547,
+          864
+        ],
+        "line": " 18",
+        "stop": "newline",
+        "first_ms": 655.783265014179,
+        "total_ms": 2617.4681570846587
+      },
+      {
+        "id": "alabama_2026_geometry_26",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          540,
+          545,
+          864
+        ],
+        "line": " 16",
+        "stop": "newline",
+        "first_ms": 655.4990160511807,
+        "total_ms": 2617.8390100831166
+      },
+      {
+        "id": "waterloo_2026_euclid_02c",
+        "input_tokens": 144,
+        "tokens": [
+          731,
+          540,
+          541,
+          864
+        ],
+        "line": " 12",
+        "stop": "newline",
+        "first_ms": 654.4877580599859,
+        "total_ms": 2614.576733089052
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_04",
+        "input_tokens": 162,
+        "tokens": [
+          731,
+          541,
+          539,
+          11
+        ],
+        "line": " 20",
+        "stop": "eos",
+        "first_ms": 657.768759992905,
+        "total_ms": 2620.354210026562
+      },
+      {
+        "id": "waterloo_2026_ctmc_relay_3_a",
+        "input_tokens": 141,
+        "tokens": [
+          731,
+          527,
+          541,
+          539,
+          585,
+          195,
+          527,
+          864
+        ],
+        "line": " $20^\\circ$",
+        "stop": "newline",
+        "first_ms": 654.6412190655246,
+        "total_ms": 5229.292309959419
+      },
+      {
+        "id": "alabama_2026_geometry_07",
+        "input_tokens": 159,
+        "tokens": [
+          731,
+          542,
+          539,
+          11
+        ],
+        "line": " 30",
+        "stop": "eos",
+        "first_ms": 656.2372759217396,
+        "total_ms": 2619.2535929149017
+      },
+      {
+        "id": "mat_national_2026_open_comprehensive_28",
+        "input_tokens": 176,
+        "tokens": [
+          731,
+          544,
+          864
+        ],
+        "line": " 5",
+        "stop": "newline",
+        "first_ms": 655.6946269702166,
+        "total_ms": 1966.746771009639
+      },
+      {
+        "id": "bmmt_2026_team_08",
+        "input_tokens": 164,
+        "tokens": [
+          731,
+          527,
+          540,
+          546,
+          539,
+          527,
+          11
+        ],
+        "line": " $170$",
+        "stop": "eos",
+        "first_ms": 654.778609983623,
+        "total_ms": 4586.854033055715
+      },
+      {
+        "id": "houston_2026_precalculus_33",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          536,
+          543,
+          11
+        ],
+        "line": " -4",
+        "stop": "eos",
+        "first_ms": 654.1415519313887,
+        "total_ms": 2616.326130926609
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_09",
+        "input_tokens": 156,
+        "tokens": [
+          731,
+          543,
+          540,
+          864
+        ],
+        "line": " 41",
+        "stop": "newline",
+        "first_ms": 654.649195028469,
+        "total_ms": 2618.5209240065888
+      },
+      {
+        "id": "alabama_2026_geometry_03",
+        "input_tokens": 147,
+        "tokens": [
+          731,
+          540,
+          541,
+          539,
+          11
+        ],
+        "line": " 120",
+        "stop": "eos",
+        "first_ms": 653.3792759291828,
+        "total_ms": 3270.455128978938
+      },
+      {
+        "id": "waterloo_2026_cayley_13",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          545,
+          539,
+          864
+        ],
+        "line": " 60",
+        "stop": "newline",
+        "first_ms": 653.7486560409889,
+        "total_ms": 2615.759006002918
+      },
+      {
+        "id": "mat_national_2026_open_probability_combinatorics_12",
+        "input_tokens": 169,
+        "tokens": [
+          731,
+          527,
+          108,
+          614,
+          540,
+          539,
+          2610,
+          541,
+          540,
+          7841,
+          864
+        ],
+        "line": " $\\frac{10}{21}$",
+        "stop": "newline",
+        "first_ms": 655.0939470762387,
+        "total_ms": 7211.841418058611
+      },
+      {
+        "id": "alabama_2026_geometry_24",
+        "input_tokens": 149,
+        "tokens": [
+          731,
+          543,
+          548,
+          11
+        ],
+        "line": " 49",
+        "stop": "eos",
+        "first_ms": 653.4707900136709,
+        "total_ms": 2616.414309013635
+      },
+      {
+        "id": "houston_2026_precalculus_12",
+        "input_tokens": 165,
+        "tokens": [
+          731,
+          540,
+          545,
+          864
+        ],
+        "line": " 16",
+        "stop": "newline",
+        "first_ms": 654.8685799352825,
+        "total_ms": 2621.024500927888
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_16",
+        "input_tokens": 168,
+        "tokens": [
+          731,
+          540,
+          541,
+          11
+        ],
+        "line": " 12",
+        "stop": "eos",
+        "first_ms": 654.666707967408,
+        "total_ms": 2620.1076930155978
+      },
+      {
+        "id": "houston_2026_calculus_29",
+        "input_tokens": 148,
+        "tokens": [
+          731,
+          540,
+          539,
+          11
+        ],
+        "line": " 10",
+        "stop": "eos",
+        "first_ms": 654.7378919785842,
+        "total_ms": 2616.6247070068493
+      },
+      {
+        "id": "bmmt_2026_team_06",
+        "input_tokens": 128,
+        "tokens": [
+          731,
+          544,
+          548,
+          864
+        ],
+        "line": " 59",
+        "stop": "newline",
+        "first_ms": 342.3476059688255,
+        "total_ms": 2299.43038104102
+      },
+      {
+        "id": "waterloo_2026_ctmc_team_02",
+        "input_tokens": 131,
+        "tokens": [
+          731,
+          541,
+          544,
+          864
+        ],
+        "line": " 25",
+        "stop": "newline",
+        "first_ms": 653.7613000255078,
+        "total_ms": 2614.5581679884344
+      },
+      {
+        "id": "alabama_2026_geometry_30",
+        "input_tokens": 157,
+        "tokens": [
+          731,
+          540,
+          542,
+          864
+        ],
+        "line": " 13",
+        "stop": "newline",
+        "first_ms": 655.7302040746436,
+        "total_ms": 2618.4453500900418
+      },
+      {
+        "id": "mat_national_2026_mu_bc_calculus_28",
+        "input_tokens": 158,
+        "tokens": [
+          731,
+          540,
+          547,
+          864
+        ],
+        "line": " 18",
+        "stop": "newline",
+        "first_ms": 656.4257030840963,
+        "total_ms": 2619.004179025069
+      },
+      {
+        "id": "houston_2026_precalculus_30",
+        "input_tokens": 146,
+        "tokens": [
+          731,
+          548,
+          11
+        ],
+        "line": " 9",
+        "stop": "eos",
+        "first_ms": 656.2705689575523,
+        "total_ms": 1963.5362529661506
+      },
+      {
+        "id": "houston_2026_precalculus_08",
+        "input_tokens": 140,
+        "tokens": [
+          731,
+          541,
+          544,
+          864
+        ],
+        "line": " 25",
+        "stop": "newline",
+        "first_ms": 652.9147149994969,
+        "total_ms": 2613.40608401224
+      },
+      {
+        "id": "bmmt_2026_team_01",
+        "input_tokens": 154,
+        "tokens": [
+          731,
+          542,
+          539,
+          541,
+          539,
+          864
+        ],
+        "line": " 3020",
+        "stop": "newline",
+        "first_ms": 654.1965359356254,
+        "total_ms": 3926.4434329234064
+      },
+      {
+        "id": "alabama_2026_algebra_31",
+        "input_tokens": 170,
+        "tokens": [
+          731,
+          541,
+          539,
+          11
+        ],
+        "line": " 20",
+        "stop": "eos",
+        "first_ms": 655.5980440462008,
+        "total_ms": 2621.406045043841
+      },
+      {
+        "id": "mat_national_2026_interschool_main_i_01",
+        "input_tokens": 196,
+        "tokens": [
+          731,
+          527,
+          108,
+          614,
+          540,
+          2610,
+          540,
+          543,
+          7841,
+          864
+        ],
+        "line": " $\\frac{1}{14}$",
+        "stop": "newline",
+        "first_ms": 661.1030730418861,
+        "total_ms": 6598.876834032126
+      },
+      {
+        "id": "waterloo_2026_hypatia_02a",
+        "input_tokens": 153,
+        "tokens": [
+          731,
+          548,
+          548,
+          548,
+          548,
+          548,
+          731,
+          536,
+          731,
+          540,
+          541,
+          542,
+          543,
+          544,
+          731,
+          552
+        ],
+        "line": " 99999 - 12345 =",
+        "stop": "limit",
+        "first_ms": 654.0622810134664,
+        "total_ms": 10475.776582956314
+      },
+      {
+        "id": "bmmt_2026_individual_19",
+        "input_tokens": 168,
+        "tokens": [
+          731,
+          536,
+          540,
+          864
+        ],
+        "line": " -1",
+        "stop": "newline",
+        "first_ms": 655.0222319783643,
+        "total_ms": 2621.397498063743
+      },
+      {
+        "id": "mat_national_2026_mu_relay_5_01",
+        "input_tokens": 141,
+        "tokens": [
+          731,
+          536,
+          544,
+          864
+        ],
+        "line": " -5",
+        "stop": "newline",
+        "first_ms": 653.1322280643508,
+        "total_ms": 2614.9034230038524
+      },
+      {
+        "id": "mat_national_2026_mu_area_volume_06",
+        "input_tokens": 150,
+        "tokens": [
+          731,
+          542,
+          545,
+          864
+        ],
+        "line": " 36",
+        "stop": "newline",
+        "first_ms": 654.1638140333816,
+        "total_ms": 2615.732877049595
+      },
+      {
+        "id": "bmmt_2026_individual_09",
+        "input_tokens": 121,
+        "tokens": [
+          731,
+          540,
+          541,
+          539,
+          864
+        ],
+        "line": " 120",
+        "stop": "newline",
+        "first_ms": 335.9535309718922,
+        "total_ms": 1683.2387470640242
+      },
+      {
+        "id": "alabama_2026_geometry_11",
+        "input_tokens": 179,
+        "tokens": [
+          731,
+          536,
+          540,
+          545,
+          864
+        ],
+        "line": " -16",
+        "stop": "newline",
+        "first_ms": 655.6863009463996,
+        "total_ms": 3280.007964000106
+      },
+      {
+        "id": "mat_national_2026_mu_area_volume_12",
+        "input_tokens": 162,
+        "tokens": [
+          731,
+          527,
+          540,
+          539,
+          539,
+          538,
+          212,
+          527,
+          864
+        ],
+        "line": " $100/\\pi$",
+        "stop": "newline",
+        "first_ms": 655.1133650355041,
+        "total_ms": 5892.567533068359
+      },
+      {
+        "id": "waterloo_2026_ctmc_relay_1_b",
+        "input_tokens": 130,
+        "tokens": [
+          731,
+          540,
+          544,
+          864
+        ],
+        "line": " 15",
+        "stop": "newline",
+        "first_ms": 652.5538599817082,
+        "total_ms": 2612.937435042113
+      },
+      {
+        "id": "houston_2026_calculus_26",
+        "input_tokens": 158,
+        "tokens": [
+          731,
+          544,
+          545,
+          864
+        ],
+        "line": " 56",
+        "stop": "newline",
+        "first_ms": 656.8849140312523,
+        "total_ms": 2620.952965109609
+      }
+    ]
+  ]
+}

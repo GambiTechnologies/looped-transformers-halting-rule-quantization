@@ -1,0 +1,54 @@
+{
+  "protocol_commit": "103ff24b2fe5cfa40be55fba4be66fef1d97b811",
+  "hardware_before": "NVIDIA GeForce RTX 3070, 8192 MiB, 7288 MiB, 43, 595.112.07",
+  "hardware_fields": [
+    "gpu",
+    "memory_total",
+    "memory_free",
+    "temperature_c",
+    "driver"
+  ],
+  "python": "3.12.14",
+  "start_utc": "2026-12-28T22:22:57+00:00",
+  "end_utc": "2026-12-28T22:31:46+00:00",
+  "wall_seconds_including_file_checks_and_loading": 529.0,
+  "local_gpu_count": 1,
+  "hard_timeout_s": 2966,
+  "model_processes_in_order": {
+    "ouro": {
+      "elapsed_s": 48.27,
+      "cpu_user_s": 44.62,
+      "cpu_system_s": 2.22
+    },
+    "qwen": {
+      "elapsed_s": 55.74,
+      "cpu_user_s": 18.37,
+      "cpu_system_s": 2.39
+    },
+    "granite": {
+      "elapsed_s": 126.05,
+      "cpu_user_s": 45.66,
+      "cpu_system_s": 4.35
+    },
+    "falcon": {
+      "elapsed_s": 298.91,
+      "cpu_user_s": 155.72,
+      "cpu_system_s": 98.43
+    }
+  },
+  "previous_attempt": "rejected/run.json",
+  "combined_wall_seconds": 1063.0,
+  "sha256": {
+    "data.py": "6696dea777108bc583f325f9daa2e8641a37225d4123e3f512b3257b3b0e5ffc",
+    "run.py": "e565ea5dc5b337cfac091626e8aeef5fc5822a70b1e0bf441787d5b7d43bef4b",
+    "residency.py": "2e6a558bb139dff79c2af16fdec5cbc0a4f5fd9f434ef75a82811d318d677d2f",
+    "residency_protocol.md": "3b29f121479a2da0cdf25bbed2e17d299bb4e824efbd3504b2de70453ae9fe30",
+    "data/residency.json": "c5acbe7571db201459d5844cfca361470a31ee1d48571ea20d86f3edfc5ba234",
+    "uv.lock": "c199f260d7a83afaf7269ff4fd836b69383de958ec1e41baf5309c89826216e5",
+    "results/residency/ouro.json": "e366d46a520244e950ef3f2670466ca3ec71369c5af9ad171f17d9aa47346fbd",
+    "results/residency/qwen.json": "089beee232b200d0e6ee9337e7bfc0b8281a9c574f1c745222b56b08cc0bd76e",
+    "results/residency/granite.json": "f0a7e10f7f515bf8a77f2a40a32ec080f472bac3ca7af3e7644b46fb56d20e00",
+    "results/residency/falcon.json": "732bf3439ccbc254a1ee6e5f1b01356b25d89a90541df353b5d5db918e51c786",
+    "results/residency/summary.json": "3bf053dd639dcd43a3645938464c496efc7fcfa96f1264655f4a3f2b70442fcb"
+  }
+}

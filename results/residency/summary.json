@@ -1,0 +1,139 @@
+{
+  "ouro": {
+    "process_mib": 3190,
+    "resident": 2902860800,
+    "peak": 2916957696,
+    "correct_ids": [
+      "alabama_2026_geometry_24",
+      "mat_national_2026_mu_area_volume_12",
+      "waterloo_2026_cayley_13",
+      "waterloo_2026_ctmc_team_01"
+    ],
+    "n": 37,
+    "accuracy": 0.10810810810810811,
+    "by_level": {
+      "1": 2,
+      "2": 2
+    },
+    "invalid": 0,
+    "first_ms": 128.5758120357059,
+    "first_ms_interval": [
+      127.93066853191704,
+      129.2957624536939
+    ],
+    "total_ms": 514.7919479641132,
+    "total_ms_interval": [
+      509.4949034973979,
+      524.2031310335733
+    ],
+    "generated_tokens": 150
+  },
+  "qwen": {
+    "process_mib": 3390,
+    "resident": 3122949632,
+    "peak": 3135700992,
+    "correct_ids": [
+      "waterloo_2026_ctmc_team_02"
+    ],
+    "n": 37,
+    "accuracy": 0.02702702702702703,
+    "by_level": {
+      "1": 1,
+      "2": 0
+    },
+    "invalid": 0,
+    "first_ms": 40.65212100977078,
+    "first_ms_interval": [
+      40.51910899579525,
+      41.006057523190975
+    ],
+    "total_ms": 161.78745799697936,
+    "total_ms_interval": [
+      160.33072548452765,
+      166.39572754502296
+    ],
+    "generated_tokens": 153,
+    "vs_ouro": {
+      "gained": 1,
+      "lost": 4,
+      "delta": -0.08108108108108109,
+      "interval": [
+        -0.1891891891891892,
+        0.02702702702702703
+      ]
+    }
+  },
+  "granite": {
+    "process_mib": 2826,
+    "resident": 2702805504,
+    "peak": 2721835008,
+    "correct_ids": [],
+    "n": 37,
+    "accuracy": 0.0,
+    "by_level": {
+      "1": 0,
+      "2": 0
+    },
+    "invalid": 10,
+    "first_ms": 105.04912945907563,
+    "first_ms_interval": [
+      104.04979501618072,
+      106.3603064394556
+    ],
+    "total_ms": 426.34201899636537,
+    "total_ms_interval": [
+      418.5995609732345,
+      520.1281295157969
+    ],
+    "generated_tokens": 175,
+    "vs_ouro": {
+      "gained": 0,
+      "lost": 4,
+      "delta": -0.10810810810810811,
+      "interval": [
+        -0.21621621621621623,
+        -0.02702702702702703
+      ]
+    }
+  },
+  "falcon": {
+    "process_mib": 4646,
+    "resident": 3143635456,
+    "peak": 5665891840,
+    "correct_ids": [
+      "alabama_2026_geometry_07",
+      "houston_2026_calculus_26",
+      "houston_2026_precalculus_33",
+      "waterloo_2026_cayley_13",
+      "waterloo_2026_ctmc_team_01",
+      "waterloo_2026_ctmc_team_02"
+    ],
+    "n": 37,
+    "accuracy": 0.16216216216216217,
+    "by_level": {
+      "1": 5,
+      "2": 1
+    },
+    "invalid": 6,
+    "first_ms": 660.2247009868734,
+    "first_ms_interval": [
+      659.3918270082213,
+      660.5859365663491
+    ],
+    "total_ms": 2641.4298259769566,
+    "total_ms_interval": [
+      2637.3256529914215,
+      2642.3992350464687
+    ],
+    "generated_tokens": 188,
+    "vs_ouro": {
+      "gained": 4,
+      "lost": 2,
+      "delta": 0.05405405405405406,
+      "interval": [
+        -0.08108108108108109,
+        0.1891891891891892
+      ]
+    }
+  }
+}
