@@ -106,6 +106,14 @@ The result shows that the calibration vectors alone suffice to reproduce this pa
 
 The [receipt](results/energy4/packing/run.json) reports 82 running seconds, two billed minutes and $0.083334 for the diagnostic. The three local GPU processes used 67.39 wall seconds combined. Total posted charges were $1.250010. The first setup failure still lacked a billing entry. Holding its full $2.916690 reservation leaves **$20.833300** of the original $25.
 
+## Frozen calibration preflight
+
+**The RTX 3070 reproduced the reference model using the frozen statistics. The reverse test on an A100 remains open.** The [frozen file](results/energy4/B3/rtx.bin) contains 96 distinct vectors for 168 projections. Several projections see the same input. Each vector matched its earlier fingerprint. Both the quantizer and the independent activation check read those same values. The resulting INT4 weights matched the original packed digest.
+
+On 12 debug prompts per precision, the [local preflight](results/energy4/B3/preflight.json) measured zero maximum error against each precision’s own reference. This checks implementation parity. It says nothing about the accuracy difference between BF16 and INT4. The separate packed-kernel check on real activations passed for all 168 projections, with maximum relative error 0.00723 against a 0.02 limit.
+
+Hugging Face rejected the [direct request](results/energy4/B3/rejected-request.json) and the [smaller request](results/energy4/B3/rejected-delta.json) with HTTP 413. The command strings totaled 1,469,250 and 949,874 characters respectively. For the smaller request we sent the differences from the earlier A100 calibration. A [local rehearsal](results/energy4/B3/transport.json) used the archived A100 values to restore the RTX file byte for byte and repeated the same [parity results](results/energy4/B3/rehearsal.json). Neither request created a job. The two budget checks reserved capacity for the same single run. Neither incurred a new compute charge. No A100 inference windows or answers were collected.
+
 ## Replay on CPU
 
 The first screen ran at revision `3d4ae0c`. The following check verifies the frozen files in local Git history and replays the original receipt through the current validator. It requires no GPU, network access or payment.
@@ -223,3 +231,47 @@ PY
 
 
 This CPU check verifies the saved observations, fingerprints and totals. Regenerating the logical codes requires the original GPU environment and cached public sources. With the [local prerequisites](README.md) in place, run `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false .venv/bin/python -B energy4_compare.py substitute` to print a fresh substitution record for comparison. The command does not submit a cloud job.
+
+### Check the local calibration records
+
+This verifies the archived values on CPU. It does not repeat GPU inference.
+
+```bash
+.venv/bin/python -B - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import json
+from energy4_inference import fingerprint
+from energy4_transfer import ROOT, VECTORS, inputs, verify_frozen
+
+def read(name):
+    return json.loads((ROOT / name).read_bytes())
+
+data = inputs()
+pre = read("preflight.json")
+rehearsal = read("transport.json")
+assert sha256(VECTORS.read_bytes()).hexdigest() == data["frozen"]["vectors_sha256"]
+capture = read("rehearsal.json")
+assert set(capture) == set(rehearsal["identical_to_preflight_fields"]) | {"device", "inputs", "basis"}
+for k in rehearsal["identical_to_preflight_fields"]:
+    assert capture[k] == pre[k], k
+for k in ("device", "inputs", "basis"):
+    assert capture[k] == rehearsal[k], k
+assert capture["basis"] == data["basis"]
+assert capture["inputs"] == fingerprint(data)
+for report in (pre, rehearsal, capture):
+    verify_frozen(report, data)
+    assert report["device"]["gpu"] == "NVIDIA GeForce RTX 3070"
+    assert report["observed"] == json.loads(Path("results/confirm/attempt-01/weights.json").read_text())
+for variant in ("bf16", "loop"):
+    checks = pre["parity-" + variant]
+    assert len({row["id"] for row in checks}) == len(checks) == 12
+    assert max(row["max_error"] for row in checks) == 0
+assert len(pre["oracle"]) == 168 and max(pre["oracle"].values()) < 0.02
+for name in ("rejected-request.json", "rejected-delta.json"):
+    request = read(name)
+    assert request["http_status"] == 413 and request["accepted"] is False
+assert rehearsal["archive_sha256"] == read("rejected-delta.json")["archive_sha256"]
+print("Local frozen calibration records verified")
+PY
+```
