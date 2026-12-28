@@ -1,0 +1,30 @@
+{
+  "complete": false,
+  "passed": false,
+  "provider_completed": true,
+  "received_events": 86,
+  "timed_windows": 80,
+  "first_failure": "Quartet start temperatures",
+  "limit_c": 4,
+  "rejected_groups": [
+    {
+      "first": 69,
+      "arm": "T",
+      "modes": [
+        "off2",
+        "off1",
+        "hz5",
+        "hz10"
+      ],
+      "temperatures_c": [
+        51,
+        55,
+        57,
+        57
+      ],
+      "spread_c": 6
+    }
+  ],
+  "accepted_energy_estimate": null,
+  "held_out_questions_used": 0
+}

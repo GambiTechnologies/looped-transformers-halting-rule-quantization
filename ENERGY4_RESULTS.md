@@ -1,6 +1,6 @@
 # A100 power and energy measurements
 
-**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [corrected language model job](#phase-b2-stopped-at-weight-verification) passed installation and stopped at the weight comparison before any timed requests. A [targeted diagnostic](#packing-diagnostic) reproduced the A100 packing result on the RTX 3070 by substituting the A100 calibration statistics. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
+**The large polling discrepancy seen on the RTX 3070 did not recur on this A100.** During matrix multiplication, rapid counter queries gave a 0.03% gap between counter energy and integrated power. The [corrected language model job](#phase-b2-stopped-at-weight-verification) passed installation and stopped at the weight comparison before any timed requests. A [targeted diagnostic](#packing-diagnostic) reproduced the A100 packing result on the RTX 3070 by substituting the A100 calibration statistics. The [reverse test](#frozen-rtx-calibration-on-the-a100) reproduced the RTX model exactly on the A100, but one group exceeded the temperature limit. The effect of INT4 on A100 inference energy remains unknown. The 480 reserved ARC questions remain unused.
 
 ## First assignment
 
@@ -100,19 +100,60 @@ For example, the first layer’s query projection had 2,047 differing calibratio
 2. As a control, we encoded and decoded the RTX statistics, then repacked locally. All codes, scales and offsets matched. For the substitution we reproduced the RTX baseline again and changed only the FP32 channel statistics to the A100 values.
 3. The [substitution](results/energy4/packing/substitution.json) reproduced the A100 aggregate record and every individual packed, scale and offset fingerprint. The [comparison](energy4_compare.py) regenerated the logical four-bit codes in 256-row chunks, packed them again and verified them against each packed layer before counting differences.
 
-The result shows that the calibration vectors alone suffice to reproduce this particular change. We did not isolate the upstream operation responsible. Both runs used PyTorch 2.11.0 with CUDA 12.8 and Transformers 4.54.1. GPU, driver and Python patch version varied. This was a single A100 assignment and the reverse substitution has not been tested. No inference timing, energy comparison, accuracy measurement or evaluation prompt was part of the diagnostic.
+The result shows that the calibration vectors alone suffice to reproduce this particular change. We did not isolate the upstream operation responsible. Both runs used PyTorch 2.11.0 with CUDA 12.8 and Transformers 4.54.1. GPU, driver and Python patch version varied. This was a single A100 assignment and the reverse substitution was still open at that point. No inference timing, energy comparison, accuracy measurement or evaluation prompt was part of the diagnostic.
 
-**Next test.** Freeze the original RTX calibration vectors, verify their fingerprints, and pack on the A100 using those vectors. Keep the historical digest and parity requirements. Test this direction before attempting inference validation.
+**Follow-up at this stage.** Freeze the original RTX calibration vectors, verify their fingerprints, and pack on the A100 using those vectors. Keep the historical digest and parity requirements. Test this direction before attempting inference validation.
 
 The [receipt](results/energy4/packing/run.json) reports 82 running seconds, two billed minutes and $0.083334 for the diagnostic. The three local GPU processes used 67.39 wall seconds combined. Total posted charges were $1.250010. The first setup failure still lacked a billing entry. Holding its full $2.916690 reservation leaves **$20.833300** of the original $25.
 
 ## Frozen calibration preflight
 
-**The RTX 3070 reproduced the reference model using the frozen statistics. The reverse test on an A100 remains open.** The [frozen file](results/energy4/B3/rtx.bin) contains 96 distinct vectors for 168 projections. Several projections see the same input. Each vector matched its earlier fingerprint. Both the quantizer and the independent activation check read those same values. The resulting INT4 weights matched the original packed digest.
+**The RTX 3070 reproduced the reference model using the frozen statistics. Neither initial submission reached an A100.** The [frozen file](results/energy4/B3/rtx.bin) contains 96 distinct vectors for 168 projections. Several projections see the same input. Each vector matched its earlier fingerprint. Both the quantizer and the independent activation check read those same values. The resulting INT4 weights matched the original packed digest.
 
 On 12 debug prompts per precision, the [local preflight](results/energy4/B3/preflight.json) measured zero maximum error against each precision’s own reference. This checks implementation parity. It says nothing about the accuracy difference between BF16 and INT4. The separate packed-kernel check on real activations passed for all 168 projections, with maximum relative error 0.00723 against a 0.02 limit.
 
 Hugging Face rejected the [direct request](results/energy4/B3/rejected-request.json) and the [smaller request](results/energy4/B3/rejected-delta.json) with HTTP 413. The command strings totaled 1,469,250 and 949,874 characters respectively. For the smaller request we sent the differences from the earlier A100 calibration. A [local rehearsal](results/energy4/B3/transport.json) used the archived A100 values to restore the RTX file byte for byte and repeated the same [parity results](results/energy4/B3/rehearsal.json). Neither request created a job. The two budget checks reserved capacity for the same single run. Neither incurred a new compute charge. No A100 inference windows or answers were collected.
+
+## Frozen RTX calibration on the A100
+
+**The same calibration produced the same packed model on both GPUs. The run failed measurement validation.** We found no basis here for a claim that quantization saves inference energy or rental cost.
+
+### What transferred
+
+The [private mount](energy4_protocol.md#private-calibration-mount) delivered the original RTX file to one NVIDIA A100-SXM4-80GB. The [local rehearsal](results/energy4/B3m/preflight.json) and [A100 setup](results/energy4/B3m/setup.json) matched the original INT4 weight digest and byte counts. This complements the [opposite substitution](#packing-diagnostic). With this checkpoint, the frozen statistics let the A100 reproduce the original RTX model. The cause of the original numerical differences during calibration remains unknown.
+
+Each precision reproduced its own reference on all 12 debug prompts, with zero maximum logit error. The A100 passed all 168 real-activation checks, with maximum relative error 0.00341 against a 0.02 limit. Both models stayed resident. Timed requests excluded installation, setup, calibration-file verification, conditioning and warmup. The full [raw log](results/energy4/B3m/a100.log.json.gz) includes all 86 events.
+
+### Why the measurement failed
+
+The job completed 80 windows with 30,624 timed requests. These were repetitions of 12 label-free prompts, each answered with a single choice. They add no independent evidence about accuracy. We grouped four runs of the same policy to compare monitoring modes. Starting temperatures in a group had to stay within 4 °C of each other. The [original replay](energy4_inference.py) stopped on window 71, when the spread first reached 6 °C. The [rejected group](results/energy4/B3m/decision.json) used the BF16 halting thresholds on the INT4 model.
+
+| Window | Power monitoring | Starting temperature |
+| ---: | --- | ---: |
+| 69 | Counter endpoints only, second control | 51 °C |
+| 70 | Counter endpoints only, first control | 55 °C |
+| 71 | 5 samples per second | 57 °C |
+| 72 | 10 samples per second | 57 °C |
+
+Nineteen of twenty groups met the temperature rule. The highest sampled temperature in the 80 windows was 58 °C. This was a comparability failure. As the board warmed, monitoring mode and temperature changed together. The previous policy ended at 45 °C. After 120 warmup requests taking 9.76 seconds, window 69 began at 51 °C and ended at 55 °C. The data do not identify why the temperature rose.
+
+### Measurement diagnostics only
+
+We kept every window and the original rejection. The [post-rejection checks](results/energy4/B3m/diagnostics.json) compare monitoring modes within each policy. The largest difference between integrated power and the energy counter was 1.09% across 40 monitored windows. The largest absolute throughput change against the two controls pooled together was 2.33%, inside the 3% threshold. These checks cannot rescue the rejected run.
+
+Pooling conceals variation. With INT4 at four loops, the second counter-only control was 5.42% slower in aggregate than the first. Window 23 ran at 7.46 requests/s, compared with 9.17 to 9.51 across the other 15 windows for that policy. The cause is unknown. Below, a positive number means more requests per second relative to the named control. The control numbers identify scheduled modes, independent of execution order.
+
+| Policy | Control 2 vs 1 | 5 Hz vs 1 | 5 Hz vs 2 | 10 Hz vs 1 | 10 Hz vs 2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BF16, four loops | −0.40% | −0.39% | +0.01% | −1.02% | −0.63% |
+| INT4, four loops | −5.42% | −0.62% | +5.07% | −0.42% | +5.28% |
+| BF16, native stopping | −0.94% | −0.68% | +0.26% | −0.76% | +0.18% |
+| INT4, transferred thresholds | +0.07% | +0.02% | −0.05% | −0.04% | −0.11% |
+| INT4, refitted thresholds | −0.03% | −0.18% | −0.15% | −1.49% | −1.46% |
+
+A future validation could test a longer, fixed warmup after every policy switch and check the repeatability of the two controls. Freeze that design before collecting new data. All 480 masked questions remain unused. No repeat, larger model or masked job was submitted.
+
+The [receipt](results/energy4/B3m/run.json) records 432 scheduling seconds, 3,208 running seconds and **$2.250018** for 54 billed minutes. The host verified the private file, mounted it read-only and confirmed bucket deletion. Total posted spending was $3.500028. Holding $2.916690 for the earlier unposted failure leaves **$18.583282** of the $25 cap.
 
 ## Replay on CPU
 
@@ -278,5 +319,128 @@ for name in ("rejected-request.json", "rejected-delta.json"):
     assert request["http_status"] == 413 and request["accepted"] is False
 assert rehearsal["archive_sha256"] == read("rejected-delta.json")["archive_sha256"]
 print("Local frozen calibration records verified")
+PY
+```
+
+### Reproduce the A100 rejection
+
+Run from revision `78e858c` with the B3m results added, or from the merged revision containing those same files. This checks the pinned archive and all packets on CPU. It requires the original rejection before computing the separate measurement diagnostics.
+
+```bash
+.venv/bin/python -B - <<'PY'
+import gzip
+from energy4_polling import decode
+from energy4_transfer import archive
+from energy4_inference import tasks, verify_setup, validate_stream, meter_mode
+from energy4_validation import evaluate
+from energy4_polling import _screen, _check
+from energy4_transfer import verify_frozen, inputs, replay
+from energy3_audit import cadence
+from energy_audit import measure, Invalid, idle, thermal
+from hashlib import sha256
+from pathlib import Path
+import json
+
+
+def diagnose(events):
+    # Establish the original rejection before inspecting any quality diagnostics.
+    try:
+        replay(events)
+    except Invalid as exc:
+        assert str(exc) == "Quartet start temperatures"
+    else:
+        raise AssertionError("Expected the archived rejection")
+    data = inputs()
+    verify_frozen(events[1], data)
+    traces = verify_setup(events[1], data)
+    assert events[1]["observed"] == events[1]["weights"]
+    screen = events[0]["screen"]
+    assert events[-1]["identity_end"] == screen["identity"]
+    assert events[-1]["cpu_end"]["usage"] > screen["cpu"]["after_us"]
+    baseline = _screen(screen)
+    prev = screen["windows"][-1]["end"]
+    assert [e["task"] for e in events[2:-1]] == tasks()
+    windows, idle_w = [], []
+    for event in events[2:-1]:
+        prev = _check(event, screen, baseline, prev)
+        task, raw = event["task"], event["raw"]
+        mode = meter_mode(task["mode"])
+        info = measure(raw, baseline, mode != "off")
+        cadence(raw, mode)
+        if task["arm"].startswith("idle"):
+            idle(raw, info)
+            idle_w.append(info["w"])
+        elif task["arm"] == "soak":
+            thermal(raw)
+        else:
+            validate_stream(event, traces, data["policies"], sorted(data["debug"]))
+            windows.append(dict(**task, **info, count=event["count"]))
+            windows[-1].setdefault("integral", None)
+    assert len(windows) == 80
+    groups = []
+    for i in range(0, 80, 4):
+        group = windows[i : i + 4]
+        temps = [w["temperature"] for w in group]
+        groups.append(
+            dict(
+                first=i + 1,
+                arm=group[0]["arm"],
+                modes=[w["mode"] for w in group],
+                temperatures_c=temps,
+                spread_c=max(temps) - min(temps),
+            )
+        )
+    quality = evaluate(windows)
+    throughput = {}
+    for arm, values in quality["arms"].items():
+        modes = values["modes"]
+        throughput[arm] = {
+            m: modes[m]["throughput"] / modes["off"]["throughput"] - 1 for m in ("hz5", "hz10")
+        }
+    fixed_int4 = {
+        str(i): w["count"] / w["seconds"] for i, w in enumerate(windows, 1) if w["arm"] == "B"
+    }
+    return dict(
+        fixed_int4_requests_per_s=fixed_int4,
+        scope="Post-rejection measurement diagnostics only",
+        groups=groups,
+        requests=sum(w["count"] for w in windows),
+        peak_c=max(w["peak_c"] for w in windows),
+        min_seconds=min(w["seconds"] for w in windows),
+        idle_w=idle_w,
+        max_gap=max(w["gap"] for w in windows if "gap" in w),
+        quality_failures=quality["failures"],
+        throughput_vs_pooled=throughput,
+        sensitivity=quality["sensitivity"],
+    )
+
+
+folder = Path("results/energy4/B3m")
+
+
+def load(name):
+    return json.loads((folder / name).read_bytes())
+
+
+run = load("run.json")
+for name, digest in run["sha256"].items():
+    assert sha256(Path(name).read_bytes()).hexdigest() == digest, name
+assert sha256(archive()).hexdigest() == run["archive_sha256"]
+lines = json.loads(gzip.decompress((folder / "a100.log.json.gz").read_bytes()))
+events = decode(lines, count=86)
+assert events[1] == load("setup.json")
+diagnostics = diagnose(events)
+assert diagnostics == load("diagnostics.json")
+decision = load("decision.json")
+assert not decision["passed"] and decision["accepted_energy_estimate"] is None
+failed = [g for g in diagnostics["groups"] if g["spread_c"] > 4]
+assert failed == decision["rejected_groups"] and len(failed) == 1
+assert failed[0]["first"] == 69 and failed[0]["temperatures_c"] == [51, 55, 57, 57]
+assert diagnostics["requests"] == 30624
+assert run["storage"]["sha256"] == events[1]["frozen"]["vectors_sha256"]
+assert run["volume"]["readOnly"] and run["cleanup"]["absent_from_listing"]
+assert run["billing"]["totalCostMicroUsd"] == 2250018
+assert run["ledger"]["remaining_after_hold_micro_usd"] == 18583282
+print("A100 packing verified. Temperature rejection reproduced.")
 PY
 ```

@@ -237,3 +237,5 @@ Pinned code + fingerprints → loader → weight audit and activation checks
                                   ↓
                          local replay and billing check
 ```
+
+The [A100 deployment](ENERGY4_RESULTS.md#frozen-rtx-calibration-on-the-a100) matched the original packed weights, passed all 168 activation checks and completed 80 timed windows. The host verified the temporary bucket was gone. The [CPU replay](ENERGY4_RESULTS.md#reproduce-the-a100-rejection) rejected a group with a 6 °C spread in starting temperatures against the preset 4 °C limit. The cloud job can finish successfully while the experiment fails validation. The [decision](results/energy4/B3m/decision.json) records that failure separately from the [provider receipt](results/energy4/B3m/run.json). The [diagnostics](results/energy4/B3m/diagnostics.json) retain all 20 groups and compare monitoring modes only. The 480 held-out questions remain sealed.
