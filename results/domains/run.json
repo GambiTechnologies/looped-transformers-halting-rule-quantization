@@ -1,0 +1,51 @@
+{
+  "protocol_commit": "5ddc8adaa917a35e3b8c63c876fc6331ed02b6a8",
+  "admission_commit": "5528a28f95363d6133eda91e3d9a00ff55d2df30",
+  "python": "3.12.14",
+  "gpu_at_start_fields": [
+    "gpu",
+    "free_memory",
+    "temperature_c",
+    "driver"
+  ],
+  "gpu_at_start": {
+    "interrupted": "NVIDIA GeForce RTX 3070, 7247 MiB, 47, 595.112.07",
+    "dev": "NVIDIA GeForce RTX 3070, 7295 MiB, 51, 595.112.07",
+    "test": "NVIDIA GeForce RTX 3070, 7297 MiB, 45, 595.112.07"
+  },
+  "local_gpu_count": 1,
+  "successful_phase_wall_s": 6598.011386199971,
+  "combined_wall_upper_s": 7498.011386199971,
+  "additional_service_limits_s": {
+    "dev": 2690,
+    "test": 7200
+  },
+  "sha256": {
+    "results/domains/admission.json": "0d39f3a44d70ab96c4f436e79d88cbba5246b5c708bee06f5420a93e3335514a",
+    "results/domains/dev/falcon.json": "af262dc338b129fd32d298ee98670632499058392b3de89b19db406e701ba95b",
+    "results/domains/dev/granite.json": "d2141da9b41704269ebeeab62f1d22120ee47cfc3f48e4d4a164d7b4866c795d",
+    "results/domains/dev/ouro1.json": "ea0f6b2736876e9a97389fd0cf17967b5deb719de1141cf24b97e335f9a9cb5b",
+    "results/domains/dev/ouro2.json": "f2660034663311960212bc3af83c9c37003e0e36772818c27e96c3c96d0b3658",
+    "results/domains/dev/ouro3.json": "7beaf391b9e5ea9a892bfed4ac99b949e79886eb33bd576a8654857287794940",
+    "results/domains/dev/ouro4.json": "dc0a2a15c2063b0f71b76e1e3d7b82848326551114006a482d0da7fb9af7bb7d",
+    "results/domains/dev/qwen.json": "bf9990caccae1954fcc336fefc5f757f0c754e44b60a166fe5345d39a43a61aa",
+    "results/domains/dev/status.json": "41569a47a2a8b0aec654e74b24af67041df488b445329541edc7a88dca99a2ff",
+    "results/domains/dev/wall.json": "4ae0a01b158ecb9d5baeffdc30da5f2ae262052b7eb00108f7235cf5a6054b72",
+    "results/domains/interrupted/interruption.json": "43803dc62eb5c6869187c249453858c60d1f778f7cc733a2f5b2961e97e43b2e",
+    "results/domains/interrupted/ouro1.json": "146cc12245e692d16962d87a45f2a4f0db5287fb0bf8586eabe93329a6107d5e",
+    "results/domains/interrupted/ouro2.json": "02b0eb75d673bc87c11691e78fc46b92d082beefd3c1559da19689e8d56b76fd",
+    "results/domains/interrupted/ouro3.json": "accafadc44b3947f3f66129ac21e89adee794be74e7b802335f48dcb47c175ff",
+    "results/domains/interrupted/ouro4.json": "b630d59d90f0a5b98cbe17ae8eec58b2070f9dd9db17e1b554aa64ed89434d63",
+    "results/domains/interrupted/qwen.json": "07347ffec2b3755d4c3730fa638568a04909891e8e224bf6918301452ff1517d",
+    "results/domains/test/falcon.json": "fa7a021816cef1a49da05e76fd3d3373beeffffe9a88f87539460224c648af06",
+    "results/domains/test/granite.json": "db903bd68cd30781293187dfb932dbaa7c08b447db1f762b5d184b1df6b45ad2",
+    "results/domains/test/ouro1.json": "e6f748a226ac27940c852dd2a92fd79846724aeb27dc12a9a5de105ad24b532a",
+    "results/domains/test/ouro2.json": "53fcb511c45015e942c9a23ba9eff83493ff5957829da476c22890f32a468199",
+    "results/domains/test/ouro3.json": "6de408a76a9f163ac1318153be8c2c614cc4df2afbd8a64a0de47311695e591d",
+    "results/domains/test/ouro4.json": "f0296d0250c3d10497fec80e5c468c0bba7f37f0f8d118a9f206c0231b0a4561",
+    "results/domains/test/qwen.json": "898f226ef62fbcf3ace918dad93221a25d79694a5a92ed0cf06cebd40c7825e8",
+    "results/domains/test/status.json": "153d8d0b5649f657179a8bea80d1e3b2a004dcab6f928eef6944761c25e0ac33",
+    "results/domains/test/wall.json": "41d61e3142ef193e18ac4d534e831e99c705353de5701b439f535f14552424ec",
+    "results/domains/test_summary.json": "68d7ef9e3c44a4fb6f54e375e8a054e233af1d65963703d96eeced6bb7d33f9e"
+  }
+}
