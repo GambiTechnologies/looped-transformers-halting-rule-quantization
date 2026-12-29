@@ -1,0 +1,50 @@
+{
+  "math": {
+    "year": 2026,
+    "repo": "udgamlabs/udgam-probes",
+    "revision": "4f7481666222259583751ac35f461397ea6a642e",
+    "url": "https://huggingface.co/datasets/udgamlabs/udgam-probes/resolve/4f7481666222259583751ac35f461397ea6a642e/data/test.parquet",
+    "sha256": "66d0fcc709a391cb31fe1e343be02b4ec890330614050ab98f958f1c922735b5",
+    "rows": 2000
+  },
+  "logic": {
+    "year": 2026,
+    "repo": "brianrabern/LogicSkills",
+    "revision": "31b175699127b766e64eb0c550893396404f665b",
+    "url": "https://raw.githubusercontent.com/brianrabern/LogicSkills/31b175699127b766e64eb0c550893396404f665b/logicskills/data/validity.jsonl",
+    "sha256": "ea1e44be1aba5356ceb3f4d352c1b6f62ba77bed8ce31b6d358b365a8dff8a54",
+    "rows": 600
+  },
+  "reading": {
+    "year": 2019,
+    "repo": "google/boolq",
+    "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+    "url": "https://huggingface.co/datasets/google/boolq/resolve/35b264d03638db9f4ce671b711558bf7ff0f80d5/data/validation-00000-of-00001.parquet",
+    "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+    "rows": 3270
+  },
+  "commonsense": {
+    "year": 2019,
+    "repo": "Rowan/hellaswag",
+    "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "url": "https://huggingface.co/datasets/Rowan/hellaswag/resolve/218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet",
+    "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+    "rows": 10042
+  },
+  "code": {
+    "year": 2024,
+    "repo": "cruxeval-org/cruxeval",
+    "revision": "b96af0450242eb4da433032b90998f25588a5d0f",
+    "url": "https://huggingface.co/datasets/cruxeval-org/cruxeval/resolve/b96af0450242eb4da433032b90998f25588a5d0f/test.jsonl",
+    "sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+    "rows": 800
+  },
+  "text": {
+    "year": 2026,
+    "repo": "udgamlabs/fresh-text-2026-10",
+    "revision": "0d43169b7a0fa379d04c5d2dbe86a76436241413",
+    "url": "https://huggingface.co/datasets/udgamlabs/fresh-text-2026-10/resolve/0d43169b7a0fa379d04c5d2dbe86a76436241413/data/test.parquet",
+    "sha256": "451998af3166055c22ff160d120452b931a88bb9e06cf44d5b96e23834a4c1a5",
+    "rows": 1670
+  }
+}
