@@ -1,0 +1,46 @@
+[
+  {
+    "variant": "bf16",
+    "depth": 2,
+    "calls": 48,
+    "thresholds": [
+      2.0,
+      0.0003376007080078125,
+      2.0
+    ],
+    "error": 0.0
+  },
+  {
+    "variant": "bf16",
+    "depth": 3,
+    "calls": 72,
+    "thresholds": [
+      2.0,
+      2.0,
+      0.16015625
+    ],
+    "error": 0.0
+  },
+  {
+    "variant": "loop",
+    "depth": 2,
+    "calls": 48,
+    "thresholds": [
+      2.0,
+      3.3527612686157227e-06,
+      2.0
+    ],
+    "error": 0.0
+  },
+  {
+    "variant": "loop",
+    "depth": 3,
+    "calls": 72,
+    "thresholds": [
+      2.0,
+      2.0,
+      0.27734375
+    ],
+    "error": 0.0
+  }
+]

@@ -109,6 +109,34 @@ For example, validation item `Mercury_7014123` has key D. The audit flagged “B
 
 The [successor results](ARC2_RESULTS.md) cover 3,000 held-out ARC questions. At four loops BF16 scored 90.17% and INT4 scored 86.87%. With the BF16 cutoffs, INT4 scored 81.70% at 82.48 ms. The distinct INT4 refit scored 81.77% at 82.18 ms. Both met the relative timing criterion. These numbers describe one checkpoint and the batch-one RTX 3070 setup.
 
+## Testing frozen ARC thresholds on SciQ
+
+The [SciQ protocol](transfer_protocol.md) asks whether rounding weights changes which questions get a third pass. It reuses the ARC checkpoint, code, calibration windows and two **already fitted** cutoff pairs. No SciQ score selects a policy. The original numerics and receipts stay unchanged.
+
+```text
+SciQ Parquet + ARC exclusions -> transfer_data.py -> source checks and panel IDs
+                                               |-> private prompts       |-> local keys
+ARC design + pinned weights ---------------------------|                        |
+                                                       v                        |
+                              transfer_study.py budgets and verifies stages     |
+                                                       |                        |
+                              transfer_measure.py runs debug, diagnostic, test  |
+                                                       |                        |
+                                     results/transfer/ frozen measurements       |
+                                                       v                        v
+ARC receipts -> offline allocation audit        transfer_report.py joins verified data
+                               |                       |
+                               +-> transfer_stats.py <-+
+                                             |
+                                    summaries and intervals
+```
+
+For example, if the first of four answers is correct, moving the contents left by one puts it fourth. Shifting the labels left by two displays C, D, A, B. Choosing B is now correct even though it appears last. Each validation question produces 16 presentations but contributes just one independent observation. Scoring the answer text with no labels provides a separate check on the evaluation format.
+
+GPU work uses the same single-device, cache-free inference path. The second INT4 variant uses plain rounding with the original packed kernel. Comparing it with the recurrence-aware recipe tests sensitivity to the clipping rule. The controller times four INT4 policies on new test prompts. Traces supply the other depth readings. Offline checks reject altered inputs, missing measurements, invalid scores and disagreements between live requests and stored depth decisions. An interrupted run retains its partial files and charge. These are one-time research runs without a deployed service or continuous monitoring.
+
+On the [900-question test](TRANSFER_RESULTS.md), BF16 stopped at two loops 376 times and INT4 stopped there 16 times at the same cutoffs. The transferred policy and fixed three-loop baseline produced identical choices. The ARC refit improved the score from 770 to 774. Plain rounding was limited to the separate 300-question diagnostic, where it showed a smaller change in early exits. The evidence covers this one checkpoint and these answer formats.
+
 ## GPU energy measurement
 
 The [energy protocol](energy_protocol.md) reuses the ARC successor's checkpoint, packed weights and synchronized four-loop requests. The question is how much energy the GPU reports while processing a fixed workload. The two variants share a device with desktop applications. This setup cannot identify whole-machine or per-process energy, or the minimum memory for a standalone deployment.

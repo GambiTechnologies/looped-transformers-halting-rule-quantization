@@ -1,0 +1,158 @@
+[
+  {
+    "id": "train-8225",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      340,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "train-8347",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      330,
+      0
+    ]
+  },
+  {
+    "id": "train-10750",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      340,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "train-1620",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      340,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "train-1272",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      330,
+      0
+    ]
+  },
+  {
+    "id": "train-3998",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      422,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "train-563",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      330,
+      30,
+      34768
+    ]
+  },
+  {
+    "id": "train-2864",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      330,
+      0
+    ]
+  },
+  {
+    "id": "train-3538",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 3
+    },
+    "greedy": [
+      422,
+      198,
+      198
+    ]
+  },
+  {
+    "id": "train-3992",
+    "max_error": 0.0,
+    "checked": {
+      "fixed_1": 1,
+      "fixed_2": 1,
+      "fixed_3": 1,
+      "native_4": 1,
+      "fixed_4": 2
+    },
+    "greedy": [
+      422,
+      0
+    ]
+  }
+]

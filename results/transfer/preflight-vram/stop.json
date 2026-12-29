@@ -1,0 +1,16 @@
+{
+  "stage": "debug",
+  "reason": "Insufficient free VRAM",
+  "minimum_free_bytes": 5368709120,
+  "available_mib_observed_immediately_after_exit": 2134,
+  "other_gpu_process_mib": 5152,
+  "service_start_utc": "2026-12-29T15:40:50Z",
+  "service_wall_s": 12.653687,
+  "service_cpu_s": 11.075926,
+  "charged_wall_s": 13,
+  "charged_cpu_s": 12,
+  "charge_source": "30-second guard in transfer_study.py",
+  "weights_loaded": false,
+  "predictions": 0,
+  "action": "Leave other workload untouched. Preserve attempt. Recheck free VRAM before a manual launch."
+}

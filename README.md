@@ -8,6 +8,10 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
+**The change in stopping decisions repeated on a second dataset.** On [900 SciQ questions](TRANSFER_RESULTS.md), the original model stopped at two loops 376 times. With the same cutoffs, the four-bit model did so just 16 times. Always running three loops gave exactly the same 900 answer choices as the transferred rule. The cutoffs recalibrated on ARC gained four correct answers on SciQ at similar latency. We kept both rules frozen.
+
+**The rounding method mattered.** On [300 separate questions](TRANSFER_RESULTS.md#does-the-model-choose-a-letter-or-a-position), we moved the answer letters and texts independently. At loop two our main four-bit recipe picked B 51.5% of the time. Plain rounding picked B 25.9% of the time. The [replication protocol](transfer_protocol.md) explains how we also tested answer texts without letters.
+
 **What do extra loops buy at 16 bits?** In a [six-domain follow-up](DOMAINS_RESULTS.md), four loops improved accuracy over one loop by 8.1 to 19.7 percentage points on four held-out tasks. Text prediction improved too. Ouro occupied 3,182 MiB of GPU memory after warmup at one loop and 3,184 MiB at four. Median requests took 3.3 to 3.8 times as long. Three loops captured most of the accuracy gain. The [protocol](domains_protocol.md) explains why the sixth task, deduction, stayed in development.
 
 **Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [The hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) covers memory and time. We [traced a large energy discrepancy to frequent counter queries](ENERGY3_RESULTS.md). Two throughput checks still failed, so electricity savings remain unknown.
@@ -165,6 +169,31 @@ The [successor protocol](arc2_protocol.md) was frozen at `638edcd`. With the pin
 ```
 
 The collection command was `systemd-run --user --scope --quiet .venv/bin/python -u arc2_budget.py fit`. Each stage is single-use. After validation qualified and the verifier produced a receipt, we used the same command with `test` to collect held-out requests. Keep the original feasibility artifacts and all completed successor stages in place.
+
+### SciQ replication
+
+Start with the model, calibration data and six ARC files above. Use a private local directory for `WORK`. The [SciQ data card](https://huggingface.co/datasets/allenai/sciq/blob/2c94ad3e1aafab77146f384e23536f97a4849815/README.md) credits Welbl, Liu and Gardner. The source uses [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). The [protocol](transfer_protocol.md) describes the transformations for this noncommercial study.
+
+```bash
+set -eu
+mkdir -p "$WORK/raw"
+for split in train validation test; do
+  curl -fsSL --retry 3 "https://huggingface.co/datasets/allenai/sciq/resolve/2c94ad3e1aafab77146f384e23536f97a4849815/data/$split-00000-of-00001.parquet" -o "$WORK/raw/$split.parquet"
+done
+.venv/bin/python -B transfer_study.py prepare "$WORK"
+.venv/bin/python -B transfer_report.py offline "$WORK"
+```
+
+To replay completed measurements on CPU, use `.venv/bin/python -B transfer_report.py STAGE "$WORK"` for each completed stage, in order from `debug` to `diagnostic` to `test`. The offline analysis also needs the earlier ARC exports. [The architecture guide](ARCHITECTURE.md#testing-frozen-arc-thresholds-on-sciq) traces the source and key separation.
+
+Fresh GPU collection requires an isolated copy of the protocol revision without the new stage directories, separate compute authorization and one Linux user service per stage. Run the following command for a single stage, starting with `STAGE=debug`. Verify that stage with the CPU replay command before launching the next one. An incomplete stage blocks progression.
+
+```bash
+systemd-run --user --wait --working-directory="$PWD" --unit="sciq-$STAGE" \
+  -p RuntimeMaxSec=9000 --setenv=OMP_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 \
+  --setenv=MKL_NUM_THREADS=1 --setenv=HF_HUB_OFFLINE=1 \
+  "$PWD/.venv/bin/python" -Bu transfer_study.py "$STAGE" "$WORK"
+```
 
 ### Energy and hardware costs
 

@@ -1,0 +1,12 @@
+{
+  "repo": "allenai/sciq",
+  "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+  "license": "CC-BY-NC-3.0",
+  "attribution": "SciQ, Johannes Welbl, Nelson F. Liu and Matt Gardner (2017)",
+  "rows": {"train": 11679, "validation": 1000, "test": 1000},
+  "sha256": {
+    "train": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+    "validation": "455dd9f1d725cd3ecbce369799a2fbbdbbfecf51ab84a86d56ba3370dc847b8a",
+    "test": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667"
+  }
+}
