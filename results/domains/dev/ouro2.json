@@ -1,0 +1,5243 @@
+{
+  "arm": "ouro2",
+  "model": "ouro",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "load_s": 1.510154883028008,
+  "parameters": 1434652673,
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "4.54.1",
+  "deterministic": true,
+  "cublas": ":4096:8",
+  "checks": [
+    {
+      "positions": 1,
+      "calls": 48,
+      "max_error": 0.0
+    },
+    {
+      "positions": 4,
+      "calls": 48,
+      "max_error": 0.0
+    }
+  ],
+  "inputs": {
+    "data/residency.json": "c5acbe7571db201459d5844cfca361470a31ee1d48571ea20d86f3edfc5ba234",
+    "data/six_sources.json": "ffcc14cb3c22e966a98652fef07e49ed72efb1223a2c66777a38a366ba6f7503",
+    "data/six_panel.json": "07f59ec3e8662e133bacd2c423553557b24e0de0c6b8406cf563a0f0b916b9fd",
+    "uv.lock": "c199f260d7a83afaf7269ff4fd836b69383de958ec1e41baf5309c89826216e5",
+    "residency.py": "2e6a558bb139dff79c2af16fdec5cbc0a4f5fd9f434ef75a82811d318d677d2f",
+    "data.py": "6696dea777108bc583f325f9daa2e8641a37225d4123e3f512b3257b3b0e5ffc",
+    "run.py": "e565ea5dc5b337cfac091626e8aeef5fc5822a70b1e0bf441787d5b7d43bef4b",
+    "domains.py": "2e9bf6de4a6e4af5b1fc461aa152110c4feb3b54af37c6332fe15b6c5f6151c7",
+    "domain_measure.py": "8315af3a98bb935ef4e2725acb95ce8c9109e126ef4c19921ae5241c05f4f34f",
+    "domain_report.py": "e49aaf09d52ece624cb05f87a0ea16da8ffff011c41be821808c9af0bbe15c66",
+    "domain_study.py": "c296a969670d9ebfdece9b2d82b2b447b2c0c07c842f7a179bc035632e4e7e0d",
+    "domains_protocol.md": "2f31fba0075a2ccdc79c532c87dfb349a8cb718eb8bedb29708016952d483341"
+  },
+  "resident": 2902860800,
+  "reserved": 3105882112,
+  "states": [
+    {
+      "temp_c": 57,
+      "clock_mhz": 1650,
+      "free_mib": 4106,
+      "process_mib": 3182
+    },
+    {
+      "temp_c": 60,
+      "clock_mhz": 1650,
+      "free_mib": 4100,
+      "process_mib": 3188
+    },
+    {
+      "temp_c": 61,
+      "clock_mhz": 1650,
+      "free_mib": 4058,
+      "process_mib": 3230
+    },
+    {
+      "temp_c": 60,
+      "clock_mhz": 1650,
+      "free_mib": 4058,
+      "process_mib": 3230
+    },
+    {
+      "temp_c": 62,
+      "clock_mhz": 1650,
+      "free_mib": 4052,
+      "process_mib": 3236
+    },
+    {
+      "temp_c": 63,
+      "clock_mhz": 1650,
+      "free_mib": 3932,
+      "process_mib": 3356
+    },
+    {
+      "temp_c": 62,
+      "clock_mhz": 1650,
+      "free_mib": 3932,
+      "process_mib": 3356
+    }
+  ],
+  "tasks": {
+    "code": {
+      "passes": [
+        [
+          {
+            "id": 58,
+            "ms": 946.3084830204025,
+            "outcome": "1dd9b5458be905942f16814dcc74a3f3c20293469f2f999a0f4f70d0655f699c",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1096,
+            "stop": "limit",
+            "output": [
+              18744,
+              33,
+              28,
+              216,
+              32,
+              28,
+              216,
+              32,
+              28,
+              216,
+              33,
+              28,
+              216,
+              33,
+              28,
+              216
+            ]
+          },
+          {
+            "id": 711,
+            "ms": 934.2818369623274,
+            "outcome": "2f49ca213b6b87fce67d6e57b77fad1c59a1a25b6d41a9f2ea8e247af8a54e18",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 760,
+            "stop": "limit",
+            "output": [
+              637,
+              48773,
+              76,
+              100,
+              76,
+              100,
+              76,
+              100,
+              432,
+              954,
+              76,
+              100,
+              76,
+              100,
+              76,
+              100
+            ]
+          },
+          {
+            "id": 628,
+            "ms": 767.841150984168,
+            "outcome": "111586dc893993b093f371b6ee96cd3ed7a614041a4a2bc224917ce8b16fb900",
+            "tokens": 13,
+            "calls": 13,
+            "positions": 598,
+            "stop": "newline",
+            "output": [
+              933,
+              36,
+              28,
+              216,
+              35,
+              28,
+              216,
+              38,
+              28,
+              216,
+              33,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 794,
+            "ms": 814.0975569840521,
+            "outcome": "9363c63014e4690050b2ecbe6e85861e3525b629cadf2a9a8f2e987d22a8141d",
+            "tokens": 14,
+            "calls": 14,
+            "positions": 889,
+            "stop": "newline",
+            "output": [
+              476,
+              94,
+              507,
+              272,
+              79,
+              83,
+              954,
+              79,
+              97,
+              30857,
+              36,
+              34,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 624,
+            "ms": 404.7064749756828,
+            "outcome": "53357a7041fd69ec7a3861544ff26e294e3a9f77da260e7d98c5ffb83650544b",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 616,
+            "stop": "newline",
+            "output": [
+              637,
+              764,
+              300,
+              94,
+              6506,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 142,
+            "ms": 409.8163890885189,
+            "outcome": "1fa29c7bf18cb448df4eb06f42090a10e1c96e4cdc216414feec45ca4c0226ec",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 266,
+            "stop": "newline",
+            "output": [
+              637,
+              105,
+              91,
+              3492,
+              32711,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 626,
+            "ms": 349.4741499889642,
+            "outcome": "74493e33a6926292978af6ffabe90543a3df1920f45091d4da2d48b88de76f3c",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 405,
+            "stop": "newline",
+            "output": [
+              637,
+              82,
+              369,
+              369,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 6,
+            "ms": 921.5049570193514,
+            "outcome": "5e6132ad7b5fa5751c880338f6f0521e8ccab65851e8113655ad0275953dcfb1",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1544,
+            "stop": "limit",
+            "output": [
+              47191,
+              36,
+              923,
+              216,
+              37,
+              34,
+              643,
+              5841,
+              33,
+              33,
+              923,
+              216,
+              37,
+              34,
+              643,
+              5841
+            ]
+          },
+          {
+            "id": 217,
+            "ms": 349.4152190396562,
+            "outcome": "9e4b8f54aa2e6a32107ca82cce3a850c9ee6df929d9b9416a08065d7a46e38d8",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 369,
+            "stop": "newline",
+            "output": [
+              476,
+              3143,
+              670,
+              39799,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 491,
+            "ms": 936.2800279632211,
+            "outcome": "c2fd14ac3f187e9f579f7719291ba2ac3e08ba199177d314267982e2271761c3",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1016,
+            "stop": "limit",
+            "output": [
+              933,
+              36,
+              28,
+              216,
+              40,
+              28,
+              216,
+              40,
+              28,
+              216,
+              37,
+              28,
+              216,
+              36,
+              28,
+              216
+            ]
+          },
+          {
+            "id": 526,
+            "ms": 353.8825230207294,
+            "outcome": "9fa295de2982538beebd7d71b5e2c7384027a03585b1279fffc7e175689e9124",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 477,
+            "stop": "newline",
+            "output": [
+              637,
+              1846,
+              103,
+              370,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 430,
+            "ms": 944.7028569411486,
+            "outcome": "7db10cdee00a74ead71918517e66e3da9b206ece813bc458fc5b1fa6aad75567",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1144,
+            "stop": "limit",
+            "output": [
+              933,
+              37,
+              28,
+              216,
+              33,
+              28,
+              216,
+              35,
+              28,
+              216,
+              39,
+              28,
+              216,
+              40,
+              28,
+              23871
+            ]
+          },
+          {
+            "id": 255,
+            "ms": 352.53974609076977,
+            "outcome": "632152f75904396f07f11d4bc11fe424d5f13289175fc88f94273b4ca6701759",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 423,
+            "stop": "newline",
+            "output": [
+              637,
+              4607,
+              347,
+              103,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 750,
+            "ms": 294.0830240258947,
+            "outcome": "508e735e82267ac9895e2640cf205b551f84c059f281ece336cccb90c3343d5a",
+            "tokens": 5,
+            "calls": 5,
+            "positions": 355,
+            "stop": "newline",
+            "output": [
+              637,
+              27716,
+              84,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 231,
+            "ms": 175.6056830054149,
+            "outcome": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "tokens": 3,
+            "calls": 3,
+            "positions": 312,
+            "stop": "newline",
+            "output": [
+              216,
+              34,
+              198
+            ]
+          },
+          {
+            "id": 12,
+            "ms": 528.0017770128325,
+            "outcome": "78a9f30c8e3f5ca188ab3b649898e900e06597cfe4a7d9827bc0e73a10bb652f",
+            "tokens": 9,
+            "calls": 9,
+            "positions": 693,
+            "stop": "newline",
+            "output": [
+              637,
+              17,
+              923,
+              637,
+              6310,
+              216,
+              33,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 397,
+            "ms": 943.8407520065084,
+            "outcome": "8d0a98cc6779dc919dbc5b2e7d939d3f756abea78f72b3b8f38fb05768e877e3",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 760,
+            "stop": "limit",
+            "output": [
+              7353,
+              104,
+              1539,
+              216,
+              32,
+              28,
+              637,
+              101,
+              1539,
+              216,
+              32,
+              28,
+              637,
+              103,
+              1539,
+              216
+            ]
+          },
+          {
+            "id": 459,
+            "ms": 935.8114890055731,
+            "outcome": "514df93d09315348a5dd2b6879f33e1ccc3c2f20f40b1da31a4a3d4a380c3e8e",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1176,
+            "stop": "limit",
+            "output": [
+              7353,
+              82,
+              1539,
+              637,
+              82,
+              923,
+              637,
+              102,
+              106,
+              90,
+              21445,
+              1539,
+              637,
+              82,
+              923,
+              637
+            ]
+          },
+          {
+            "id": 577,
+            "ms": 478.4877400379628,
+            "outcome": "9f710c2058bd71f0936b62e1c2e779be54eae72427e6d2f50bcc4a7ca649475a",
+            "tokens": 8,
+            "calls": 8,
+            "positions": 476,
+            "stop": "newline",
+            "output": [
+              24510,
+              33,
+              42,
+              637,
+              1389,
+              16124,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 299,
+            "ms": 250.73412398342043,
+            "outcome": "a738aa886156530462932dac1ed5dfe2319939f88e341f92b0045f3872b5c3d2",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 174,
+            "stop": "newline",
+            "output": [
+              637,
+              91,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 377,
+            "ms": 601.4977309387177,
+            "outcome": "2ff1cc85103f57b39dc3d1140886dd4ea1699472d727b9a1180006d572be3698",
+            "tokens": 10,
+            "calls": 10,
+            "positions": 365,
+            "stop": "newline",
+            "output": [
+              476,
+              25466,
+              53,
+              28,
+              10921,
+              28,
+              23180,
+              73,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 525,
+            "ms": 402.71099901292473,
+            "outcome": "4c606cdba4680b5fea110dc17e11a0e2533e69669d4608a877fb65c04bf38bac",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 770,
+            "stop": "newline",
+            "output": [
+              365,
+              35,
+              28,
+              216,
+              39,
+              25,
+              198
+            ]
+          },
+          {
+            "id": 675,
+            "ms": 232.1378740016371,
+            "outcome": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 198,
+            "stop": "newline",
+            "output": [
+              933,
+              33,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 497,
+            "ms": 639.2015810124576,
+            "outcome": "5b5909a6fb6193e504ec85a45059a23e34acc052125c282d75efc7d77f18a76e",
+            "tokens": 11,
+            "calls": 11,
+            "positions": 550,
+            "stop": "newline",
+            "output": [
+              6869,
+              36,
+              923,
+              637,
+              36,
+              923,
+              28640,
+              923,
+              28640,
+              1468,
+              198
+            ]
+          },
+          {
+            "id": 513,
+            "ms": 235.1619410328567,
+            "outcome": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 242,
+            "stop": "newline",
+            "output": [
+              933,
+              34,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 165,
+            "ms": 116.90938600804657,
+            "outcome": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18",
+            "tokens": 2,
+            "calls": 2,
+            "positions": 87,
+            "stop": "newline",
+            "output": [
+              3635,
+              198
+            ]
+          },
+          {
+            "id": 140,
+            "ms": 231.79090593475848,
+            "outcome": "b0052f68f85f4f6273da5cea7b22add6f08174f9692395ccc44ca252bbda15ab",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 234,
+            "stop": "newline",
+            "output": [
+              637,
+              26843,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 264,
+            "ms": 348.537604091689,
+            "outcome": "4f253c39668ec1589e51e7813777037366f0f1dd1837e9a1c4885116ec081f35",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 261,
+            "stop": "newline",
+            "output": [
+              476,
+              64,
+              1581,
+              49,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 460,
+            "ms": 968.0658809375018,
+            "outcome": "3716eef10fd4e45b7be8a2e7d6c527280beded871cce9840b8c972f1a9f81cd4",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1416,
+            "stop": "limit",
+            "output": [
+              637,
+              108,
+              216,
+              2504,
+              216,
+              2504,
+              216,
+              2504,
+              216,
+              2504,
+              216,
+              2504,
+              216,
+              2504,
+              216,
+              2504
+            ]
+          },
+          {
+            "id": 409,
+            "ms": 1005.0360900349915,
+            "outcome": "4d571cd3039f97693d8674148bf176a8f098c4c144781724b5828ab4a6559aba",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1128,
+            "stop": "limit",
+            "output": [
+              637,
+              66,
+              381,
+              28,
+              253,
+              28,
+              253,
+              28,
+              253,
+              28,
+              253,
+              28,
+              253,
+              28,
+              253,
+              28
+            ]
+          },
+          {
+            "id": 707,
+            "ms": 353.6126120015979,
+            "outcome": "36353cb5e81ce32ef68426054b9bc8450d37c80cf692b2e190978d96d84d87d8",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 507,
+            "stop": "newline",
+            "output": [
+              637,
+              84,
+              1419,
+              303,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 678,
+            "ms": 758.3902319893241,
+            "outcome": "2c0f36eeafab356791db9821de93f2863b49b8a6eee8d652161733a37da45e41",
+            "tokens": 13,
+            "calls": 13,
+            "positions": 780,
+            "stop": "newline",
+            "output": [
+              7353,
+              88,
+              1539,
+              216,
+              33,
+              28,
+              637,
+              89,
+              1539,
+              216,
+              33,
+              109,
+              198
+            ]
+          },
+          {
+            "id": 644,
+            "ms": 412.0226450031623,
+            "outcome": "6d0973d0786acb192ecaf737622d519ab0b3a9d7328249dad92a177a68cff275",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 406,
+            "stop": "newline",
+            "output": [
+              933,
+              38,
+              28,
+              216,
+              33,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 181,
+            "ms": 879.9879129510373,
+            "outcome": "2477889b3093c56b2be9bccba89ad565ee430d6706638bde9f0679a3fe21e430",
+            "tokens": 15,
+            "calls": 15,
+            "positions": 1080,
+            "stop": "newline",
+            "output": [
+              9523,
+              35,
+              34,
+              41,
+              18605,
+              33,
+              34,
+              81,
+              34,
+              35,
+              1002,
+              216,
+              38,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 737,
+            "ms": 176.48166499566287,
+            "outcome": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+            "tokens": 3,
+            "calls": 3,
+            "positions": 183,
+            "stop": "newline",
+            "output": [
+              216,
+              34,
+              198
+            ]
+          },
+          {
+            "id": 760,
+            "ms": 796.3742739520967,
+            "outcome": "07c3afe9d340b1496722bcc8cf208edd80369584c1160bb7653a3f659ed9b5d0",
+            "tokens": 13,
+            "calls": 13,
+            "positions": 962,
+            "stop": "newline",
+            "output": [
+              6869,
+              91,
+              923,
+              637,
+              90,
+              923,
+              637,
+              88,
+              923,
+              637,
+              86,
+              1468,
+              198
+            ]
+          },
+          {
+            "id": 468,
+            "ms": 530.0633970182389,
+            "outcome": "21ab0eecadfa5db6aa6eeb5ce1ba0f1b29dcd58ef6f2a14e5f9fa7c6c7b0a614",
+            "tokens": 9,
+            "calls": 9,
+            "positions": 747,
+            "stop": "newline",
+            "output": [
+              637,
+              419,
+              98,
+              268,
+              97,
+              1939,
+              89,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 269,
+            "ms": 924.4152080500498,
+            "outcome": "621f71973b78c00e02e2ea9e0be44323ae07cf3e37701068cf319c12b14d5462",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1688,
+            "stop": "newline",
+            "output": [
+              933,
+              41,
+              28,
+              216,
+              32,
+              28,
+              216,
+              32,
+              28,
+              216,
+              32,
+              28,
+              216,
+              34,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 369,
+            "ms": 231.28033697139472,
+            "outcome": "3f2b87a9fe7cc9b13835598c3981cd45e3e355309e5090aa0933d7becb6fba45",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 382,
+            "stop": "newline",
+            "output": [
+              476,
+              591,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 139,
+            "ms": 928.0529400566593,
+            "outcome": "21729c1efa6388a04811485319a5175fd913141e2df9d50b17b372629f571b3c",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1544,
+            "stop": "newline",
+            "output": [
+              933,
+              33,
+              28,
+              216,
+              33,
+              28,
+              216,
+              34,
+              28,
+              216,
+              33,
+              28,
+              216,
+              34,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 617,
+            "ms": 406.63203794974834,
+            "outcome": "86d4e0db5a2ed5b93ca20a2224caed2c07dc43f3a0baeed67096763b0290313c",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 280,
+            "stop": "newline",
+            "output": [
+              637,
+              9033,
+              347,
+              605,
+              89,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 506,
+            "ms": 231.40857997350395,
+            "outcome": "e7b82b5d9062c5364fbe2ac4d3d320a732c118a926e3b1045d337eb9de0b3ede",
+            "tokens": 4,
+            "calls": 4,
+            "positions": 322,
+            "stop": "newline",
+            "output": [
+              637,
+              13015,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 690,
+            "ms": 501.45088601857424,
+            "outcome": "989c7828687d2725553738a82a0be5a8418ad874e469fdcc375d3f6f5ebe8269",
+            "tokens": 8,
+            "calls": 8,
+            "positions": 388,
+            "stop": "newline",
+            "output": [
+              637,
+              40,
+              32,
+              34,
+              30,
+              37,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 647,
+            "ms": 946.983854053542,
+            "outcome": "0cc61bc4d5aaae615631c09fba363ca15d99820fdac2466b00acc199ff7626a8",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 840,
+            "stop": "limit",
+            "output": [
+              6869,
+              31,
+              272,
+              6946,
+              48,
+              354,
+              25,
+              100,
+              1559,
+              534,
+              98,
+              103,
+              13096,
+              85,
+              17,
+              31
+            ]
+          },
+          {
+            "id": 643,
+            "ms": 522.9680070187896,
+            "outcome": "3c16a493dca82ba8c860db02dc547b61cafb5d6c594d43cbb01daa3f25e4ccc8",
+            "tokens": 9,
+            "calls": 9,
+            "positions": 468,
+            "stop": "newline",
+            "output": [
+              637,
+              84,
+              8112,
+              52,
+              291,
+              52,
+              93,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 485,
+            "ms": 874.5415499433875,
+            "outcome": "4f2c9669bfc929dc6a7d47c5fc3b2eb1d7dc6f191ffa8e9a06fb01050f2d0ac5",
+            "tokens": 15,
+            "calls": 15,
+            "positions": 1185,
+            "stop": "newline",
+            "output": [
+              637,
+              216,
+              32,
+              32,
+              32,
+              32,
+              32,
+              216,
+              32,
+              32,
+              32,
+              32,
+              32,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 514,
+            "ms": 931.2241559382528,
+            "outcome": "610aa3e07933194f050e0c61be33e493544e579ebd14399aa825110c4f92d1a8",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1160,
+            "stop": "limit",
+            "output": [
+              637,
+              99,
+              252,
+              297,
+              267,
+              731,
+              265,
+              263,
+              412,
+              304,
+              731,
+              253,
+              304,
+              287,
+              731,
+              278
+            ]
+          },
+          {
+            "id": 450,
+            "ms": 406.35781805031,
+            "outcome": "98deb77314b5ba1e5de1ca6847e0a779290b92fde67b46e0b38fb7d0ab54403b",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 504,
+            "stop": "newline",
+            "output": [
+              637,
+              59,
+              501,
+              50,
+              59,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 337,
+            "ms": 405.6442140135914,
+            "outcome": "b1288e78bcfabf81fd6911debb2d61f87fcd6532619e43cd1c82754e43af635d",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 532,
+            "stop": "newline",
+            "output": [
+              476,
+              37,
+              60,
+              92,
+              38,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 446,
+            "ms": 116.57667509280145,
+            "outcome": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "tokens": 2,
+            "calls": 2,
+            "positions": 89,
+            "stop": "newline",
+            "output": [
+              4389,
+              198
+            ]
+          }
+        ],
+        [
+          {
+            "id": 491,
+            "ms": 945.2504059299827,
+            "outcome": "c2fd14ac3f187e9f579f7719291ba2ac3e08ba199177d314267982e2271761c3",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1016,
+            "stop": "limit",
+            "output": [
+              933,
+              36,
+              28,
+              216,
+              40,
+              28,
+              216,
+              40,
+              28,
+              216,
+              37,
+              28,
+              216,
+              36,
+              28,
+              216
+            ]
+          },
+          {
+            "id": 217,
+            "ms": 359.4210509909317,
+            "outcome": "9e4b8f54aa2e6a32107ca82cce3a850c9ee6df929d9b9416a08065d7a46e38d8",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 369,
+            "stop": "newline",
+            "output": [
+              476,
+              3143,
+              670,
+              39799,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 6,
+            "ms": 928.1027540564537,
+            "outcome": "5e6132ad7b5fa5751c880338f6f0521e8ccab65851e8113655ad0275953dcfb1",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1544,
+            "stop": "limit",
+            "output": [
+              47191,
+              36,
+              923,
+              216,
+              37,
+              34,
+              643,
+              5841,
+              33,
+              33,
+              923,
+              216,
+              37,
+              34,
+              643,
+              5841
+            ]
+          },
+          {
+            "id": 626,
+            "ms": 348.24382595252246,
+            "outcome": "74493e33a6926292978af6ffabe90543a3df1920f45091d4da2d48b88de76f3c",
+            "tokens": 6,
+            "calls": 6,
+            "positions": 405,
+            "stop": "newline",
+            "output": [
+              637,
+              82,
+              369,
+              369,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 142,
+            "ms": 406.57148393802345,
+            "outcome": "1fa29c7bf18cb448df4eb06f42090a10e1c96e4cdc216414feec45ca4c0226ec",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 266,
+            "stop": "newline",
+            "output": [
+              637,
+              105,
+              91,
+              3492,
+              32711,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 624,
+            "ms": 403.79384299740195,
+            "outcome": "53357a7041fd69ec7a3861544ff26e294e3a9f77da260e7d98c5ffb83650544b",
+            "tokens": 7,
+            "calls": 7,
+            "positions": 616,
+            "stop": "newline",
+            "output": [
+              637,
+              764,
+              300,
+              94,
+              6506,
+              23,
+              198
+            ]
+          },
+          {
+            "id": 794,
+            "ms": 816.1930229980499,
+            "outcome": "9363c63014e4690050b2ecbe6e85861e3525b629cadf2a9a8f2e987d22a8141d",
+            "tokens": 14,
+            "calls": 14,
+            "positions": 889,
+            "stop": "newline",
+            "output": [
+              476,
+              94,
+              507,
+              272,
+              79,
+              83,
+              954,
+              79,
+              97,
+              30857,
+              36,
+              34,
+              18,
+              198
+            ]
+          },
+          {
+            "id": 628,
+            "ms": 771.6775699518621,
+            "outcome": "111586dc893993b093f371b6ee96cd3ed7a614041a4a2bc224917ce8b16fb900",
+            "tokens": 13,
+            "calls": 13,
+            "positions": 598,
+            "stop": "newline",
+            "output": [
+              933,
+              36,
+              28,
+              216,
+              35,
+              28,
+              216,
+              38,
+              28,
+              216,
+              33,
+              77,
+              198
+            ]
+          },
+          {
+            "id": 711,
+            "ms": 1012.646707938984,
+            "outcome": "2f49ca213b6b87fce67d6e57b77fad1c59a1a25b6d41a9f2ea8e247af8a54e18",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 760,
+            "stop": "limit",
+            "output": [
+              637,
+              48773,
+              76,
+              100,
+              76,
+              100,
+              76,
+              100,
+              432,
+              954,
+              76,
+              100,
+              76,
+              100,
+              76,
+              100
+            ]
+          },
+          {
+            "id": 58,
+            "ms": 953.2544210087508,
+            "outcome": "1dd9b5458be905942f16814dcc74a3f3c20293469f2f999a0f4f70d0655f699c",
+            "tokens": 16,
+            "calls": 16,
+            "positions": 1096,
+            "stop": "limit",
+            "output": [
+              18744,
+              33,
+              28,
+              216,
+              32,
+              28,
+              216,
+              32,
+              28,
+              216,
+              33,
+              28,
+              216,
+              33,
+              28,
+              216
+            ]
+          }
+        ]
+      ],
+      "peak": 2910061568,
+      "peak_reserved": 3112173568
+    },
+    "commonsense": {
+      "passes": [
+        [
+          {
+            "id": 2685,
+            "ms": 235.62629194930196,
+            "outcome": 3,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 214,
+            "scores": [
+              -0.6390019078408519,
+              -0.9156473496380975,
+              -0.6114116779808859,
+              -0.5800639719202898
+            ]
+          },
+          {
+            "id": 1677,
+            "ms": 233.37617295328528,
+            "outcome": 2,
+            "tokens": 21,
+            "calls": 4,
+            "positions": 127,
+            "scores": [
+              -0.7570636708249328,
+              -0.8951212565104166,
+              -0.4718697710735042,
+              -0.8280739007994186
+            ]
+          },
+          {
+            "id": 925,
+            "ms": 233.48693398293108,
+            "outcome": 3,
+            "tokens": 31,
+            "calls": 4,
+            "positions": 192,
+            "scores": [
+              -1.1903664193502286,
+              -0.8314462364266771,
+              -1.0350211750377307,
+              -0.6612960527528007
+            ]
+          },
+          {
+            "id": 7462,
+            "ms": 233.12933498527855,
+            "outcome": 2,
+            "tokens": 66,
+            "calls": 4,
+            "positions": 409,
+            "scores": [
+              -0.6025096555299396,
+              -0.5051324524855251,
+              -0.35231042415537733,
+              -0.709525011587834
+            ]
+          },
+          {
+            "id": 156,
+            "ms": 232.4102809652686,
+            "outcome": 1,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 141,
+            "scores": [
+              -1.3715004640467026,
+              -0.3191240522596571,
+              -0.4634561819188735,
+              -0.7628947413244913
+            ]
+          },
+          {
+            "id": 1162,
+            "ms": 232.1223149774596,
+            "outcome": 2,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 121,
+            "scores": [
+              -0.895496114095052,
+              -1.007718222481864,
+              -0.48847119948443246,
+              -0.6680816516541598
+            ]
+          },
+          {
+            "id": 153,
+            "ms": 232.96405200380832,
+            "outcome": 3,
+            "tokens": 34,
+            "calls": 4,
+            "positions": 159,
+            "scores": [
+              -0.9195682641231653,
+              -0.9101841266338642,
+              -1.3162743828513406,
+              -0.7560442969912574
+            ]
+          },
+          {
+            "id": 5838,
+            "ms": 232.7545639127493,
+            "outcome": 0,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 415,
+            "scores": [
+              -0.4195884791287509,
+              -0.661760743312572,
+              -0.5640607209798927,
+              -0.5615761839313271
+            ]
+          },
+          {
+            "id": 3680,
+            "ms": 232.9888289095834,
+            "outcome": 2,
+            "tokens": 53,
+            "calls": 4,
+            "positions": 353,
+            "scores": [
+              -0.6796079782339243,
+              -0.6738026781779963,
+              -0.6605476751560118,
+              -0.766387939453125
+            ]
+          },
+          {
+            "id": 5037,
+            "ms": 231.8872190080583,
+            "outcome": 1,
+            "tokens": 71,
+            "calls": 4,
+            "positions": 424,
+            "scores": [
+              -0.6984999766900911,
+              -0.5166320302128012,
+              -0.7723722496811225,
+              -0.6429154245476973
+            ]
+          },
+          {
+            "id": 4896,
+            "ms": 234.4281879486516,
+            "outcome": 1,
+            "tokens": 49,
+            "calls": 4,
+            "positions": 339,
+            "scores": [
+              -0.8227646822309763,
+              -0.515782997824929,
+              -0.6004003378061148,
+              -0.7220645384355024
+            ]
+          },
+          {
+            "id": 7654,
+            "ms": 234.6306329127401,
+            "outcome": 3,
+            "tokens": 74,
+            "calls": 4,
+            "positions": 440,
+            "scores": [
+              -0.783432205863621,
+              -0.5453067633623634,
+              -0.5818261655501134,
+              -0.4320897678870939
+            ]
+          },
+          {
+            "id": 9188,
+            "ms": 234.9653490819037,
+            "outcome": 0,
+            "tokens": 45,
+            "calls": 4,
+            "positions": 311,
+            "scores": [
+              -0.3759710063105044,
+              -0.9258641195560687,
+              -0.7059446481557993,
+              -0.7273070830151551
+            ]
+          },
+          {
+            "id": 480,
+            "ms": 238.6036500101909,
+            "outcome": 3,
+            "tokens": 31,
+            "calls": 4,
+            "positions": 166,
+            "scores": [
+              -0.6395572193881922,
+              -0.8116128709581163,
+              -0.7607535241355359,
+              -0.46277062789253565
+            ]
+          },
+          {
+            "id": 6781,
+            "ms": 232.34691005200148,
+            "outcome": 2,
+            "tokens": 60,
+            "calls": 4,
+            "positions": 415,
+            "scores": [
+              -0.4466220364712252,
+              -0.7300351603647296,
+              -0.3316330831558978,
+              -0.5160541045360076
+            ]
+          },
+          {
+            "id": 6071,
+            "ms": 242.81289603095502,
+            "outcome": 2,
+            "tokens": 91,
+            "calls": 4,
+            "positions": 511,
+            "scores": [
+              -0.6826490922407671,
+              -0.8232332988850122,
+              -0.6695688181910021,
+              -0.6909267218538033
+            ]
+          },
+          {
+            "id": 4199,
+            "ms": 241.179317003116,
+            "outcome": 3,
+            "tokens": 77,
+            "calls": 4,
+            "positions": 454,
+            "scores": [
+              -0.8305315382937167,
+              -0.8940035607203964,
+              -0.906117052134901,
+              -0.7628062194559997
+            ]
+          },
+          {
+            "id": 8054,
+            "ms": 233.19855600129813,
+            "outcome": 3,
+            "tokens": 60,
+            "calls": 4,
+            "positions": 394,
+            "scores": [
+              -0.7659832182384673,
+              -0.7933534509995405,
+              -0.7883413754976712,
+              -0.38527238191063723
+            ]
+          },
+          {
+            "id": 1174,
+            "ms": 236.41690192744136,
+            "outcome": 1,
+            "tokens": 50,
+            "calls": 4,
+            "positions": 341,
+            "scores": [
+              -0.809863889539564,
+              -0.6294169311523438,
+              -0.7500989716628502,
+              -0.7762467270597405
+            ]
+          },
+          {
+            "id": 1472,
+            "ms": 231.09385301358998,
+            "outcome": 3,
+            "tokens": 28,
+            "calls": 4,
+            "positions": 148,
+            "scores": [
+              -0.8624535922346444,
+              -0.8147229618496366,
+              -0.969353993733724,
+              -0.577027617907915
+            ]
+          },
+          {
+            "id": 4376,
+            "ms": 231.53509001713246,
+            "outcome": 2,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 390,
+            "scores": [
+              -0.716719980989949,
+              -0.6304664824927986,
+              -0.467134576094778,
+              -0.67139405470628
+            ]
+          },
+          {
+            "id": 8342,
+            "ms": 232.70486004184932,
+            "outcome": 2,
+            "tokens": 76,
+            "calls": 4,
+            "positions": 466,
+            "scores": [
+              -0.9460832165133568,
+              -0.6616088565033261,
+              -0.5177373691480986,
+              -0.6021292381679889
+            ]
+          },
+          {
+            "id": 7258,
+            "ms": 235.3894819971174,
+            "outcome": 3,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 421,
+            "scores": [
+              -0.6994437442463675,
+              -0.7878596434119152,
+              -0.7016254408390762,
+              -0.37376122107872595
+            ]
+          },
+          {
+            "id": 4971,
+            "ms": 232.89583204314113,
+            "outcome": 1,
+            "tokens": 54,
+            "calls": 4,
+            "positions": 394,
+            "scores": [
+              -1.2204837210903083,
+              -0.4666435962586891,
+              -0.7482878903308546,
+              -0.693023145198822
+            ]
+          },
+          {
+            "id": 1629,
+            "ms": 233.20316500030458,
+            "outcome": 0,
+            "tokens": 23,
+            "calls": 4,
+            "positions": 158,
+            "scores": [
+              -0.5478106779210707,
+              -0.8542234802246094,
+              -0.8160772925024634,
+              -0.9963050929979346
+            ]
+          },
+          {
+            "id": 3688,
+            "ms": 233.1789389718324,
+            "outcome": 0,
+            "tokens": 73,
+            "calls": 4,
+            "positions": 470,
+            "scores": [
+              -0.4544598715645926,
+              -0.6624645433927837,
+              -0.8176224054074754,
+              -0.9076393092919259
+            ]
+          },
+          {
+            "id": 2663,
+            "ms": 233.32961497362703,
+            "outcome": 3,
+            "tokens": 36,
+            "calls": 4,
+            "positions": 254,
+            "scores": [
+              -0.9902708802042128,
+              -0.7560731491239945,
+              -1.2024815336186836,
+              -0.7450019504712976
+            ]
+          },
+          {
+            "id": 1427,
+            "ms": 232.1039899252355,
+            "outcome": 1,
+            "tokens": 25,
+            "calls": 4,
+            "positions": 154,
+            "scores": [
+              -0.7312410315688775,
+              -0.428982510286219,
+              -0.847234651639864,
+              -0.9602176754973656
+            ]
+          },
+          {
+            "id": 9568,
+            "ms": 233.84838900528848,
+            "outcome": 2,
+            "tokens": 54,
+            "calls": 4,
+            "positions": 426,
+            "scores": [
+              -0.6734303792317708,
+              -0.6170277012048392,
+              -0.41515990226499494,
+              -0.6510721842447916
+            ]
+          },
+          {
+            "id": 1566,
+            "ms": 233.49158198107034,
+            "outcome": 3,
+            "tokens": 35,
+            "calls": 4,
+            "positions": 198,
+            "scores": [
+              -0.7919853366151148,
+              -1.0262251853942872,
+              -0.623358745964206,
+              -0.5722471334166446
+            ]
+          },
+          {
+            "id": 3310,
+            "ms": 235.46481598168612,
+            "outcome": 2,
+            "tokens": 61,
+            "calls": 4,
+            "positions": 413,
+            "scores": [
+              -0.7847658680603568,
+              -0.8221931296561841,
+              -0.6108605888452423,
+              -0.892051260811942
+            ]
+          },
+          {
+            "id": 119,
+            "ms": 232.30649391189218,
+            "outcome": 2,
+            "tokens": 23,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -0.724228515625,
+              -0.794308378889754,
+              -0.5724910682355854,
+              -0.8733842032296317
+            ]
+          },
+          {
+            "id": 4006,
+            "ms": 231.85376496985555,
+            "outcome": 1,
+            "tokens": 60,
+            "calls": 4,
+            "positions": 388,
+            "scores": [
+              -0.6454327174595424,
+              -0.4044579399956597,
+              -0.5708354992812938,
+              -0.5930687025481579
+            ]
+          },
+          {
+            "id": 5880,
+            "ms": 232.6441340846941,
+            "outcome": 1,
+            "tokens": 66,
+            "calls": 4,
+            "positions": 420,
+            "scores": [
+              -0.6986279487609863,
+              -0.5919811542217548,
+              -0.8716572270248876,
+              -0.7427484848920036
+            ]
+          },
+          {
+            "id": 4202,
+            "ms": 237.77839494869113,
+            "outcome": 1,
+            "tokens": 83,
+            "calls": 4,
+            "positions": 509,
+            "scores": [
+              -0.5497523204821376,
+              -0.4899455115908668,
+              -0.5549487796439944,
+              -0.5769892349618996
+            ]
+          },
+          {
+            "id": 9241,
+            "ms": 233.96058101207018,
+            "outcome": 3,
+            "tokens": 89,
+            "calls": 4,
+            "positions": 484,
+            "scores": [
+              -0.6087021963936942,
+              -0.7180542291379443,
+              -0.8066310727499365,
+              -0.428008095512177
+            ]
+          },
+          {
+            "id": 7549,
+            "ms": 254.7512750606984,
+            "outcome": 2,
+            "tokens": 83,
+            "calls": 4,
+            "positions": 469,
+            "scores": [
+              -0.5547564657110917,
+              -0.5494745427911932,
+              -0.4484314309026962,
+              -0.7850887944789532
+            ]
+          },
+          {
+            "id": 2799,
+            "ms": 255.29649993404746,
+            "outcome": 1,
+            "tokens": 12,
+            "calls": 4,
+            "positions": 95,
+            "scores": [
+              -0.6308420817057292,
+              -0.4805565810785061,
+              -0.9466395522608901,
+              -0.7300811064870734
+            ]
+          },
+          {
+            "id": 4500,
+            "ms": 256.87338202260435,
+            "outcome": 1,
+            "tokens": 72,
+            "calls": 4,
+            "positions": 452,
+            "scores": [
+              -0.7794459648283103,
+              -0.48083570035018586,
+              -0.6789254634338018,
+              -0.6912969232915522
+            ]
+          },
+          {
+            "id": 3036,
+            "ms": 248.70232900138944,
+            "outcome": 1,
+            "tokens": 19,
+            "calls": 4,
+            "positions": 115,
+            "scores": [
+              -0.8665730210601307,
+              -0.715718738103317,
+              -0.7508916219075521,
+              -1.0081447056361608
+            ]
+          },
+          {
+            "id": 5226,
+            "ms": 242.83087998628616,
+            "outcome": 3,
+            "tokens": 52,
+            "calls": 4,
+            "positions": 340,
+            "scores": [
+              -0.6201153094951923,
+              -0.763814873651627,
+              -0.6531347251800169,
+              -0.6055400787837921
+            ]
+          },
+          {
+            "id": 9463,
+            "ms": 238.78187802620232,
+            "outcome": 1,
+            "tokens": 60,
+            "calls": 4,
+            "positions": 445,
+            "scores": [
+              -0.7448262860698085,
+              -0.5391484669276646,
+              -0.7861204683110955,
+              -0.8011633953924988
+            ]
+          },
+          {
+            "id": 8511,
+            "ms": 232.12344700004905,
+            "outcome": 2,
+            "tokens": 58,
+            "calls": 4,
+            "positions": 386,
+            "scores": [
+              -0.63053125,
+              -0.7152926974826389,
+              -0.6169814648835555,
+              -0.6176460215587489
+            ]
+          },
+          {
+            "id": 6655,
+            "ms": 233.2698410609737,
+            "outcome": 3,
+            "tokens": 55,
+            "calls": 4,
+            "positions": 364,
+            "scores": [
+              -1.0032300884220875,
+              -0.7181831706653942,
+              -0.6293040974934896,
+              -0.5800414615207248
+            ]
+          },
+          {
+            "id": 8448,
+            "ms": 238.47609804943204,
+            "outcome": 1,
+            "tokens": 80,
+            "calls": 4,
+            "positions": 489,
+            "scores": [
+              -0.8182058576399904,
+              -0.6447368138272997,
+              -0.7846288529653398,
+              -0.7070805220170454
+            ]
+          },
+          {
+            "id": 6620,
+            "ms": 240.08778692223132,
+            "outcome": 2,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 409,
+            "scores": [
+              -0.6640580969663402,
+              -0.46957737912413894,
+              -0.4213381648613011,
+              -0.7668897740981158
+            ]
+          },
+          {
+            "id": 1900,
+            "ms": 244.76051097735763,
+            "outcome": 2,
+            "tokens": 45,
+            "calls": 4,
+            "positions": 263,
+            "scores": [
+              -0.6899857565621349,
+              -0.8844706914196275,
+              -0.6568591254098075,
+              -1.0052834814721412
+            ]
+          },
+          {
+            "id": 8843,
+            "ms": 235.59290799312294,
+            "outcome": 3,
+            "tokens": 61,
+            "calls": 4,
+            "positions": 384,
+            "scores": [
+              -0.776089813749669,
+              -0.6506380420520993,
+              -0.5883433024088541,
+              -0.3674102526032523
+            ]
+          },
+          {
+            "id": 6365,
+            "ms": 233.76154503785074,
+            "outcome": 2,
+            "tokens": 46,
+            "calls": 4,
+            "positions": 365,
+            "scores": [
+              -0.8191148786980489,
+              -0.6425485740419966,
+              -0.5010521243316959,
+              -0.5631382318190586
+            ]
+          },
+          {
+            "id": 3915,
+            "ms": 249.38445293810219,
+            "outcome": 0,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 393,
+            "scores": [
+              -0.6803595882722702,
+              -0.8035042945374834,
+              -0.7548163918887868,
+              -0.9225123955951473
+            ]
+          }
+        ],
+        [
+          {
+            "id": 5037,
+            "ms": 254.72097704187036,
+            "outcome": 1,
+            "tokens": 71,
+            "calls": 4,
+            "positions": 424,
+            "scores": [
+              -0.6984999766900911,
+              -0.5166320302128012,
+              -0.7723722496811225,
+              -0.6429154245476973
+            ]
+          },
+          {
+            "id": 3680,
+            "ms": 243.48503211513162,
+            "outcome": 2,
+            "tokens": 53,
+            "calls": 4,
+            "positions": 353,
+            "scores": [
+              -0.6796079782339243,
+              -0.6738026781779963,
+              -0.6605476751560118,
+              -0.766387939453125
+            ]
+          },
+          {
+            "id": 5838,
+            "ms": 235.8567490009591,
+            "outcome": 0,
+            "tokens": 62,
+            "calls": 4,
+            "positions": 415,
+            "scores": [
+              -0.4195884791287509,
+              -0.661760743312572,
+              -0.5640607209798927,
+              -0.5615761839313271
+            ]
+          },
+          {
+            "id": 153,
+            "ms": 234.13530306424946,
+            "outcome": 3,
+            "tokens": 34,
+            "calls": 4,
+            "positions": 159,
+            "scores": [
+              -0.9195682641231653,
+              -0.9101841266338642,
+              -1.3162743828513406,
+              -0.7560442969912574
+            ]
+          },
+          {
+            "id": 1162,
+            "ms": 235.15144095290452,
+            "outcome": 2,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 121,
+            "scores": [
+              -0.895496114095052,
+              -1.007718222481864,
+              -0.48847119948443246,
+              -0.6680816516541598
+            ]
+          },
+          {
+            "id": 156,
+            "ms": 232.52023896202445,
+            "outcome": 1,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 141,
+            "scores": [
+              -1.3715004640467026,
+              -0.3191240522596571,
+              -0.4634561819188735,
+              -0.7628947413244913
+            ]
+          },
+          {
+            "id": 7462,
+            "ms": 235.57640693616122,
+            "outcome": 2,
+            "tokens": 66,
+            "calls": 4,
+            "positions": 409,
+            "scores": [
+              -0.6025096555299396,
+              -0.5051324524855251,
+              -0.35231042415537733,
+              -0.709525011587834
+            ]
+          },
+          {
+            "id": 925,
+            "ms": 234.22385100275278,
+            "outcome": 3,
+            "tokens": 31,
+            "calls": 4,
+            "positions": 192,
+            "scores": [
+              -1.1903664193502286,
+              -0.8314462364266771,
+              -1.0350211750377307,
+              -0.6612960527528007
+            ]
+          },
+          {
+            "id": 1677,
+            "ms": 233.3826150279492,
+            "outcome": 2,
+            "tokens": 21,
+            "calls": 4,
+            "positions": 127,
+            "scores": [
+              -0.7570636708249328,
+              -0.8951212565104166,
+              -0.4718697710735042,
+              -0.8280739007994186
+            ]
+          },
+          {
+            "id": 2685,
+            "ms": 233.35240804590285,
+            "outcome": 3,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 214,
+            "scores": [
+              -0.6390019078408519,
+              -0.9156473496380975,
+              -0.6114116779808859,
+              -0.5800639719202898
+            ]
+          }
+        ]
+      ],
+      "peak": 2930715648,
+      "peak_reserved": 3156213760
+    },
+    "math": {
+      "passes": [
+        [
+          {
+            "id": 54,
+            "ms": 261.66743598878384,
+            "outcome": 1,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 73,
+            "scores": [
+              -13.074600219726562,
+              -1.0033464431762695,
+              -5.488582611083984,
+              -6.400927543640137
+            ]
+          },
+          {
+            "id": 1888,
+            "ms": 245.84927700925618,
+            "outcome": 0,
+            "tokens": 34,
+            "calls": 4,
+            "positions": 145,
+            "scores": [
+              -7.516992568969727,
+              -8.329492568969727,
+              -19.054075241088867,
+              -10.830835342407227
+            ]
+          },
+          {
+            "id": 91,
+            "ms": 237.24654596298933,
+            "outcome": 3,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -9.158903121948242,
+              -6.8698248863220215,
+              -7.985161781311035,
+              -0.8698246479034424
+            ]
+          },
+          {
+            "id": 450,
+            "ms": 247.83742905128747,
+            "outcome": 1,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 73,
+            "scores": [
+              -8.244430541992188,
+              -0.8547343611717224,
+              -16.1671142578125,
+              -7.042234420776367
+            ]
+          },
+          {
+            "id": 386,
+            "ms": 265.192584018223,
+            "outcome": 0,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -0.9028947353363037,
+              -12.975113868713379,
+              -9.32944393157959,
+              -8.64194393157959
+            ]
+          },
+          {
+            "id": 1968,
+            "ms": 253.55080794543028,
+            "outcome": 3,
+            "tokens": 39,
+            "calls": 4,
+            "positions": 164,
+            "scores": [
+              -12.08287525177002,
+              -11.503626823425293,
+              -9.743476867675781,
+              -6.566126823425293
+            ]
+          },
+          {
+            "id": 124,
+            "ms": 237.82208794727921,
+            "outcome": 0,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 96,
+            "scores": [
+              -1.0141674280166626,
+              -7.800795078277588,
+              -8.826667785644531,
+              -6.490075588226318
+            ]
+          },
+          {
+            "id": 1995,
+            "ms": 246.71944708097726,
+            "outcome": 1,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 156,
+            "scores": [
+              -8.430185317993164,
+              -4.992685317993164,
+              -10.334661483764648,
+              -12.19859504699707
+            ]
+          },
+          {
+            "id": 251,
+            "ms": 246.11659394577146,
+            "outcome": 3,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -13.727315902709961,
+              -11.511852264404297,
+              -8.824352264404297,
+              -1.6993517875671387
+            ]
+          },
+          {
+            "id": 1785,
+            "ms": 240.37602299358696,
+            "outcome": 1,
+            "tokens": 28,
+            "calls": 4,
+            "positions": 120,
+            "scores": [
+              -13.70074462890625,
+              -4.484724044799805,
+              -10.672224044799805,
+              -12.188348770141602
+            ]
+          },
+          {
+            "id": 192,
+            "ms": 234.9839030066505,
+            "outcome": 0,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 104,
+            "scores": [
+              -4.106902599334717,
+              -13.120611190795898,
+              -11.150067329406738,
+              -8.731903076171875
+            ]
+          },
+          {
+            "id": 366,
+            "ms": 236.94896092638373,
+            "outcome": 3,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -7.46498441696167,
+              -11.681720733642578,
+              -13.250545501708984,
+              -0.9649842977523804
+            ]
+          },
+          {
+            "id": 1950,
+            "ms": 238.9274339657277,
+            "outcome": 1,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 157,
+            "scores": [
+              -14.768091201782227,
+              -5.9832258224487305,
+              -6.6082258224487305,
+              -9.483224868774414
+            ]
+          },
+          {
+            "id": 1862,
+            "ms": 231.75205197185278,
+            "outcome": 3,
+            "tokens": 32,
+            "calls": 4,
+            "positions": 136,
+            "scores": [
+              -11.518775939941406,
+              -8.498069763183594,
+              -5.768775939941406,
+              -4.407803535461426
+            ]
+          },
+          {
+            "id": 364,
+            "ms": 232.32363595161587,
+            "outcome": 3,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -8.379639625549316,
+              -6.27292537689209,
+              -8.442139625549316,
+              -0.7546389102935791
+            ]
+          },
+          {
+            "id": 228,
+            "ms": 233.59955695923418,
+            "outcome": 1,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 134,
+            "scores": [
+              -9.908463478088379,
+              -1.3459631204605103,
+              -4.654130935668945,
+              -19.829792022705078
+            ]
+          },
+          {
+            "id": 31,
+            "ms": 235.67710909992456,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 75,
+            "scores": [
+              -0.9436671733856201,
+              -9.336973190307617,
+              -7.443666934967041,
+              -2.1481423377990723
+            ]
+          },
+          {
+            "id": 110,
+            "ms": 257.66245904378593,
+            "outcome": 2,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 96,
+            "scores": [
+              -6.88441801071167,
+              -7.361600875854492,
+              -1.48660147190094,
+              -6.366647720336914
+            ]
+          },
+          {
+            "id": 1741,
+            "ms": 247.76898801792413,
+            "outcome": 1,
+            "tokens": 25,
+            "calls": 4,
+            "positions": 107,
+            "scores": [
+              -8.99207592010498,
+              -4.513785362243652,
+              -14.616827011108398,
+              -4.5545759201049805
+            ]
+          },
+          {
+            "id": 115,
+            "ms": 266.56998705584556,
+            "outcome": 0,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 96,
+            "scores": [
+              -1.590941309928894,
+              -9.437873840332031,
+              -8.528441429138184,
+              -9.528441429138184
+            ]
+          },
+          {
+            "id": 181,
+            "ms": 295.7309000194073,
+            "outcome": 2,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 104,
+            "scores": [
+              -10.755691528320312,
+              -12.568191528320312,
+              -3.820039987564087,
+              -9.945039749145508
+            ]
+          },
+          {
+            "id": 279,
+            "ms": 303.72317298315465,
+            "outcome": 2,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -11.508506774902344,
+              -10.085813522338867,
+              -1.835813045501709,
+              -12.061118125915527
+            ]
+          },
+          {
+            "id": 1932,
+            "ms": 308.5134810535237,
+            "outcome": 1,
+            "tokens": 39,
+            "calls": 4,
+            "positions": 163,
+            "scores": [
+              -8.437149047851562,
+              -5.2006635665893555,
+              -8.38327693939209,
+              -8.468399047851562
+            ]
+          },
+          {
+            "id": 346,
+            "ms": 289.5200370112434,
+            "outcome": 2,
+            "tokens": 14,
+            "calls": 4,
+            "positions": 64,
+            "scores": [
+              -8.96746826171875,
+              -8.856196403503418,
+              -0.7311971187591553,
+              -7.481196880340576
+            ]
+          },
+          {
+            "id": 344,
+            "ms": 281.9745030719787,
+            "outcome": 1,
+            "tokens": 14,
+            "calls": 4,
+            "positions": 64,
+            "scores": [
+              -8.44786262512207,
+              -0.6978627443313599,
+              -10.35999870300293,
+              -7.69786262512207
+            ]
+          },
+          {
+            "id": 60,
+            "ms": 286.25784895848483,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 75,
+            "scores": [
+              -0.7818843722343445,
+              -9.334511756896973,
+              -9.197233200073242,
+              -10.28188419342041
+            ]
+          },
+          {
+            "id": 243,
+            "ms": 291.61125398240983,
+            "outcome": 3,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -10.816193580627441,
+              -8.378693580627441,
+              -9.546426773071289,
+              -1.5661932229995728
+            ]
+          },
+          {
+            "id": 502,
+            "ms": 294.491758919321,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -1.5585768222808838,
+              -12.161015510559082,
+              -11.996076583862305,
+              -12.246076583862305
+            ]
+          },
+          {
+            "id": 342,
+            "ms": 278.9148179581389,
+            "outcome": 2,
+            "tokens": 14,
+            "calls": 4,
+            "positions": 65,
+            "scores": [
+              -6.791281223297119,
+              -6.166281223297119,
+              -0.8537812232971191,
+              -10.904130935668945
+            ]
+          },
+          {
+            "id": 510,
+            "ms": 257.27104605175555,
+            "outcome": 1,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -7.272516250610352,
+              -1.4224915504455566,
+              -6.2699971199035645,
+              -8.609991073608398
+            ]
+          },
+          {
+            "id": 282,
+            "ms": 403.62715697847307,
+            "outcome": 3,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -3.3320958614349365,
+              -9.707096099853516,
+              -10.342657089233398,
+              -2.4051570892333984
+            ]
+          },
+          {
+            "id": 547,
+            "ms": 289.750974974595,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 77,
+            "scores": [
+              -1.257629156112671,
+              -11.489677429199219,
+              -11.61629867553711,
+              -9.25762939453125
+            ]
+          },
+          {
+            "id": 522,
+            "ms": 281.54825302772224,
+            "outcome": 2,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -11.529304504394531,
+              -11.197540283203125,
+              -2.822540760040283,
+              -11.264060974121094
+            ]
+          },
+          {
+            "id": 356,
+            "ms": 279.6954079531133,
+            "outcome": 3,
+            "tokens": 14,
+            "calls": 4,
+            "positions": 64,
+            "scores": [
+              -11.659549713134766,
+              -8.168956756591797,
+              -8.503299713134766,
+              -0.7533005475997925
+            ]
+          },
+          {
+            "id": 475,
+            "ms": 291.1311639472842,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -3.7914681434631348,
+              -10.494684219360352,
+              -12.994684219360352,
+              -8.817373275756836
+            ]
+          },
+          {
+            "id": 499,
+            "ms": 296.50852596387267,
+            "outcome": 2,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -8.548349380493164,
+              -6.678348541259766,
+              -2.86962890625,
+              -15.158034324645996
+            ]
+          },
+          {
+            "id": 1906,
+            "ms": 303.7407461088151,
+            "outcome": 3,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 157,
+            "scores": [
+              -14.882155418395996,
+              -8.072328567504883,
+              -9.643548965454102,
+              -7.487298488616943
+            ]
+          },
+          {
+            "id": 444,
+            "ms": 302.51305690035224,
+            "outcome": 3,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -6.61981725692749,
+              -11.930692672729492,
+              -8.557317733764648,
+              -0.9445065259933472
+            ]
+          },
+          {
+            "id": 473,
+            "ms": 303.79876599181443,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -1.6759021282196045,
+              -9.607511520385742,
+              -8.857511520385742,
+              -10.925902366638184
+            ]
+          },
+          {
+            "id": 1714,
+            "ms": 309.1324659762904,
+            "outcome": 1,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 111,
+            "scores": [
+              -15.437524795532227,
+              -4.280461311340332,
+              -9.413164138793945,
+              -13.948049545288086
+            ]
+          },
+          {
+            "id": 1967,
+            "ms": 308.8379870168865,
+            "outcome": 3,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 156,
+            "scores": [
+              -5.800833702087402,
+              -7.179014205932617,
+              -8.738333702087402,
+              -4.86015510559082
+            ]
+          },
+          {
+            "id": 1722,
+            "ms": 316.9740519952029,
+            "outcome": 2,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 111,
+            "scores": [
+              -11.563685417175293,
+              -12.50396728515625,
+              -4.628966808319092,
+              -11.81646728515625
+            ]
+          },
+          {
+            "id": 1973,
+            "ms": 314.37687505967915,
+            "outcome": 1,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 156,
+            "scores": [
+              -15.52032470703125,
+              -4.741642475128174,
+              -7.912979602813721,
+              -9.554142951965332
+            ]
+          },
+          {
+            "id": 1836,
+            "ms": 317.2850620467216,
+            "outcome": 1,
+            "tokens": 34,
+            "calls": 4,
+            "positions": 144,
+            "scores": [
+              -9.06340217590332,
+              -4.288192272186279,
+              -10.163192749023438,
+              -7.104792594909668
+            ]
+          },
+          {
+            "id": 507,
+            "ms": 309.09968400374055,
+            "outcome": 2,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 76,
+            "scores": [
+              -7.788768768310547,
+              -10.241369247436523,
+              -1.3874093294143677,
+              -10.3464994430542
+            ]
+          },
+          {
+            "id": 257,
+            "ms": 315.8260940108448,
+            "outcome": 1,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 132,
+            "scores": [
+              -7.6303558349609375,
+              -1.538415789604187,
+              -10.099403381347656,
+              -10.505355834960938
+            ]
+          },
+          {
+            "id": 101,
+            "ms": 316.87038601376116,
+            "outcome": 0,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 104,
+            "scores": [
+              -6.3926262855529785,
+              -12.455126762390137,
+              -10.363729476928711,
+              -12.66202163696289
+            ]
+          },
+          {
+            "id": 1914,
+            "ms": 325.0952590024099,
+            "outcome": 3,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 156,
+            "scores": [
+              -7.55251407623291,
+              -8.636608123779297,
+              -7.511608123779297,
+              -7.011608123779297
+            ]
+          },
+          {
+            "id": 544,
+            "ms": 322.1518649952486,
+            "outcome": 0,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 80,
+            "scores": [
+              -1.5672515630722046,
+              -12.545839309692383,
+              -12.317252159118652,
+              -13.093764305114746
+            ]
+          },
+          {
+            "id": 1812,
+            "ms": 295.8500370150432,
+            "outcome": 2,
+            "tokens": 35,
+            "calls": 4,
+            "positions": 147,
+            "scores": [
+              -11.873064041137695,
+              -6.303479194641113,
+              -4.5605645179748535,
+              -6.718438148498535
+            ]
+          }
+        ],
+        [
+          {
+            "id": 1785,
+            "ms": 275.515579036437,
+            "outcome": 1,
+            "tokens": 28,
+            "calls": 4,
+            "positions": 120,
+            "scores": [
+              -13.70074462890625,
+              -4.484724044799805,
+              -10.672224044799805,
+              -12.188348770141602
+            ]
+          },
+          {
+            "id": 251,
+            "ms": 275.04143910482526,
+            "outcome": 3,
+            "tokens": 26,
+            "calls": 4,
+            "positions": 140,
+            "scores": [
+              -13.727315902709961,
+              -11.511852264404297,
+              -8.824352264404297,
+              -1.6993517875671387
+            ]
+          },
+          {
+            "id": 1995,
+            "ms": 268.16410198807716,
+            "outcome": 1,
+            "tokens": 37,
+            "calls": 4,
+            "positions": 156,
+            "scores": [
+              -8.430185317993164,
+              -4.992685317993164,
+              -10.334661483764648,
+              -12.19859504699707
+            ]
+          },
+          {
+            "id": 124,
+            "ms": 261.6341330576688,
+            "outcome": 0,
+            "tokens": 20,
+            "calls": 4,
+            "positions": 96,
+            "scores": [
+              -1.0141674280166626,
+              -7.800795078277588,
+              -8.826667785644531,
+              -6.490075588226318
+            ]
+          },
+          {
+            "id": 1968,
+            "ms": 270.4051228938624,
+            "outcome": 3,
+            "tokens": 39,
+            "calls": 4,
+            "positions": 164,
+            "scores": [
+              -12.08287525177002,
+              -11.503626823425293,
+              -9.743476867675781,
+              -6.566126823425293
+            ]
+          },
+          {
+            "id": 386,
+            "ms": 255.26220409665257,
+            "outcome": 0,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -0.9028947353363037,
+              -12.975113868713379,
+              -9.32944393157959,
+              -8.64194393157959
+            ]
+          },
+          {
+            "id": 450,
+            "ms": 275.08421998936683,
+            "outcome": 1,
+            "tokens": 15,
+            "calls": 4,
+            "positions": 73,
+            "scores": [
+              -8.244430541992188,
+              -0.8547343611717224,
+              -16.1671142578125,
+              -7.042234420776367
+            ]
+          },
+          {
+            "id": 91,
+            "ms": 283.94003096036613,
+            "outcome": 3,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 72,
+            "scores": [
+              -9.158903121948242,
+              -6.8698248863220215,
+              -7.985161781311035,
+              -0.8698246479034424
+            ]
+          },
+          {
+            "id": 1888,
+            "ms": 278.35509506985545,
+            "outcome": 0,
+            "tokens": 34,
+            "calls": 4,
+            "positions": 145,
+            "scores": [
+              -7.516992568969727,
+              -8.329492568969727,
+              -19.054075241088867,
+              -10.830835342407227
+            ]
+          },
+          {
+            "id": 54,
+            "ms": 268.90911499504,
+            "outcome": 1,
+            "tokens": 16,
+            "calls": 4,
+            "positions": 73,
+            "scores": [
+              -13.074600219726562,
+              -1.0033464431762695,
+              -5.488582611083984,
+              -6.400927543640137
+            ]
+          }
+        ]
+      ],
+      "peak": 2907056640,
+      "peak_reserved": 3156213760
+    },
+    "reading": {
+      "passes": [
+        [
+          {
+            "id": 112,
+            "ms": 62.20910104457289,
+            "outcome": 1,
+            "tokens": 107,
+            "calls": 1,
+            "positions": 107,
+            "scores": [
+              -7.000276565551758,
+              -6.531526565551758
+            ]
+          },
+          {
+            "id": 2459,
+            "ms": 67.16313899960369,
+            "outcome": 0,
+            "tokens": 139,
+            "calls": 1,
+            "positions": 139,
+            "scores": [
+              -4.868789196014404,
+              -4.931289196014404
+            ]
+          },
+          {
+            "id": 753,
+            "ms": 66.32514006923884,
+            "outcome": 0,
+            "tokens": 153,
+            "calls": 1,
+            "positions": 153,
+            "scores": [
+              -4.649201393127441,
+              -4.961701393127441
+            ]
+          },
+          {
+            "id": 2483,
+            "ms": 66.9974850025028,
+            "outcome": 0,
+            "tokens": 138,
+            "calls": 1,
+            "positions": 138,
+            "scores": [
+              -2.715989589691162,
+              -3.153489589691162
+            ]
+          },
+          {
+            "id": 440,
+            "ms": 69.17325302492827,
+            "outcome": 0,
+            "tokens": 136,
+            "calls": 1,
+            "positions": 136,
+            "scores": [
+              -2.0902645587921143,
+              -3.4027645587921143
+            ]
+          },
+          {
+            "id": 2133,
+            "ms": 71.05064403731376,
+            "outcome": 1,
+            "tokens": 204,
+            "calls": 1,
+            "positions": 204,
+            "scores": [
+              -7.112574100494385,
+              -6.050074100494385
+            ]
+          },
+          {
+            "id": 1818,
+            "ms": 67.93712789658457,
+            "outcome": 1,
+            "tokens": 145,
+            "calls": 1,
+            "positions": 145,
+            "scores": [
+              -7.200930118560791,
+              -6.779055118560791
+            ]
+          },
+          {
+            "id": 2659,
+            "ms": 70.10084297508001,
+            "outcome": 1,
+            "tokens": 77,
+            "calls": 1,
+            "positions": 77,
+            "scores": [
+              -6.943395137786865,
+              -6.224645137786865
+            ]
+          },
+          {
+            "id": 2437,
+            "ms": 73.51413799915463,
+            "outcome": 1,
+            "tokens": 108,
+            "calls": 1,
+            "positions": 108,
+            "scores": [
+              -4.982827186584473,
+              -3.7953274250030518
+            ]
+          },
+          {
+            "id": 728,
+            "ms": 66.07504596468061,
+            "outcome": 0,
+            "tokens": 107,
+            "calls": 1,
+            "positions": 107,
+            "scores": [
+              -3.527162790298462,
+              -4.183412551879883
+            ]
+          },
+          {
+            "id": 959,
+            "ms": 66.56891293823719,
+            "outcome": 0,
+            "tokens": 116,
+            "calls": 1,
+            "positions": 116,
+            "scores": [
+              -5.350785732269287,
+              -5.757035732269287
+            ]
+          },
+          {
+            "id": 2302,
+            "ms": 68.91143601387739,
+            "outcome": 1,
+            "tokens": 179,
+            "calls": 1,
+            "positions": 179,
+            "scores": [
+              -2.866971969604492,
+              -2.366971969604492
+            ]
+          },
+          {
+            "id": 2228,
+            "ms": 68.1552110472694,
+            "outcome": 1,
+            "tokens": 167,
+            "calls": 1,
+            "positions": 167,
+            "scores": [
+              -5.937909126281738,
+              -5.375409126281738
+            ]
+          },
+          {
+            "id": 1051,
+            "ms": 68.34369897842407,
+            "outcome": 0,
+            "tokens": 106,
+            "calls": 1,
+            "positions": 106,
+            "scores": [
+              -6.104780197143555,
+              -6.620405197143555
+            ]
+          },
+          {
+            "id": 1033,
+            "ms": 67.56437092553824,
+            "outcome": 1,
+            "tokens": 176,
+            "calls": 1,
+            "positions": 176,
+            "scores": [
+              -7.959214210510254,
+              -6.302964210510254
+            ]
+          },
+          {
+            "id": 2570,
+            "ms": 67.94490304309875,
+            "outcome": 1,
+            "tokens": 162,
+            "calls": 1,
+            "positions": 162,
+            "scores": [
+              -5.493117809295654,
+              -5.336867809295654
+            ]
+          },
+          {
+            "id": 258,
+            "ms": 67.84921092912555,
+            "outcome": 0,
+            "tokens": 141,
+            "calls": 1,
+            "positions": 141,
+            "scores": [
+              -3.589264392852783,
+              -4.370514392852783
+            ]
+          },
+          {
+            "id": 3081,
+            "ms": 69.04520001262426,
+            "outcome": 0,
+            "tokens": 178,
+            "calls": 1,
+            "positions": 178,
+            "scores": [
+              -2.0423154830932617,
+              -2.6673154830932617
+            ]
+          },
+          {
+            "id": 2157,
+            "ms": 66.63546804338694,
+            "outcome": 0,
+            "tokens": 78,
+            "calls": 1,
+            "positions": 78,
+            "scores": [
+              -3.1133856773376465,
+              -4.3946356773376465
+            ]
+          },
+          {
+            "id": 2665,
+            "ms": 67.79895594809204,
+            "outcome": 1,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -6.013989448547363,
+              -5.263989448547363
+            ]
+          },
+          {
+            "id": 3247,
+            "ms": 65.51745696924627,
+            "outcome": 0,
+            "tokens": 112,
+            "calls": 1,
+            "positions": 112,
+            "scores": [
+              -6.152211666107178,
+              -6.495961666107178
+            ]
+          },
+          {
+            "id": 3014,
+            "ms": 69.09448397345841,
+            "outcome": 1,
+            "tokens": 62,
+            "calls": 1,
+            "positions": 62,
+            "scores": [
+              -4.535954475402832,
+              -3.942204713821411
+            ]
+          },
+          {
+            "id": 2246,
+            "ms": 68.34381900262088,
+            "outcome": 1,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -4.3034892082214355,
+              -4.0534892082214355
+            ]
+          },
+          {
+            "id": 1037,
+            "ms": 63.1519400049001,
+            "outcome": 1,
+            "tokens": 89,
+            "calls": 1,
+            "positions": 89,
+            "scores": [
+              -6.5249857902526855,
+              -5.9937357902526855
+            ]
+          },
+          {
+            "id": 2683,
+            "ms": 65.30618597753346,
+            "outcome": 1,
+            "tokens": 104,
+            "calls": 1,
+            "positions": 104,
+            "scores": [
+              -4.711832046508789,
+              -3.899332284927368
+            ]
+          },
+          {
+            "id": 1443,
+            "ms": 67.95489194337279,
+            "outcome": 1,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -3.4024758338928223,
+              -2.5899758338928223
+            ]
+          },
+          {
+            "id": 1261,
+            "ms": 63.1653550080955,
+            "outcome": 1,
+            "tokens": 127,
+            "calls": 1,
+            "positions": 127,
+            "scores": [
+              -4.1943678855896,
+              -1.3193678855895996
+            ]
+          },
+          {
+            "id": 1078,
+            "ms": 63.25757992453873,
+            "outcome": 0,
+            "tokens": 106,
+            "calls": 1,
+            "positions": 106,
+            "scores": [
+              -1.5000927448272705,
+              -2.1875927448272705
+            ]
+          },
+          {
+            "id": 2127,
+            "ms": 65.56551798712462,
+            "outcome": 0,
+            "tokens": 78,
+            "calls": 1,
+            "positions": 78,
+            "scores": [
+              -5.1038713455200195,
+              -5.9163713455200195
+            ]
+          },
+          {
+            "id": 1374,
+            "ms": 61.21406296733767,
+            "outcome": 1,
+            "tokens": 118,
+            "calls": 1,
+            "positions": 118,
+            "scores": [
+              -4.838494300842285,
+              -4.463494300842285
+            ]
+          },
+          {
+            "id": 2897,
+            "ms": 67.18320806976408,
+            "outcome": 1,
+            "tokens": 164,
+            "calls": 1,
+            "positions": 164,
+            "scores": [
+              -4.7055158615112305,
+              -1.7055160999298096
+            ]
+          },
+          {
+            "id": 2392,
+            "ms": 66.78078405093402,
+            "outcome": 0,
+            "tokens": 62,
+            "calls": 1,
+            "positions": 62,
+            "scores": [
+              -5.532345771789551,
+              -5.688595771789551
+            ]
+          },
+          {
+            "id": 450,
+            "ms": 62.34369601588696,
+            "outcome": 1,
+            "tokens": 117,
+            "calls": 1,
+            "positions": 117,
+            "scores": [
+              -5.106738090515137,
+              -4.825488090515137
+            ]
+          },
+          {
+            "id": 90,
+            "ms": 64.75174496881664,
+            "outcome": 1,
+            "tokens": 123,
+            "calls": 1,
+            "positions": 123,
+            "scores": [
+              -4.2111124992370605,
+              -3.7736124992370605
+            ]
+          },
+          {
+            "id": 3222,
+            "ms": 68.26077203731984,
+            "outcome": 0,
+            "tokens": 141,
+            "calls": 1,
+            "positions": 141,
+            "scores": [
+              -2.040764808654785,
+              -2.665764808654785
+            ]
+          },
+          {
+            "id": 529,
+            "ms": 67.85853893961757,
+            "outcome": 1,
+            "tokens": 139,
+            "calls": 1,
+            "positions": 139,
+            "scores": [
+              -3.393245220184326,
+              -1.8932451009750366
+            ]
+          },
+          {
+            "id": 628,
+            "ms": 69.83648100867867,
+            "outcome": 1,
+            "tokens": 143,
+            "calls": 1,
+            "positions": 143,
+            "scores": [
+              -6.099154949188232,
+              -4.724154949188232
+            ]
+          },
+          {
+            "id": 2077,
+            "ms": 63.06624703574926,
+            "outcome": 1,
+            "tokens": 60,
+            "calls": 1,
+            "positions": 60,
+            "scores": [
+              -6.50565767288208,
+              -5.55253267288208
+            ]
+          },
+          {
+            "id": 290,
+            "ms": 64.11824293900281,
+            "outcome": 0,
+            "tokens": 111,
+            "calls": 1,
+            "positions": 111,
+            "scores": [
+              -5.473384380340576,
+              -6.817134380340576
+            ]
+          },
+          {
+            "id": 2377,
+            "ms": 61.386781046167016,
+            "outcome": 1,
+            "tokens": 84,
+            "calls": 1,
+            "positions": 84,
+            "scores": [
+              -6.359382152557373,
+              -1.4843822717666626
+            ]
+          },
+          {
+            "id": 775,
+            "ms": 66.54474709648639,
+            "outcome": 0,
+            "tokens": 133,
+            "calls": 1,
+            "positions": 133,
+            "scores": [
+              -6.02412748336792,
+              -6.39912748336792
+            ]
+          },
+          {
+            "id": 1343,
+            "ms": 63.0213120020926,
+            "outcome": 1,
+            "tokens": 115,
+            "calls": 1,
+            "positions": 115,
+            "scores": [
+              -5.0726823806762695,
+              -4.7601823806762695
+            ]
+          },
+          {
+            "id": 2291,
+            "ms": 66.3477829657495,
+            "outcome": 0,
+            "tokens": 146,
+            "calls": 1,
+            "positions": 146,
+            "scores": [
+              -3.981764554977417,
+              -5.356764793395996
+            ]
+          },
+          {
+            "id": 3046,
+            "ms": 62.22276599146426,
+            "outcome": 1,
+            "tokens": 97,
+            "calls": 1,
+            "positions": 97,
+            "scores": [
+              -5.754024505615234,
+              -5.191524505615234
+            ]
+          },
+          {
+            "id": 1208,
+            "ms": 66.85377296525985,
+            "outcome": 1,
+            "tokens": 104,
+            "calls": 1,
+            "positions": 104,
+            "scores": [
+              -2.6013407707214355,
+              -1.351340651512146
+            ]
+          },
+          {
+            "id": 3198,
+            "ms": 62.929867999628186,
+            "outcome": 1,
+            "tokens": 97,
+            "calls": 1,
+            "positions": 97,
+            "scores": [
+              -7.041381359100342,
+              -6.557006359100342
+            ]
+          },
+          {
+            "id": 1280,
+            "ms": 67.23694002721459,
+            "outcome": 1,
+            "tokens": 165,
+            "calls": 1,
+            "positions": 165,
+            "scores": [
+              -5.620267391204834,
+              -4.995267391204834
+            ]
+          },
+          {
+            "id": 1047,
+            "ms": 62.11412092670798,
+            "outcome": 1,
+            "tokens": 43,
+            "calls": 1,
+            "positions": 43,
+            "scores": [
+              -2.7165937423706055,
+              -2.2790937423706055
+            ]
+          },
+          {
+            "id": 2653,
+            "ms": 66.10051298048347,
+            "outcome": 1,
+            "tokens": 123,
+            "calls": 1,
+            "positions": 123,
+            "scores": [
+              -6.508533477783203,
+              -5.086658477783203
+            ]
+          },
+          {
+            "id": 2662,
+            "ms": 62.12746596429497,
+            "outcome": 1,
+            "tokens": 118,
+            "calls": 1,
+            "positions": 118,
+            "scores": [
+              -5.7605414390563965,
+              -5.4480414390563965
+            ]
+          }
+        ],
+        [
+          {
+            "id": 728,
+            "ms": 61.017950996756554,
+            "outcome": 0,
+            "tokens": 107,
+            "calls": 1,
+            "positions": 107,
+            "scores": [
+              -3.527162790298462,
+              -4.183412551879883
+            ]
+          },
+          {
+            "id": 2437,
+            "ms": 62.109341961331666,
+            "outcome": 1,
+            "tokens": 108,
+            "calls": 1,
+            "positions": 108,
+            "scores": [
+              -4.982827186584473,
+              -3.7953274250030518
+            ]
+          },
+          {
+            "id": 2659,
+            "ms": 67.28477007709444,
+            "outcome": 1,
+            "tokens": 77,
+            "calls": 1,
+            "positions": 77,
+            "scores": [
+              -6.943395137786865,
+              -6.224645137786865
+            ]
+          },
+          {
+            "id": 1818,
+            "ms": 68.76655202358961,
+            "outcome": 1,
+            "tokens": 145,
+            "calls": 1,
+            "positions": 145,
+            "scores": [
+              -7.200930118560791,
+              -6.779055118560791
+            ]
+          },
+          {
+            "id": 2133,
+            "ms": 69.87075600773096,
+            "outcome": 1,
+            "tokens": 204,
+            "calls": 1,
+            "positions": 204,
+            "scores": [
+              -7.112574100494385,
+              -6.050074100494385
+            ]
+          },
+          {
+            "id": 440,
+            "ms": 67.59355601388961,
+            "outcome": 0,
+            "tokens": 136,
+            "calls": 1,
+            "positions": 136,
+            "scores": [
+              -2.0902645587921143,
+              -3.4027645587921143
+            ]
+          },
+          {
+            "id": 2483,
+            "ms": 68.9370249165222,
+            "outcome": 0,
+            "tokens": 138,
+            "calls": 1,
+            "positions": 138,
+            "scores": [
+              -2.715989589691162,
+              -3.153489589691162
+            ]
+          },
+          {
+            "id": 753,
+            "ms": 68.9299920341,
+            "outcome": 0,
+            "tokens": 153,
+            "calls": 1,
+            "positions": 153,
+            "scores": [
+              -4.649201393127441,
+              -4.961701393127441
+            ]
+          },
+          {
+            "id": 2459,
+            "ms": 67.27170501835644,
+            "outcome": 0,
+            "tokens": 139,
+            "calls": 1,
+            "positions": 139,
+            "scores": [
+              -4.868789196014404,
+              -4.931289196014404
+            ]
+          },
+          {
+            "id": 112,
+            "ms": 66.73777208197862,
+            "outcome": 1,
+            "tokens": 107,
+            "calls": 1,
+            "positions": 107,
+            "scores": [
+              -7.000276565551758,
+              -6.531526565551758
+            ]
+          }
+        ]
+      ],
+      "peak": 2916021248,
+      "peak_reserved": 3160408064
+    },
+    "text": {
+      "passes": [
+        [
+          {
+            "id": 540,
+            "ms": 137.6588719431311,
+            "outcome": 1272.625035227763,
+            "tokens": 293,
+            "calls": 2,
+            "positions": 324
+          },
+          {
+            "id": 949,
+            "ms": 67.3836279893294,
+            "outcome": 798.1019961599015,
+            "tokens": 147,
+            "calls": 1,
+            "positions": 147
+          },
+          {
+            "id": 1536,
+            "ms": 208.3077640272677,
+            "outcome": 1927.1470869218886,
+            "tokens": 554,
+            "calls": 3,
+            "positions": 616
+          },
+          {
+            "id": 1027,
+            "ms": 149.22081609256566,
+            "outcome": 2315.4343155253237,
+            "tokens": 474,
+            "calls": 2,
+            "positions": 505
+          },
+          {
+            "id": 1251,
+            "ms": 216.80013602599502,
+            "outcome": 2193.0075877091836,
+            "tokens": 592,
+            "calls": 3,
+            "positions": 654
+          },
+          {
+            "id": 199,
+            "ms": 133.78665607888252,
+            "outcome": 1204.5486131741382,
+            "tokens": 258,
+            "calls": 2,
+            "positions": 289
+          },
+          {
+            "id": 680,
+            "ms": 147.81813602894545,
+            "outcome": 1906.6697813522003,
+            "tokens": 466,
+            "calls": 2,
+            "positions": 497
+          },
+          {
+            "id": 1582,
+            "ms": 590.030224993825,
+            "outcome": 7253.32181804394,
+            "tokens": 1742,
+            "calls": 8,
+            "positions": 1959
+          },
+          {
+            "id": 53,
+            "ms": 143.4369640192017,
+            "outcome": 3068.2798558481204,
+            "tokens": 411,
+            "calls": 2,
+            "positions": 442
+          },
+          {
+            "id": 999,
+            "ms": 71.17100397590548,
+            "outcome": 952.8375553739187,
+            "tokens": 215,
+            "calls": 1,
+            "positions": 215
+          },
+          {
+            "id": 1244,
+            "ms": 145.7524870056659,
+            "outcome": 1474.7786272969358,
+            "tokens": 447,
+            "calls": 2,
+            "positions": 478
+          },
+          {
+            "id": 1262,
+            "ms": 287.6180289313197,
+            "outcome": 2718.4276375144727,
+            "tokens": 707,
+            "calls": 4,
+            "positions": 800
+          },
+          {
+            "id": 276,
+            "ms": 70.26428205426782,
+            "outcome": 797.9698254289216,
+            "tokens": 191,
+            "calls": 1,
+            "positions": 191
+          },
+          {
+            "id": 888,
+            "ms": 70.38840907625854,
+            "outcome": 1001.8305420560605,
+            "tokens": 188,
+            "calls": 1,
+            "positions": 188
+          },
+          {
+            "id": 566,
+            "ms": 140.79571305774152,
+            "outcome": 1560.3210477406417,
+            "tokens": 282,
+            "calls": 2,
+            "positions": 313
+          },
+          {
+            "id": 480,
+            "ms": 219.87686201464385,
+            "outcome": 2546.7535675548706,
+            "tokens": 613,
+            "calls": 3,
+            "positions": 675
+          },
+          {
+            "id": 1195,
+            "ms": 297.7689759572968,
+            "outcome": 3455.793079971001,
+            "tokens": 886,
+            "calls": 4,
+            "positions": 979
+          },
+          {
+            "id": 1444,
+            "ms": 446.3926409371197,
+            "outcome": 4096.650078158171,
+            "tokens": 1361,
+            "calls": 6,
+            "positions": 1516
+          },
+          {
+            "id": 360,
+            "ms": 72.21232890151441,
+            "outcome": 1270.8443846469002,
+            "tokens": 227,
+            "calls": 1,
+            "positions": 227
+          },
+          {
+            "id": 477,
+            "ms": 142.83576305024326,
+            "outcome": 2284.442964791618,
+            "tokens": 402,
+            "calls": 2,
+            "positions": 433
+          },
+          {
+            "id": 743,
+            "ms": 70.50780497957021,
+            "outcome": 847.129852668471,
+            "tokens": 205,
+            "calls": 1,
+            "positions": 205
+          },
+          {
+            "id": 24,
+            "ms": 75.38788300007582,
+            "outcome": 1188.1132559038133,
+            "tokens": 255,
+            "calls": 1,
+            "positions": 255
+          },
+          {
+            "id": 385,
+            "ms": 144.26003606058657,
+            "outcome": 2434.152690133945,
+            "tokens": 390,
+            "calls": 2,
+            "positions": 421
+          },
+          {
+            "id": 943,
+            "ms": 136.8733219569549,
+            "outcome": 1694.6883576476748,
+            "tokens": 294,
+            "calls": 2,
+            "positions": 325
+          },
+          {
+            "id": 180,
+            "ms": 137.0042689377442,
+            "outcome": 1667.1850462181496,
+            "tokens": 297,
+            "calls": 2,
+            "positions": 328
+          },
+          {
+            "id": 1238,
+            "ms": 217.87935309112072,
+            "outcome": 2070.868095685486,
+            "tokens": 628,
+            "calls": 3,
+            "positions": 690
+          },
+          {
+            "id": 1607,
+            "ms": 221.19021497201174,
+            "outcome": 2669.7759442115926,
+            "tokens": 669,
+            "calls": 3,
+            "positions": 731
+          },
+          {
+            "id": 690,
+            "ms": 134.9926240509376,
+            "outcome": 2389.2283341715174,
+            "tokens": 338,
+            "calls": 2,
+            "positions": 369
+          },
+          {
+            "id": 522,
+            "ms": 142.0492409961298,
+            "outcome": 2002.8690283325313,
+            "tokens": 366,
+            "calls": 2,
+            "positions": 397
+          },
+          {
+            "id": 720,
+            "ms": 142.72044401150197,
+            "outcome": 1153.7601148902727,
+            "tokens": 319,
+            "calls": 2,
+            "positions": 350
+          },
+          {
+            "id": 1528,
+            "ms": 223.60913397278637,
+            "outcome": 2380.8575945887223,
+            "tokens": 667,
+            "calls": 3,
+            "positions": 729
+          },
+          {
+            "id": 1014,
+            "ms": 73.53139098268002,
+            "outcome": 1381.8274694263016,
+            "tokens": 236,
+            "calls": 1,
+            "positions": 236
+          },
+          {
+            "id": 1448,
+            "ms": 737.7055189572275,
+            "outcome": 9544.741962132885,
+            "tokens": 2148,
+            "calls": 10,
+            "positions": 2427
+          },
+          {
+            "id": 684,
+            "ms": 72.34799605794251,
+            "outcome": 1176.2427216586864,
+            "tokens": 228,
+            "calls": 1,
+            "positions": 228
+          },
+          {
+            "id": 6,
+            "ms": 74.07150603830814,
+            "outcome": 962.6632736864575,
+            "tokens": 245,
+            "calls": 1,
+            "positions": 245
+          },
+          {
+            "id": 236,
+            "ms": 134.67579300049692,
+            "outcome": 1391.630887780399,
+            "tokens": 272,
+            "calls": 2,
+            "positions": 303
+          },
+          {
+            "id": 419,
+            "ms": 135.10810304433107,
+            "outcome": 1236.5704161906494,
+            "tokens": 276,
+            "calls": 2,
+            "positions": 307
+          },
+          {
+            "id": 244,
+            "ms": 71.48455793503672,
+            "outcome": 932.7299932415287,
+            "tokens": 206,
+            "calls": 1,
+            "positions": 206
+          },
+          {
+            "id": 1370,
+            "ms": 296.59837600775063,
+            "outcome": 2605.3054655443084,
+            "tokens": 890,
+            "calls": 4,
+            "positions": 983
+          },
+          {
+            "id": 156,
+            "ms": 137.15608802158386,
+            "outcome": 1416.1786291997046,
+            "tokens": 310,
+            "calls": 2,
+            "positions": 341
+          },
+          {
+            "id": 398,
+            "ms": 73.79255595151335,
+            "outcome": 1045.1577983295158,
+            "tokens": 240,
+            "calls": 1,
+            "positions": 240
+          },
+          {
+            "id": 819,
+            "ms": 71.28775399178267,
+            "outcome": 817.2657835456943,
+            "tokens": 211,
+            "calls": 1,
+            "positions": 211
+          },
+          {
+            "id": 1107,
+            "ms": 143.87915190309286,
+            "outcome": 2314.0948210818424,
+            "tokens": 420,
+            "calls": 2,
+            "positions": 451
+          },
+          {
+            "id": 338,
+            "ms": 68.42289899941534,
+            "outcome": 565.3228343140452,
+            "tokens": 192,
+            "calls": 1,
+            "positions": 192
+          },
+          {
+            "id": 839,
+            "ms": 210.72135295253247,
+            "outcome": 2447.310942413615,
+            "tokens": 554,
+            "calls": 3,
+            "positions": 616
+          },
+          {
+            "id": 1319,
+            "ms": 219.04100698884577,
+            "outcome": 1892.175688916414,
+            "tokens": 650,
+            "calls": 3,
+            "positions": 712
+          },
+          {
+            "id": 1140,
+            "ms": 217.47961500659585,
+            "outcome": 2288.891333204437,
+            "tokens": 589,
+            "calls": 3,
+            "positions": 651
+          },
+          {
+            "id": 714,
+            "ms": 139.6415929775685,
+            "outcome": 1371.1495701994315,
+            "tokens": 267,
+            "calls": 2,
+            "positions": 298
+          },
+          {
+            "id": 1283,
+            "ms": 668.0091030430049,
+            "outcome": 8483.618890496266,
+            "tokens": 1958,
+            "calls": 9,
+            "positions": 2206
+          },
+          {
+            "id": 343,
+            "ms": 135.57390600908548,
+            "outcome": 1549.2995189221806,
+            "tokens": 306,
+            "calls": 2,
+            "positions": 337
+          }
+        ],
+        [
+          {
+            "id": 999,
+            "ms": 71.3611040264368,
+            "outcome": 952.8375553739187,
+            "tokens": 215,
+            "calls": 1,
+            "positions": 215
+          },
+          {
+            "id": 53,
+            "ms": 144.33809299953282,
+            "outcome": 3068.2798558481204,
+            "tokens": 411,
+            "calls": 2,
+            "positions": 442
+          },
+          {
+            "id": 1582,
+            "ms": 592.6597330253571,
+            "outcome": 7253.32181804394,
+            "tokens": 1742,
+            "calls": 8,
+            "positions": 1959
+          },
+          {
+            "id": 680,
+            "ms": 149.1458339150995,
+            "outcome": 1906.6697813522003,
+            "tokens": 466,
+            "calls": 2,
+            "positions": 497
+          },
+          {
+            "id": 199,
+            "ms": 133.62035003956407,
+            "outcome": 1204.5486131741382,
+            "tokens": 258,
+            "calls": 2,
+            "positions": 289
+          },
+          {
+            "id": 1251,
+            "ms": 216.05248795822263,
+            "outcome": 2193.0075877091836,
+            "tokens": 592,
+            "calls": 3,
+            "positions": 654
+          },
+          {
+            "id": 1027,
+            "ms": 149.17104307096452,
+            "outcome": 2315.4343155253237,
+            "tokens": 474,
+            "calls": 2,
+            "positions": 505
+          },
+          {
+            "id": 1536,
+            "ms": 209.76551005151123,
+            "outcome": 1927.1470869218886,
+            "tokens": 554,
+            "calls": 3,
+            "positions": 616
+          },
+          {
+            "id": 949,
+            "ms": 67.09140306338668,
+            "outcome": 798.1019961599015,
+            "tokens": 147,
+            "calls": 1,
+            "positions": 147
+          },
+          {
+            "id": 540,
+            "ms": 135.0039349636063,
+            "outcome": 1272.625035227763,
+            "tokens": 293,
+            "calls": 2,
+            "positions": 324
+          }
+        ]
+      ],
+      "peak": 3003527168,
+      "peak_reserved": 3286237184
+    },
+    "logic": {
+      "passes": [
+        [
+          {
+            "id": 361,
+            "ms": 67.61340401135385,
+            "outcome": 0,
+            "tokens": 173,
+            "calls": 1,
+            "positions": 173,
+            "scores": [
+              -1.0310845375061035,
+              -1.8435845375061035,
+              -2.2185845375061035,
+              -2.5935845375061035,
+              -2.4685845375061035,
+              -2.3435845375061035
+            ]
+          },
+          {
+            "id": 380,
+            "ms": 67.94990203343332,
+            "outcome": 0,
+            "tokens": 188,
+            "calls": 1,
+            "positions": 188,
+            "scores": [
+              -1.014953851699829,
+              -2.139953851699829,
+              -1.889953851699829,
+              -2.327453851699829,
+              -2.577453851699829,
+              -2.327453851699829
+            ]
+          },
+          {
+            "id": 534,
+            "ms": 66.83144997805357,
+            "outcome": 0,
+            "tokens": 167,
+            "calls": 1,
+            "positions": 167,
+            "scores": [
+              -1.3373525142669678,
+              -2.2123525142669678,
+              -2.3373525142669678,
+              -2.3998525142669678,
+              -2.0248525142669678,
+              -1.6498525142669678
+            ]
+          },
+          {
+            "id": 550,
+            "ms": 67.74980307091027,
+            "outcome": 0,
+            "tokens": 188,
+            "calls": 1,
+            "positions": 188,
+            "scores": [
+              -1.2277249097824097,
+              -2.102725028991699,
+              -2.290225028991699,
+              -2.602725028991699,
+              -1.7277249097824097,
+              -1.9152249097824097
+            ]
+          },
+          {
+            "id": 385,
+            "ms": 69.5720799267292,
+            "outcome": 0,
+            "tokens": 214,
+            "calls": 1,
+            "positions": 214,
+            "scores": [
+              -1.3007681369781494,
+              -2.1132681369781494,
+              -1.8632681369781494,
+              -2.0507681369781494,
+              -2.3007681369781494,
+              -2.2382681369781494
+            ]
+          },
+          {
+            "id": 424,
+            "ms": 67.6505439914763,
+            "outcome": 0,
+            "tokens": 179,
+            "calls": 1,
+            "positions": 179,
+            "scores": [
+              -1.256503939628601,
+              -2.3190040588378906,
+              -2.2565040588378906,
+              -2.6940040588378906,
+              -1.506503939628601,
+              -2.2565040588378906
+            ]
+          },
+          {
+            "id": 435,
+            "ms": 66.48333999328315,
+            "outcome": 0,
+            "tokens": 168,
+            "calls": 1,
+            "positions": 168,
+            "scores": [
+              -1.0963999032974243,
+              -2.0963997840881348,
+              -2.0963997840881348,
+              -2.4088997840881348,
+              -2.2213997840881348,
+              -2.4713997840881348
+            ]
+          },
+          {
+            "id": 485,
+            "ms": 66.85423396993428,
+            "outcome": 0,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -1.077425241470337,
+              -1.764925241470337,
+              -1.952425241470337,
+              -2.452425241470337,
+              -2.452425241470337,
+              -2.389925241470337
+            ]
+          },
+          {
+            "id": 357,
+            "ms": 67.93654698412865,
+            "outcome": 0,
+            "tokens": 186,
+            "calls": 1,
+            "positions": 186,
+            "scores": [
+              -1.378454566001892,
+              -1.940954566001892,
+              -2.2534546852111816,
+              -2.0659546852111816,
+              -2.0034546852111816,
+              -2.0034546852111816
+            ]
+          },
+          {
+            "id": 593,
+            "ms": 66.73963600769639,
+            "outcome": 0,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -1.2327144145965576,
+              -1.9202144145965576,
+              -2.0452144145965576,
+              -2.2327144145965576,
+              -2.3577144145965576,
+              -2.0452144145965576
+            ]
+          },
+          {
+            "id": 405,
+            "ms": 69.65893402229995,
+            "outcome": 0,
+            "tokens": 214,
+            "calls": 1,
+            "positions": 214,
+            "scores": [
+              -1.2898859977722168,
+              -2.164885997772217,
+              -1.9773859977722168,
+              -2.227385997772217,
+              -2.602385997772217,
+              -1.9148859977722168
+            ]
+          },
+          {
+            "id": 418,
+            "ms": 68.00064898561686,
+            "outcome": 0,
+            "tokens": 183,
+            "calls": 1,
+            "positions": 183,
+            "scores": [
+              -0.938674807548523,
+              -2.1886749267578125,
+              -2.4386749267578125,
+              -2.9386749267578125,
+              -1.813674807548523,
+              -2.5636749267578125
+            ]
+          },
+          {
+            "id": 503,
+            "ms": 67.96317698899657,
+            "outcome": 0,
+            "tokens": 200,
+            "calls": 1,
+            "positions": 200,
+            "scores": [
+              -1.2470340728759766,
+              -1.9345340728759766,
+              -2.0595340728759766,
+              -2.2470340728759766,
+              -2.3095340728759766,
+              -1.9345340728759766
+            ]
+          },
+          {
+            "id": 343,
+            "ms": 67.81288306228817,
+            "outcome": 0,
+            "tokens": 182,
+            "calls": 1,
+            "positions": 182,
+            "scores": [
+              -1.274791955947876,
+              -2.087291955947876,
+              -1.837291955947876,
+              -2.399791955947876,
+              -2.274791955947876,
+              -2.024791955947876
+            ]
+          },
+          {
+            "id": 469,
+            "ms": 66.75930402707309,
+            "outcome": 0,
+            "tokens": 158,
+            "calls": 1,
+            "positions": 158,
+            "scores": [
+              -1.3752872943878174,
+              -2.0002872943878174,
+              -2.0627872943878174,
+              -2.0002872943878174,
+              -2.2502872943878174,
+              -2.0002872943878174
+            ]
+          },
+          {
+            "id": 365,
+            "ms": 67.09221506025642,
+            "outcome": 0,
+            "tokens": 164,
+            "calls": 1,
+            "positions": 164,
+            "scores": [
+              -1.0635778903961182,
+              -1.9385778903961182,
+              -2.313577890396118,
+              -2.188577890396118,
+              -2.313577890396118,
+              -2.563577890396118
+            ]
+          },
+          {
+            "id": 558,
+            "ms": 66.73561793286353,
+            "outcome": 0,
+            "tokens": 149,
+            "calls": 1,
+            "positions": 149,
+            "scores": [
+              -1.150303840637207,
+              -1.900303840637207,
+              -1.587803840637207,
+              -2.462803840637207,
+              -2.837803840637207,
+              -6.087803840637207
+            ]
+          },
+          {
+            "id": 317,
+            "ms": 66.84581690933555,
+            "outcome": 0,
+            "tokens": 168,
+            "calls": 1,
+            "positions": 168,
+            "scores": [
+              -1.0121973752975464,
+              -1.9496973752975464,
+              -2.324697494506836,
+              -2.512197494506836,
+              -3.074697494506836,
+              -1.8871973752975464
+            ]
+          },
+          {
+            "id": 446,
+            "ms": 68.49783100187778,
+            "outcome": 0,
+            "tokens": 202,
+            "calls": 1,
+            "positions": 202,
+            "scores": [
+              -1.256906509399414,
+              -1.819406509399414,
+              -1.944406509399414,
+              -2.256906509399414,
+              -2.319406509399414,
+              -2.131906509399414
+            ]
+          },
+          {
+            "id": 559,
+            "ms": 69.46686003357172,
+            "outcome": 0,
+            "tokens": 215,
+            "calls": 1,
+            "positions": 215,
+            "scores": [
+              -1.044337511062622,
+              -2.169337511062622,
+              -2.231837511062622,
+              -2.106837511062622,
+              -2.356837511062622,
+              -2.419337511062622
+            ]
+          },
+          {
+            "id": 573,
+            "ms": 66.22871698345989,
+            "outcome": 5,
+            "tokens": 168,
+            "calls": 1,
+            "positions": 168,
+            "scores": [
+              -1.5491764545440674,
+              -2.2991764545440674,
+              -2.1741764545440674,
+              -2.3616764545440674,
+              -2.1116764545440674,
+              -1.4241764545440674
+            ]
+          },
+          {
+            "id": 556,
+            "ms": 67.54563504364341,
+            "outcome": 0,
+            "tokens": 156,
+            "calls": 1,
+            "positions": 156,
+            "scores": [
+              -1.2180956602096558,
+              -2.0305957794189453,
+              -2.0930957794189453,
+              -2.0930957794189453,
+              -2.1555957794189453,
+              -2.3430957794189453
+            ]
+          },
+          {
+            "id": 328,
+            "ms": 68.4333989629522,
+            "outcome": 0,
+            "tokens": 193,
+            "calls": 1,
+            "positions": 193,
+            "scores": [
+              -1.3317155838012695,
+              -1.8942155838012695,
+              -1.8942155838012695,
+              -2.2067155838012695,
+              -2.2692155838012695,
+              -1.9567155838012695
+            ]
+          },
+          {
+            "id": 495,
+            "ms": 67.19374808017164,
+            "outcome": 0,
+            "tokens": 192,
+            "calls": 1,
+            "positions": 192,
+            "scores": [
+              -1.0755748748779297,
+              -1.8255748748779297,
+              -2.3255748748779297,
+              -2.4505748748779297,
+              -2.2005748748779297,
+              -2.2005748748779297
+            ]
+          },
+          {
+            "id": 369,
+            "ms": 66.76438299473375,
+            "outcome": 0,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -0.9767950773239136,
+              -1.6642950773239136,
+              -2.164295196533203,
+              -2.164295196533203,
+              -2.851795196533203,
+              -3.101795196533203
+            ]
+          },
+          {
+            "id": 415,
+            "ms": 68.16822604741901,
+            "outcome": 0,
+            "tokens": 187,
+            "calls": 1,
+            "positions": 187,
+            "scores": [
+              -1.299202799797058,
+              -2.1117029190063477,
+              -2.2367029190063477,
+              -2.0492029190063477,
+              -1.736702799797058,
+              -2.1117029190063477
+            ]
+          },
+          {
+            "id": 596,
+            "ms": 68.39003798086196,
+            "outcome": 0,
+            "tokens": 198,
+            "calls": 1,
+            "positions": 198,
+            "scores": [
+              -1.2771883010864258,
+              -1.7146883010864258,
+              -1.9646883010864258,
+              -2.152188301086426,
+              -2.527188301086426,
+              -2.277188301086426
+            ]
+          },
+          {
+            "id": 583,
+            "ms": 67.07475194707513,
+            "outcome": 0,
+            "tokens": 175,
+            "calls": 1,
+            "positions": 175,
+            "scores": [
+              -1.3745237588882446,
+              -2.062023639678955,
+              -2.062023639678955,
+              -1.5620237588882446,
+              -2.062023639678955,
+              -2.499523639678955
+            ]
+          },
+          {
+            "id": 313,
+            "ms": 67.75711593218148,
+            "outcome": 0,
+            "tokens": 190,
+            "calls": 1,
+            "positions": 190,
+            "scores": [
+              -0.9889821410179138,
+              -1.8639822006225586,
+              -2.0514822006225586,
+              -2.4264822006225586,
+              -2.9889822006225586,
+              -2.3014822006225586
+            ]
+          },
+          {
+            "id": 371,
+            "ms": 68.89302108902484,
+            "outcome": 0,
+            "tokens": 203,
+            "calls": 1,
+            "positions": 203,
+            "scores": [
+              -1.084854245185852,
+              -2.0223541259765625,
+              -1.959854245185852,
+              -2.4598541259765625,
+              -2.5848541259765625,
+              -2.0848541259765625
+            ]
+          },
+          {
+            "id": 458,
+            "ms": 67.54385202657431,
+            "outcome": 0,
+            "tokens": 180,
+            "calls": 1,
+            "positions": 180,
+            "scores": [
+              -1.1611758470535278,
+              -1.7861758470535278,
+              -1.9736758470535278,
+              -2.5361757278442383,
+              -2.5361757278442383,
+              -2.4111757278442383
+            ]
+          },
+          {
+            "id": 366,
+            "ms": 67.42511608172208,
+            "outcome": 0,
+            "tokens": 189,
+            "calls": 1,
+            "positions": 189,
+            "scores": [
+              -1.147049069404602,
+              -2.1470489501953125,
+              -2.0845489501953125,
+              -2.2095489501953125,
+              -2.2095489501953125,
+              -1.959549069404602
+            ]
+          },
+          {
+            "id": 595,
+            "ms": 66.70965999364853,
+            "outcome": 0,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -1.181643009185791,
+              -2.369143009185791,
+              -2.244143009185791,
+              -1.744143009185791,
+              -2.244143009185791,
+              -2.744143009185791
+            ]
+          },
+          {
+            "id": 391,
+            "ms": 66.92562904208899,
+            "outcome": 0,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -1.2666258811950684,
+              -2.0166258811950684,
+              -2.0166258811950684,
+              -2.5166258811950684,
+              -1.8916258811950684,
+              -2.5791258811950684
+            ]
+          },
+          {
+            "id": 448,
+            "ms": 66.2616390036419,
+            "outcome": 0,
+            "tokens": 168,
+            "calls": 1,
+            "positions": 168,
+            "scores": [
+              -0.9960750341415405,
+              -1.9960750341415405,
+              -1.8710750341415405,
+              -2.55857515335083,
+              -2.80857515335083,
+              -2.24607515335083
+            ]
+          },
+          {
+            "id": 410,
+            "ms": 68.94847704097629,
+            "outcome": 0,
+            "tokens": 181,
+            "calls": 1,
+            "positions": 181,
+            "scores": [
+              -1.1330591440200806,
+              -1.8830591440200806,
+              -1.9455591440200806,
+              -2.320559024810791,
+              -2.570559024810791,
+              -2.133059024810791
+            ]
+          },
+          {
+            "id": 356,
+            "ms": 67.39125191234052,
+            "outcome": 0,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -1.1835598945617676,
+              -2.1835598945617676,
+              -2.1210598945617676,
+              -2.3710598945617676,
+              -1.9335598945617676,
+              -2.0585598945617676
+            ]
+          },
+          {
+            "id": 571,
+            "ms": 68.83490097243339,
+            "outcome": 0,
+            "tokens": 178,
+            "calls": 1,
+            "positions": 178,
+            "scores": [
+              -1.1089774370193481,
+              -1.7964774370193481,
+              -2.2964773178100586,
+              -2.6089773178100586,
+              -2.7339773178100586,
+              -1.9214774370193481
+            ]
+          },
+          {
+            "id": 525,
+            "ms": 67.56016309373081,
+            "outcome": 0,
+            "tokens": 162,
+            "calls": 1,
+            "positions": 162,
+            "scores": [
+              -1.164332389831543,
+              -2.101832389831543,
+              -2.164332389831543,
+              -1.976832389831543,
+              -1.976832389831543,
+              -2.351832389831543
+            ]
+          },
+          {
+            "id": 400,
+            "ms": 66.6516589699313,
+            "outcome": 0,
+            "tokens": 153,
+            "calls": 1,
+            "positions": 153,
+            "scores": [
+              -1.0540621280670166,
+              -1.9290621280670166,
+              -2.0540621280670166,
+              -2.3665621280670166,
+              -2.4290621280670166,
+              -2.4290621280670166
+            ]
+          },
+          {
+            "id": 506,
+            "ms": 68.51484393700957,
+            "outcome": 0,
+            "tokens": 191,
+            "calls": 1,
+            "positions": 191,
+            "scores": [
+              -1.0592352151870728,
+              -1.8092352151870728,
+              -1.9967352151870728,
+              -2.309235095977783,
+              -2.684235095977783,
+              -2.309235095977783
+            ]
+          },
+          {
+            "id": 443,
+            "ms": 67.94371106661856,
+            "outcome": 0,
+            "tokens": 164,
+            "calls": 1,
+            "positions": 164,
+            "scores": [
+              -1.5138953924179077,
+              -2.2638955116271973,
+              -2.1388955116271973,
+              -1.8263953924179077,
+              -1.9513953924179077,
+              -1.8263953924179077
+            ]
+          },
+          {
+            "id": 530,
+            "ms": 67.9466959554702,
+            "outcome": 0,
+            "tokens": 183,
+            "calls": 1,
+            "positions": 183,
+            "scores": [
+              -1.3819708824157715,
+              -1.8194708824157715,
+              -2.1319708824157715,
+              -1.9444708824157715,
+              -2.1944708824157715,
+              -2.1944708824157715
+            ]
+          },
+          {
+            "id": 481,
+            "ms": 67.54539499524981,
+            "outcome": 0,
+            "tokens": 170,
+            "calls": 1,
+            "positions": 170,
+            "scores": [
+              -1.2392170429229736,
+              -2.0517170429229736,
+              -2.1142170429229736,
+              -2.1142170429229736,
+              -2.7392170429229736,
+              -1.9892170429229736
+            ]
+          },
+          {
+            "id": 514,
+            "ms": 66.81822601240128,
+            "outcome": 0,
+            "tokens": 169,
+            "calls": 1,
+            "positions": 169,
+            "scores": [
+              -1.0223560333251953,
+              -1.8348560333251953,
+              -2.1473560333251953,
+              -2.7723560333251953,
+              -2.4598560333251953,
+              -2.5223560333251953
+            ]
+          },
+          {
+            "id": 599,
+            "ms": 69.6467220550403,
+            "outcome": 0,
+            "tokens": 213,
+            "calls": 1,
+            "positions": 213,
+            "scores": [
+              -1.2668192386627197,
+              -2.0793192386627197,
+              -2.2043192386627197,
+              -2.3918192386627197,
+              -2.3918192386627197,
+              -1.7043192386627197
+            ]
+          },
+          {
+            "id": 497,
+            "ms": 67.65814905520529,
+            "outcome": 0,
+            "tokens": 178,
+            "calls": 1,
+            "positions": 178,
+            "scores": [
+              -1.289435625076294,
+              -1.789435625076294,
+              -1.914435625076294,
+              -1.976935625076294,
+              -2.101935625076294,
+              -2.539435625076294
+            ]
+          },
+          {
+            "id": 588,
+            "ms": 67.7999269682914,
+            "outcome": 0,
+            "tokens": 178,
+            "calls": 1,
+            "positions": 178,
+            "scores": [
+              -1.1450645923614502,
+              -1.9575645923614502,
+              -1.8950645923614502,
+              -2.08256459236145,
+              -2.08256459236145,
+              -2.58256459236145
+            ]
+          },
+          {
+            "id": 402,
+            "ms": 66.93146005272865,
+            "outcome": 0,
+            "tokens": 173,
+            "calls": 1,
+            "positions": 173,
+            "scores": [
+              -1.189527988433838,
+              -1.939527988433838,
+              -2.002027988433838,
+              -2.314527988433838,
+              -2.564527988433838,
+              -2.377027988433838
+            ]
+          },
+          {
+            "id": 477,
+            "ms": 66.58628501463681,
+            "outcome": 0,
+            "tokens": 158,
+            "calls": 1,
+            "positions": 158,
+            "scores": [
+              -1.0869762897491455,
+              -1.9619762897491455,
+              -2.3369762897491455,
+              -2.3369762897491455,
+              -2.2119762897491455,
+              -2.2119762897491455
+            ]
+          }
+        ],
+        [
+          {
+            "id": 593,
+            "ms": 66.60443998407573,
+            "outcome": 0,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -1.2327144145965576,
+              -1.9202144145965576,
+              -2.0452144145965576,
+              -2.2327144145965576,
+              -2.3577144145965576,
+              -2.0452144145965576
+            ]
+          },
+          {
+            "id": 357,
+            "ms": 67.48952891211957,
+            "outcome": 0,
+            "tokens": 186,
+            "calls": 1,
+            "positions": 186,
+            "scores": [
+              -1.378454566001892,
+              -1.940954566001892,
+              -2.2534546852111816,
+              -2.0659546852111816,
+              -2.0034546852111816,
+              -2.0034546852111816
+            ]
+          },
+          {
+            "id": 485,
+            "ms": 66.5187370032072,
+            "outcome": 0,
+            "tokens": 163,
+            "calls": 1,
+            "positions": 163,
+            "scores": [
+              -1.077425241470337,
+              -1.764925241470337,
+              -1.952425241470337,
+              -2.452425241470337,
+              -2.452425241470337,
+              -2.389925241470337
+            ]
+          },
+          {
+            "id": 435,
+            "ms": 66.62427703849971,
+            "outcome": 0,
+            "tokens": 168,
+            "calls": 1,
+            "positions": 168,
+            "scores": [
+              -1.0963999032974243,
+              -2.0963997840881348,
+              -2.0963997840881348,
+              -2.4088997840881348,
+              -2.2213997840881348,
+              -2.4713997840881348
+            ]
+          },
+          {
+            "id": 424,
+            "ms": 67.21443601418287,
+            "outcome": 0,
+            "tokens": 179,
+            "calls": 1,
+            "positions": 179,
+            "scores": [
+              -1.256503939628601,
+              -2.3190040588378906,
+              -2.2565040588378906,
+              -2.6940040588378906,
+              -1.506503939628601,
+              -2.2565040588378906
+            ]
+          },
+          {
+            "id": 385,
+            "ms": 70.30009105801582,
+            "outcome": 0,
+            "tokens": 214,
+            "calls": 1,
+            "positions": 214,
+            "scores": [
+              -1.3007681369781494,
+              -2.1132681369781494,
+              -1.8632681369781494,
+              -2.0507681369781494,
+              -2.3007681369781494,
+              -2.2382681369781494
+            ]
+          },
+          {
+            "id": 550,
+            "ms": 67.78653198853135,
+            "outcome": 0,
+            "tokens": 188,
+            "calls": 1,
+            "positions": 188,
+            "scores": [
+              -1.2277249097824097,
+              -2.102725028991699,
+              -2.290225028991699,
+              -2.602725028991699,
+              -1.7277249097824097,
+              -1.9152249097824097
+            ]
+          },
+          {
+            "id": 534,
+            "ms": 66.52968795970082,
+            "outcome": 0,
+            "tokens": 167,
+            "calls": 1,
+            "positions": 167,
+            "scores": [
+              -1.3373525142669678,
+              -2.2123525142669678,
+              -2.3373525142669678,
+              -2.3998525142669678,
+              -2.0248525142669678,
+              -1.6498525142669678
+            ]
+          },
+          {
+            "id": 380,
+            "ms": 67.56498198956251,
+            "outcome": 0,
+            "tokens": 188,
+            "calls": 1,
+            "positions": 188,
+            "scores": [
+              -1.014953851699829,
+              -2.139953851699829,
+              -1.889953851699829,
+              -2.327453851699829,
+              -2.577453851699829,
+              -2.327453851699829
+            ]
+          },
+          {
+            "id": 361,
+            "ms": 67.25531490519643,
+            "outcome": 0,
+            "tokens": 173,
+            "calls": 1,
+            "positions": 173,
+            "scores": [
+              -1.0310845375061035,
+              -1.8435845375061035,
+              -2.2185845375061035,
+              -2.5935845375061035,
+              -2.4685845375061035,
+              -2.3435845375061035
+            ]
+          }
+        ]
+      ],
+      "peak": 2916630528,
+      "peak_reserved": 3286237184
+    }
+  }
+}

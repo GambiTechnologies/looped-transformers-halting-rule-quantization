@@ -8,6 +8,8 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
+**What do extra loops buy at 16 bits?** In a [six-domain follow-up](DOMAINS_RESULTS.md), four loops improved accuracy over one loop by 8.1 to 19.7 percentage points on four held-out tasks. Text prediction improved too. Ouro occupied 3,182 MiB of GPU memory after warmup at one loop and 3,184 MiB at four. Median requests took 3.3 to 3.8 times as long. Three loops captured most of the accuracy gain. The [protocol](domains_protocol.md) explains why the sixth task, deduction, stayed in development.
+
 **Does quantization cost less?** On our RTX 3070, packing the model reduced its state size by 63.1%. At four loops it took 32.1% more GPU time per correct answer. [The hardware comparison](ARC2_RESULTS.md#is-quantization-cheaper-here) covers memory and time. We [traced a large energy discrepancy to frequent counter queries](ENERGY3_RESULTS.md). Two throughput checks still failed, so electricity savings remain unknown.
 
 **How does Ouro compare with other models at 16 bits?** We ran [four base models on the same 37 recent math questions](RESIDENCY_RESULTS.md). Ouro got 4 right and occupied 3,190 MiB of GPU memory after warmup. Falcon-H1 got 6 right and occupied 4,646 MiB, rising to 6,184 MiB after the first pass. Qwen was fastest and Granite used the least memory. The scores were too low to establish which architecture gives better accuracy for the memory it uses.
