@@ -1,0 +1,18 @@
+{
+  "start_utc_before_launch": "2026-12-29T01:38:04.726390+00:00",
+  "stopped_by_utc": "2026-12-29T01:52:24Z",
+  "exit_code": 143,
+  "last_process": "granite",
+  "status": "interrupted",
+  "completed": [
+    "ouro1",
+    "ouro2",
+    "ouro3",
+    "ouro4",
+    "qwen"
+  ],
+  "reason": "SIGTERM, cause unknown",
+  "charged_upper_bound_s": 900,
+  "restart_runtime_limit_s": 2690,
+  "scope": "Entire attempt excluded"
+}
