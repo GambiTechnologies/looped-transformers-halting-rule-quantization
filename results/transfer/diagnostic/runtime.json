@@ -1,0 +1,33 @@
+{
+  "rates": {
+    "trace": {
+      "wall": 0.09301836777722226,
+      "cpu": 0.09307526576388889
+    },
+    "span": {
+      "wall": 0.0798612128444448,
+      "cpu": 0.07991779749999997
+    }
+  },
+  "start_gpu": "595.112.07, 1725 MHz, 6801 MHz, 50, 7130 MiB, 17.68 W",
+  "end_gpu": "595.112.07, 1935 MHz, 6801 MHz, 71, 2998 MiB, 218.62 W",
+  "warmup_s": 3.2769422980018135,
+  "peak_bytes": 4221645824,
+  "weights": {
+    "bf16": {
+      "bytes": 2869305346,
+      "packed": 0,
+      "packed_hash": null
+    },
+    "loop": {
+      "bytes": 1058152450,
+      "packed": 168,
+      "packed_hash": "19a10c66ba2218ccd6d994d55e967390f51d1230ebdf3a30590da92f514a6317"
+    },
+    "rtn": {
+      "bytes": 1058152450,
+      "packed": 168,
+      "packed_hash": "28d7309d7ef9bcf92c1e15b4b356c67f631106b927e4df12812fdea4ef56e0ec"
+    }
+  }
+}
