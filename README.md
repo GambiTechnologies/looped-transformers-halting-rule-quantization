@@ -8,7 +8,7 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
-**Would the same cutoffs behave this way on another set of questions?** The [SciQ replication](transfer_protocol.md) keeps both rules fitted on ARC. It varies the displayed labels separately from answer order, scores answers without letters and checks another rounding method.
+**Would the same cutoffs behave this way on another set of questions?** The [SciQ replication](transfer_protocol.md) keeps both rules fitted on ARC. It varies the displayed labels separately from answer order, scores answers without letters and checks another rounding method. The [offline audit](TRANSFER_RESULTS.md) separates changing the amount of work from choosing which questions get it.
 
 **What do extra loops buy at 16 bits?** In a [six-domain follow-up](DOMAINS_RESULTS.md), four loops improved accuracy over one loop by 8.1 to 19.7 percentage points on four held-out tasks. Text prediction improved too. Ouro occupied 3,182 MiB of GPU memory after warmup at one loop and 3,184 MiB at four. Median requests took 3.3 to 3.8 times as long. Three loops captured most of the accuracy gain. The [protocol](domains_protocol.md) explains why the sixth task, deduction, stayed in development.
 
