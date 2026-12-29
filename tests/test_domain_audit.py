@@ -145,3 +145,28 @@ def test_multitoken_scores_start_after_the_prompt(monkeypatch):
     result = infer(predict, tok, "math", dict(prompt="what", choices=["a", "b"]), {})
     assert result["outcome"] == 0 and result["scores"][0] > -0.01
     assert result["scores"][1] < -19 and result["positions"] == 6
+
+
+def test_exploratory_text_subgroup_weights_bytes_and_ignores_repeats(monkeypatch, tmp_path):
+    import json
+    import domain_diagnostics as study
+
+    monkeypatch.setattr(study, "OUT", tmp_path)
+    monkeypatch.setattr(study, "ARMS", ["ouro3", "ouro4"])
+    monkeypatch.setattr(study, "verify_admission", lambda root: {})
+    monkeypatch.setattr(study, "aggregate", lambda *args: {})
+    monkeypatch.setattr(study, "rows", lambda *args: [dict(source="wiki")] * 2)
+    docs = {0: dict(prompt="π"), 1: dict(prompt="ABC")}
+    monkeypatch.setattr(study, "panel", lambda *args: dict(text=docs))
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test_summary.json").write_text("{}")
+    for arm, loss in [("ouro3", 6), ("ouro4", 5)]:
+        first = [
+            dict(id=1, positions=1, calls=1, outcome=loss),
+            dict(id=0, positions=1, calls=1, outcome=1),
+        ]
+        data = dict(tasks=dict(text=dict(passes=[first, first[:1]])))
+        (tmp_path / "test" / (arm + ".json")).write_text(json.dumps(data))
+    got = study.diagnostics(tmp_path)["text"]
+    assert got["four_minus_three"]["delta"] == pytest.approx(-0.2)
+    assert got["subgroups"]["wiki"] == dict(n=2, denominator=5, score=dict(ouro3=1.4, ouro4=1.2))

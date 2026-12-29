@@ -1,6 +1,6 @@
 # How the halting experiment works
 
-The main experiment runs Ouro on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time. A [separate pilot](#gpu-memory-across-four-base-models) compares Ouro at full depth with three other models.
+The main experiment runs Ouro on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time. A [separate pilot](#gpu-memory-across-four-base-models) compares Ouro at full depth with three other models. A [six-domain follow-up](#comparing-loop-depths-across-six-domains) measures the cost and benefit of each depth with 16-bit weights.
 
 The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
 
@@ -259,3 +259,28 @@ Official integers → CPU grading and paired comparisons ─────→ summ
 The [manifest](data/residency.json) identifies the exact checkpoints, tokenizers, source dates and file hashes. [The runner](residency.py) uses Transformers and the pinned Ouro implementation. It sends only the question and three fixed examples to the model. For example, the unscored warmup asks about 17 boxes of four pencils. A continuation of ` 068` followed by a newline would parse as 68. On a measured question the runner saves the token IDs, first line, stopping reason and times for each pass. The CPU grader checks the repeated output, looks up the official answer by ID and counts the question once. A malformed answer counts as wrong. A file mismatch, missing question or inconsistent repeat invalidates the run.
 
 Each model recomputes the prefix for every token. This removes the need to match different cache implementations and limits the comparison to short uncached requests. The [results](RESIDENCY_RESULTS.md) give the measured memory, accuracy and latency for each checkpoint and explain the impact of Falcon's fallback implementation. The [receipts](results/residency) record memory, temperature and clock snapshots before and after the passes. No hosted inference or online monitoring is involved.
+
+## Comparing loop depths across six domains
+
+The [successor study](domains_protocol.md) asks what a second, third or fourth pass buys in quality and time while Ouro's weights stay resident. The previous pilot used the last pass for every prediction. Here we limit the number of passes before calling the model. The other checkpoints provide comparison points at their native depths. All inference runs locally in BF16 without a cache.
+
+**Inputs, measurement and decisions**
+
+```text
+Six verified public files → grouped rows → fixed development and test IDs
+                                                  │
+  Four model pins → seven separate processes ← development IDs
+                              ↓
+             Per-question scores, memory and times
+                              ↓
+          CPU validation → development decision
+                              ├─ below threshold → preserve unused IDs
+                              └─ eligible → held-out runs → paired report
+```
+
+1. [Data preparation](domains.py) reads [pinned Parquet and JSONL files](data/six_sources.json), validates hashes and recreates [the panel](data/six_panel.json). The same row IDs go to all seven configurations. Questions sharing a source or duplicate key are sampled once. The length check uses each tokenizer. Long documents use overlapping windows, with each token scored once.
+2. [The supervisor](domain_study.py) starts a fresh process per configuration and enforces one deadline for the phase. The [measurement process](domain_measure.py) verifies [model and tokenizer files](data/residency.json). It uses the pinned ByteDance Ouro-1.4B at one through four loops, Qwen2.5-1.5B, IBM Granite 3.0 1B A400M and TII Falcon-H1-1.5B-Base. Selecting an early readout alone would still run all four loops. We check that each depth executes the intended layers and gives the same logits as the reference readout within tolerance.
+3. For example, the synthetic warmup asks about 17 rows of four pencils. We score each candidate as a continuation. If the model assigns the highest summed log probability to 68, its prediction is index zero in that list. The warmup contributes no score. For a measured math problem the runner stores the prediction, all four scores, token and call counts and elapsed time. The grader compares the index with the key. Other tasks predict a conclusion, a yes/no answer, a story ending or a literal program output. The runner never executes benchmark programs. For continuous text the grader divides the total bits needed to predict the text by its byte count.
+4. [CPU replay](domain_report.py) checks the inputs, order, repeat measurements and timing evidence before computing paired differences. An invalid measurement stops publication of a score. A low development score can leave a task out of final evaluation. The frozen decision is checked again before each test process. GPU process snapshots come from `nvidia-smi` between tasks. PyTorch records allocation peaks. Neither represents an exact board-wide peak in production.
+
+The [results and limitations](DOMAINS_RESULTS.md) distinguish development from held-out measurements and list the hardware, software and scoring differences. [Raw receipts](results/domains) support offline checks without a hosted evaluator. There is no online service or continuous monitoring.
