@@ -1,5 +1,7 @@
 # Do halting rules survive quantization?
 
+[**How Weight Quantization Changes Adaptive Computation in Looped Language Models**](paper/halting.pdf) · [Editable Typst source](paper/halting.typ)
+
 A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 
 Research question 1.23 asks what happens to that decision when we **quantize** the model, storing many of its learned numbers (its **weights**) with fewer bits. Can we reuse the original stopping rule? Would adjusting it for the quantized model give better answers in the same amount of time?
@@ -107,6 +109,12 @@ We timed one request at a time, warmed up both models, mixed the order of polici
 These findings cover one model, one GPU and a short-answer format. Full-depth accuracy on the word problems was low. The [full report](CONFIRMATION_RESULTS.md) also compares fixed loop counts and a tighter time limit shared by both precisions. The [16-problem pilot](RESULTS.md) and [300-problem extension](EXTENDED_RESULTS.md) explain how we arrived at this test. Prompts and problem difficulty changed between runs, so we report them separately.
 
 ## Reproduction
+
+To rebuild the paper alone, run the following command from the project root. The Python package `typst` 0.15.2 bundles the Typst 0.15.1 compiler. The source includes the figure and tables. The PDF links to the archived experiments at `d987296`.
+
+```bash
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/halting.typ", output="paper/halting.pdf", ignore_system_fonts=True, timestamp=0)'
+```
 
 Use Linux, Python 3.12, uv, and a CUDA GPU with BF16 and PyTorch packed INT4 support. From a fresh checkout, install the pinned packages, download the exact inputs, and verify all checksums before loading the model's custom Python code.
 
