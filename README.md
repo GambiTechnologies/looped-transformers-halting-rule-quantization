@@ -8,7 +8,9 @@ Research question 1.23 asks what happens to that decision when we **quantize** t
 
 [Read the science results](ARC2_RESULTS.md) · [See the experiment design](arc2_protocol.md) · [Architecture and data flow](ARCHITECTURE.md) · [Reproduction](#reproduction)
 
-**Would the same cutoffs behave this way on another set of questions?** The [SciQ replication](transfer_protocol.md) keeps both rules fitted on ARC. It varies the displayed labels separately from answer order, scores answers without letters and checks another rounding method. The [offline audit](TRANSFER_RESULTS.md) separates changing the amount of work from choosing which questions get it.
+**The change in stopping decisions repeated on a second dataset.** On [900 SciQ questions](TRANSFER_RESULTS.md), the original model stopped at two loops 376 times. With the same cutoffs, the four-bit model did so just 16 times. Always running three loops gave exactly the same 900 answer choices as the transferred rule. The cutoffs recalibrated on ARC gained four correct answers on SciQ at similar latency. We kept both rules frozen.
+
+**The rounding method mattered.** On [300 separate questions](TRANSFER_RESULTS.md#does-the-model-choose-a-letter-or-a-position), we moved the answer letters and texts independently. At loop two our main four-bit recipe picked B 51.5% of the time. Plain rounding picked B 25.9% of the time. The [replication protocol](transfer_protocol.md) explains how we also tested answer texts without letters.
 
 **What do extra loops buy at 16 bits?** In a [six-domain follow-up](DOMAINS_RESULTS.md), four loops improved accuracy over one loop by 8.1 to 19.7 percentage points on four held-out tasks. Text prediction improved too. Ouro occupied 3,182 MiB of GPU memory after warmup at one loop and 3,184 MiB at four. Median requests took 3.3 to 3.8 times as long. Three loops captured most of the accuracy gain. The [protocol](domains_protocol.md) explains why the sixth task, deduction, stayed in development.
 
