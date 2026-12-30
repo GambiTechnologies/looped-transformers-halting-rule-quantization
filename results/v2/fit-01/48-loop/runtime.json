@@ -1,0 +1,70 @@
+{
+  "info": {
+    "weights": {
+      "bytes": 1713643522,
+      "packed": 336,
+      "packed_hash": "df23d3873204e89ae7d4a38f19004e421fc28f5dd5cebc2204d95db6c08c7822"
+    },
+    "load_s": 0.8013678130082553,
+    "conversion_s": 16.581869019995793,
+    "conversion": {
+      "variant": "loop",
+      "projections": 336,
+      "activation_visits": 10752,
+      "oracle_count": 10752,
+      "oracle_max_error": 0.25,
+      "oracle_max_relative_l2": 0.0010557912060018921,
+      "first_layer_s": 0.05160845402861014,
+      "conversion_s": 8.783286699996097
+    },
+    "parity": [
+      {
+        "id": "Mercury_7008435",
+        "max_error": 0.0,
+        "checked": {
+          "fixed_1": 2,
+          "fixed_2": 2,
+          "fixed_3": 2,
+          "fixed_4": 2
+        },
+        "greedy": [
+          422,
+          0
+        ]
+      }
+    ],
+    "early": [
+      {
+        "variant": "loop",
+        "depth": 2,
+        "calls": 96,
+        "thresholds": [
+          2.0,
+          0.000461578369140625,
+          2.0
+        ],
+        "error": 0.0
+      },
+      {
+        "variant": "loop",
+        "depth": 3,
+        "calls": 144,
+        "thresholds": [
+          2.0,
+          2.0,
+          0.006744384765625
+        ],
+        "error": 0.0
+      }
+    ]
+  },
+  "setup_s": 21.042561574009596,
+  "trace_s": 462.93348093601526,
+  "warmup_s": 2.0673054740182124,
+  "times_s": 1756.5188322459871,
+  "weights": {
+    "bytes": 1713643522,
+    "packed": 336,
+    "packed_hash": "df23d3873204e89ae7d4a38f19004e421fc28f5dd5cebc2204d95db6c08c7822"
+  }
+}

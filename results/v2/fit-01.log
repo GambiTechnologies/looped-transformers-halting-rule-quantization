@@ -1,0 +1,156 @@
+Collecting 24-bf16
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 6000 matched observations
+Collecting 24-loop
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 7200 matched observations
+Collecting 24-rtn
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 7200 matched observations
+Collecting 24-gptq
+GPTQ first physical layer: 2.14s; projected checkpoint: 51.3s
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 8000 requests
+val 9000 requests
+val 10000 requests
+val 11000 requests
+val 12000 requests
+val 13000 requests
+val 13200 matched observations
+Collecting 48-bf16
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 8000 requests
+val 9000 requests
+val 10000 requests
+val 11000 requests
+val 12000 requests
+val 12000 matched observations
+Collecting 48-loop
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 8000 requests
+val 9000 requests
+val 10000 requests
+val 11000 requests
+val 12000 requests
+val 13000 requests
+val 13200 matched observations
+Collecting 48-rtn
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 8000 requests
+val 9000 requests
+val 9600 matched observations
+Collecting 48-gptq
+GPTQ first physical layer: 1.96s; projected checkpoint: 94.1s
+dev 150 untimed traces
+dev 1000 requests
+dev 1200 matched observations
+fit 1800 untimed traces
+val 600 untimed traces
+val 1000 requests
+val 2000 requests
+val 3000 requests
+val 4000 requests
+val 5000 requests
+val 6000 requests
+val 7000 requests
+val 8000 requests
+val 9000 requests
+val 10000 requests
+val 11000 requests
+val 12000 requests
+val 12000 matched observations
+	User time (seconds): 10814.90
+	System time (seconds): 289.88
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04:53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 22061764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 36721
+	Minor (reclaiming a frame) page faults: 19093649
+	Voluntary context switches: 800616
+	Involuntary context switches: 165780
+	Swaps: 0
+	File system inputs: 20117536
+	File system outputs: 34384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3h 4min 53.419s
+             CPU time consumed: 3h 5min 4.796s
+                   Memory peak: 22.7G (swap: 1.5G)
