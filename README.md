@@ -150,6 +150,8 @@ The confirmation uses the earlier extension's weights digest, threshold, manifes
 
 ### ARC feasibility
 
+The [ARC manifest](data/arc.json) uses question IDs and answer keys from the [AI2 Reasoning Challenge](https://huggingface.co/datasets/allenai/ai2_arc/blob/210d026faf9955653af8916fad021475a3f00453/README.md) by [Clark et al.](https://arxiv.org/abs/1803.05457), distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We selected four-option questions, mapped the keys to zero-based positions and assigned study splits. The manifest omits the question and option text.
+
 The [ARC protocol](arc_protocol.md) fixes the splits and decision criteria. To reconstruct the manifest after installing the pinned dependencies and downloading the model and WikiText inputs above, run the following commands from the project root.
 
 ```bash

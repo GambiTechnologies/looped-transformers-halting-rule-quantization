@@ -11,12 +11,12 @@
 #let source(path, body) = link(archive + "/blob/" + rev + "/" + path, body)
 #let cite(n) = link(label("ref" + str(n)))[#box[\[#n\]]]
 #let rule = line(length: 100%, stroke: 0.5pt + hair)
-#set document(title: title, date: none)
+#set document(title: title, author: ("Marcus V. Lemes de Oliveira", "Yan Kaled"), date: none)
 #set text(font: "Libertinus Serif", lang: "en", size: 11.8pt, fill: ink)
 #set page(
   paper: "a4", margin: (x: 24mm, top: 23mm, bottom: 23mm),
   header: context if counter(page).get().first() > 1 [
-    #small[Weight quantization and adaptive computation #h(1fr) Ouro-1.4B]
+    #small[Weight quantization and adaptive computation]
     #v(-4pt)#rule
   ],
   footer: context [
@@ -60,8 +60,25 @@
 }
 #let swatch(color) = box(baseline: 0pt, width: 8pt, height: 8pt, fill: color)
 
+#set par(leading: 0.56em, spacing: 0.74em)
 #align(left)[#set par(justify: false)
 #text(size: 21.3pt, weight: "bold", hyphenate: false)[#title]]
+#v(4pt)
+#let marcus_email = "marcus.lemes.oliveira@alumni.usp.br"
+#let yan_email = "yan.kaled@alumni.harvard.edu"
+#grid(
+  columns: (1fr, 1fr), align: center, gutter: 12pt,
+  [
+    #text(size: 10pt, weight: "bold")[Marcus V. Lemes de Oliveira]\
+    #text(size: 9pt)[#link("mailto:" + marcus_email, marcus_email)]
+  ],
+  [
+    #text(size: 10pt, weight: "bold")[Yan Kaled]\
+    #text(size: 9pt)[#link("mailto:" + yan_email, yan_email)]
+  ],
+)
+#v(3pt)
+#align(center)[#text(size: 9pt)[#link(archive + "/tree/" + rev)[Experiment code and data on GitHub · d987296]]]
 #v(3pt)
 #rule
 == Abstract
@@ -91,6 +108,7 @@ The distinction matters whenever a small gate reads the output of a much larger 
 Fang et al. swept a common exit threshold on quantized Ouro-1.4B in LoopQ #cite(5). Their Appendix C.3 reports average depth and accuracy with four-bit weights and activations. Kolawole et al. #cite(6) tested frozen stopping rules on compressed puzzle models and examined retuning a step-size threshold. Here we pair the decisions on each question across precisions, keep activation precision fixed and measure the time taken by the resulting policies.
 
 #pagebreak()
+#set par(leading: 0.63em, spacing: 0.92em)
 
 = 2. The model and its stopping rule
 
