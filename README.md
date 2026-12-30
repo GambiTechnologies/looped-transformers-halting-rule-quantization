@@ -2,6 +2,8 @@
 
 [**How Weight Quantization Changes Adaptive Computation in Looped Language Models**](paper/halting.pdf) · [Editable Typst source](paper/halting.typ)
 
+**Preprint — Not peer reviewed**
+
 A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 
 Research question 1.23 asks what happens to that decision when we **quantize** the model, storing many of its learned numbers (its **weights**) with fewer bits. Can we reuse the original stopping rule? Would adjusting it for the quantized model give better answers in the same amount of time?

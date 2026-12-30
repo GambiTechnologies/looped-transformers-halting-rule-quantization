@@ -18,6 +18,8 @@
   header: context if counter(page).get().first() > 1 [
     #small[Weight quantization and adaptive computation]
     #v(-4pt)#rule
+  ] else if counter(page).get().first() == 1 [
+    #align(center)[#text(size: 9.75pt, weight: "bold", fill: teal)[Preprint — Not peer reviewed]]
   ],
   footer: context [
     #rule#v(-4pt)
