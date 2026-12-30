@@ -6,6 +6,30 @@ The [README](README.md) covers setup and source revisions. The [pilot](protocol.
 
 In the [confirmation](CONFIRMATION_RESULTS.md), full-depth accuracy was 14.75% in BF16 and 13.00% in INT4 on 400 GSM8K questions. The INT4 native gate scored 12.75% with the original threshold and 12.50% with a matched refit. On 160 additions, both thresholds were identical and scored 92.50%.
 
+## V2 data and hardware checks
+
+V2 asks whether changing the letters next to the same answers changes the effect of weight compression on a model's decision to stop. A gate gives a probability of stopping after each pass. A threshold turns that probability into a decision. The [registration](v2_protocol.md) separates measurements on old debug questions from the proposed study of 900 fresh questions.
+
+```text
+CPU preparation
+  Pinned SciQ and ARC files + previous SciQ IDs
+     -> v2_data.verified_train -> v2_data.select
+     -> public data/v2_panel.json (IDs, blocks, hashes and nested membership)
+     -> private .cache/v2/ (canonical prompts, rotated prompts, separate keys)
+                          [no path to the feasibility runner]
+GPU feasibility
+  Verified checkpoint + eight WikiText windows -> BF16 or v2_gptq.quantize
+  ARC debug export -> v2_study.debug_rows -> 12 prompts without labels
+     -> v2_study.py -> engine.predict and checkpoint parity
+     -> resident timed requests -> replay check -> per-variant JSON receipts
+```
+
+For example, `Mercury_7008435` is a 40-token ARC debug prompt. The runner hashes `.cache/arc2/debug.jsonl` before reading the 12 rows and passes only IDs and prompts to inference. The [ARC audit](data/arc2_audit.json) records the expected digest and provides the four answer-token IDs. A fixed three-loop request runs 72 layer calls on 1.4B or 144 on 2.6B. The selected option and unrestricted top token must agree with loop three of the full trace. [The measurement code](arc_study.py) includes tokenization and decoding. The runner stores these results and elapsed milliseconds in `timings.json`. Mismatched observations or weight hashes abort the run.
+
+Both [ByteDance/Ouro-1.4B](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1) and [ByteDance/Ouro-2.6B](https://huggingface.co/ByteDance/Ouro-2.6B/tree/1ed04250da1a9936042725d302e81c8fa2ab5abd) are local base language models. They share tokenizer and model code. The larger model doubles the number of layers per pass. It needs about 5 GiB for BF16 weights alone. The runner loads one variant at a time on the 8 GiB RTX 3070. During conversion it stores calibration activations in host memory and processes one projection at a time. All weights remain on the GPU for timed requests. The [V2 packed layer](v2_gptq.py) stores GPTQ's integer codes without re-quantizing them. It rounds the scale and offset to BF16 and uses the [existing kernel](quant.py). [V2 checks](v2_study.py) record numerical agreement, conversion time, memory peaks and kernel behavior. The same provisional thresholds on both models exercise the code path. [All eight configurations passed the debug checks](V2_PREFLIGHT.md) on the RTX 3070. V2 accuracy, calibrated latency comparisons and transfer to other model families remain unknown.
+
+The [V1 release](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1) verifies the bytes of its source files during replay. V2 uses the same checked inference and packing functions and keeps new selection, coverage checks and conversion code in separate files. This preserves the original digests. The V2 training-row screen must also agree with the archived eligible count and the frozen panel.
+
 ## Science questions with a one-token answer
 
 The [ARC protocol](arc_protocol.md) uses the same pinned Ouro model, tokenizer and INT4 weights as the arithmetic confirmation. One prompt has four options. We score the four possible answer tokens after each pass. This isolates the effect of choosing a depth on the same input, without earlier generated tokens changing the question.

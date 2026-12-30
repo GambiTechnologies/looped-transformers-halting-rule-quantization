@@ -1,0 +1,974 @@
+[
+  {
+    "repeat": 0,
+    "id": "Mercury_7027318",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 61.75347400130704
+  },
+  {
+    "repeat": 0,
+    "id": "MCAS_2002_8_15",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 58.22973299655132
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7027318",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 78.93315200635698
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7182980",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 97.60956899845041
+  },
+  {
+    "repeat": 0,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 130.53185999160632
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7182980",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 98.93574300804175
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 64.1700359992683
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7042805",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 57.73391200636979
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_407391",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 68.85550200240687
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_185255",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.626177003839985
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 68.16925101156812
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7027318",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 61.44856600440107
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7008435",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.51478600723203
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_185255",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 79.08116299950052
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 84.14144899870735
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_415396",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 61.15039100404829
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7182980",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 130.18906000070274
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7008435",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 58.37386500206776
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_401599",
+    "arm": "native",
+    "depth": 2,
+    "choice": 3,
+    "top": 422,
+    "ms": 44.31034599838313
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 75.45087901235092
+  },
+  {
+    "repeat": 0,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 98.84443000191823
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_182420",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 58.03377999109216
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7112753",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 62.017845004447736
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7008435",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 75.87217699619941
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_185255",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 59.30512200575322
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 57.70098899665754
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7112753",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 80.33895799599122
+  },
+  {
+    "repeat": 0,
+    "id": "MDSA_2011_8_43",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 97.87425999820698
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7042805",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 74.64098300260957
+  },
+  {
+    "repeat": 0,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 74.34278700384311
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7042805",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 56.05908599682152
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_182420",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 73.19618300243746
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 88.42543300124817
+  },
+  {
+    "repeat": 0,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 57.370112001081
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_7112753",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 61.13235700468067
+  },
+  {
+    "repeat": 0,
+    "id": "Mercury_182420",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 56.991935009136796
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7182980",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 127.2735310049029
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7112753",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 62.23821399908047
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_401599",
+    "arm": "native",
+    "depth": 2,
+    "choice": 3,
+    "top": 422,
+    "ms": 44.29355400498025
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7027318",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 59.57922100787982
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7042805",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 57.560372006264515
+  },
+  {
+    "repeat": 1,
+    "id": "MDSA_2011_8_43",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 99.93712200957816
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7008435",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.26902101014275
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 89.96878900507
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7042805",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 74.87912400392815
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_407391",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 68.02447600057349
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 74.536193991662
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_182420",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 58.071261999430135
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_182420",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 74.51939200109337
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7027318",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 76.61114899383392
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_185255",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 74.76041901099961
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_185255",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.149453001329675
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 83.49528300459497
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_185255",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 56.709127995418385
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7182980",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 96.95276299316902
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 63.678354999865405
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 58.28872398706153
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7112753",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 81.10023199697025
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 67.58449200424366
+  },
+  {
+    "repeat": 1,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 99.46771200338844
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7112753",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 62.02916699112393
+  },
+  {
+    "repeat": 1,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 61.73885700991377
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7008435",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 77.34636300301645
+  },
+  {
+    "repeat": 1,
+    "id": "MCAS_2002_8_15",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 63.213874003849924
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7182980",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 99.00069700961467
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7042805",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 58.110065991058946
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_SC_415396",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 57.52709900843911
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7008435",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 56.52116201235913
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_7027318",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 58.45835599757265
+  },
+  {
+    "repeat": 1,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 132.3495160031598
+  },
+  {
+    "repeat": 1,
+    "id": "Mercury_182420",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 57.209858001442626
+  },
+  {
+    "repeat": 1,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 74.51526400109287
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7008435",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.008535994100384
+  },
+  {
+    "repeat": 2,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 100.37907998776063
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_185255",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.53604600613471
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7182980",
+    "arm": "native",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 97.68445100053214
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_182420",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 57.46685499616433
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_415396",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 57.31270299293101
+  },
+  {
+    "repeat": 2,
+    "id": "MDSA_2011_8_43",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 99.3073080026079
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 62.991992992465384
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7027318",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 60.07496100210119
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7112753",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 60.28511999465991
+  },
+  {
+    "repeat": 2,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 56.12784600816667
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_401599",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 82.64498099742923
+  },
+  {
+    "repeat": 2,
+    "id": "MCAS_2002_8_15",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 73.09216599969659
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 66.89963300595991
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_401599",
+    "arm": "native",
+    "depth": 2,
+    "choice": 3,
+    "top": 422,
+    "ms": 44.38526800367981
+  },
+  {
+    "repeat": 2,
+    "id": "MDSA_2011_8_43",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 129.73901598888915
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_182420",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 57.03508699662052
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_407391",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 67.53282398858573
+  },
+  {
+    "repeat": 2,
+    "id": "MCAS_2002_8_15",
+    "arm": "native",
+    "depth": 3,
+    "choice": 2,
+    "top": 340,
+    "ms": 58.79488399659749
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 75.88588399812579
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7027318",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 75.92078999732621
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7008435",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 62.03552900115028
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7112753",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 61.90125399734825
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_185255",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 57.82454401196446
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_182420",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 2,
+    "top": 340,
+    "ms": 75.5102609982714
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_407391",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 90.18985800503287
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7042805",
+    "arm": "native",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 56.70311700669117
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_185255",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 73.79147200845182
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_SC_415396",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 56.81799500598572
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7182980",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 130.03167101123836
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7182980",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 3,
+    "top": 422,
+    "ms": 98.20075899187941
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7027318",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 58.67691998719238
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7008435",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 3,
+    "top": 422,
+    "ms": 74.29051799408626
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7042805",
+    "arm": "fixed3",
+    "depth": 3,
+    "choice": 0,
+    "top": 330,
+    "ms": 56.17275099211838
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7112753",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 81.64845200371929
+  },
+  {
+    "repeat": 2,
+    "id": "Mercury_7042805",
+    "arm": "fixed4",
+    "depth": 4,
+    "choice": 0,
+    "top": 330,
+    "ms": 74.51324100838974
+  }
+]

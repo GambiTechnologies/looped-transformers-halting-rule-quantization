@@ -1,0 +1,24 @@
+[
+  {
+    "variant": "bf16",
+    "depth": 2,
+    "calls": 96,
+    "thresholds": [
+      2.0,
+      4.38690185546875e-05,
+      2.0
+    ],
+    "error": 0.0
+  },
+  {
+    "variant": "bf16",
+    "depth": 3,
+    "calls": 144,
+    "thresholds": [
+      2.0,
+      2.0,
+      0.0206298828125
+    ],
+    "error": 0.0
+  }
+]
