@@ -30,6 +30,23 @@ Both [ByteDance/Ouro-1.4B](https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa
 
 The [V1 release](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1) verifies the bytes of its source files during replay. V2 uses the same checked inference and packing functions and keeps new selection, coverage checks and conversion code in separate files. This preserves the original digests. The V2 training-row screen must also agree with the archived eligible count and the frozen panel.
 
+## V2 calibration
+
+The [execution register](V2_REGISTRATION.md) separates three jobs. Development prompts estimate the cost of one through four passes. Fit prompts narrow the threshold search. Validation prompts decide among those candidates at measured latency. All three come from ARC. No SciQ input is needed for these jobs.
+
+```text
+Pinned ARC sources -> arc_data.build and arc2_data.load
+                     -> development, fit and validation prompts
+Pinned Ouro variant -> v2_runtime.resident -> v2_fit.py collect
+                     -> trace JSONL and interleaved request JSONL
+V1 decisions or new grid -> v2_calibrate.run_arm -> decisions.json
+Saved traces and timings -> v2_fit.py audit -> recomputed decisions
+```
+
+For instance, a new plain INT4 policy on Ouro-1.4B starts with its BF16 cutoffs. A second-loop cumulative score of 0.001 exceeds the first active cutoff of 0.0008544921875. The live request must match the stored second-loop choice and top token. Validation uses the median time of two repeats per prompt. A new threshold pair must change at least one answer and take 97–100% of the transferred policy's validation time. A missing candidate leaves that comparison unavailable. A successful audit requires every receipt to replay in the assigned order and produce the same decision.
+
+The [runtime](v2_runtime.py) verifies the local model and packed weights against the [preflight](V2_PREFLIGHT.md). [Calibration](v2_calibrate.py) reuses the [ARC grid](arc2_policy.py) and [selection procedure](arc2_selection.py). [The runner](v2_fit.py) writes one directory per checkpoint and weight setting. Fixed-depth and mixed-depth comparisons depend only on validation latency, validation accuracy and a seeded assignment. Historical 1.4B cutoffs remain fixed even if the new timings differ.
+
 ## Science questions with a one-token answer
 
 The [ARC protocol](arc_protocol.md) uses the same pinned Ouro model, tokenizer and INT4 weights as the arithmetic confirmation. One prompt has four options. We score the four possible answer tokens after each pass. This isolates the effect of choosing a depth on the same input, without earlier generated tokens changing the question.
