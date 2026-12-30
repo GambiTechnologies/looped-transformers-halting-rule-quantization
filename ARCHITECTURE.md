@@ -47,6 +47,34 @@ For instance, a new plain INT4 policy on Ouro-1.4B starts with its BF16 cutoffs.
 
 The [runtime](v2_runtime.py) verifies the local model and packed weights against the [preflight](V2_PREFLIGHT.md). [Calibration](v2_calibrate.py) reuses the [ARC grid](arc2_policy.py) and [selection procedure](arc2_selection.py). [The runner](v2_fit.py) writes one directory per checkpoint and weight setting. Fixed-depth and mixed-depth comparisons depend only on validation latency, validation accuracy and a seeded assignment. Historical 1.4B cutoffs remain fixed even if the new timings differ.
 
+## V2 holdout
+
+The [registration](V2_REGISTRATION.md) specifies a test on 900 fresh questions from the SciQ training split. We vary the presentation for a subset of 400. Whether either model encountered these questions during pretraining is unknown. The policies must be frozen before any inference on this panel.
+
+```text
+Frozen ARC decisions + pinned panel and prompt exports
+        -> v2_design.py verifies inputs, policies and scheduled requests
+        -> v2_holdout.py runs one resident model and weight setting per key
+             -> 900 canonical full-depth traces
+             -> 15 shifted presentations for each of 400 nested questions
+             -> three interleaved timing repeats, rotating key order
+        -> v2_holdout.py audit checks hashes, coverage, trace parity and timings
+        -> v2_report.py verifies receipts and keyed answers, then scores
+             -> v2_effects.py and v2_statistics.py registered summaries
+```
+
+Imagine the original choices are A red, B blue, C green and D gold. Moving the answer texts one place to the left and the letters two places to the left gives C blue, D green, A gold and B red. An answer of C now means blue. Number letters from zero and call the chosen letter index `j`. With text shift `c` and label shift `s`, the original choice is `(j − s + c) mod 4`. Here it is `(2 − 2 + 1) mod 4 = 1`, the original B. Each of the 400 questions appears in all 16 combinations. The other 500 appear just once.
+
+The design builder derives arms from audited ARC decisions. Full depth is the reference. When available, a quantized arm gets transferred same-size BF16 thresholds and its validation-selected fixed-depth control. A refitted native gate and a question-independent neighboring-depth mixture are optional and appear only when calibration supplies eligible decisions. A missing source, transfer or control stays unavailable. SciQ cannot select thresholds or replace missing arms.
+
+The [collector](v2_holdout.py) sees prompts without the answer key. It keeps one model setting resident at a time. It times the 900 original presentations three times, interleaving policies within each setting and rotating the order of settings between passes. [Offline replay](v2_design.py) checks the schedule. Each timed depth, choice and unrestricted top token must agree with its full trace. The audit checks file digests, session records and coverage. Only then does the [report](v2_report.py) validate the service receipts and check the keyed answers against the source text in all presentations.
+
+The [primary test](v2_effects.py) compares how much plain INT4 changes two-loop exits on Ouro-1.4B under ABCD versus the mean change for the other three label orders. We average over text shifts first. Replication requires the lower 95% paired bootstrap bound for that difference to exceed zero. A reversal also requires a positive interval for ABCD and a negative interval for the pooled rotations. For a [matched-time comparison](v2_statistics.py), the entire 95% latency-ratio interval must lie within 0.95–1.05. The lower accuracy-gain bound must exceed zero for an advantage and two percentage points for a large gain.
+
+The public report lists the question IDs where depth or answer changed. Publishing the direction of a correctness switch alongside an individual prediction could reveal the key. The scoring command therefore saves those IDs separately in the local file `.cache/v2/switches.json`. For each comparison, both lists must agree with the public counts of wins and losses.
+
+The registered fresh allocation is 43,200 GPU wall seconds and 50,400 CPU core-seconds, including setup, failures and teardown. Keep at least 3,000 CPU seconds for preparation, verification and analysis. The first ARC calibration service is capped at 18,600 seconds. Before holdout admission, subtract actual charges and reforecast from calibration measurements. Stop if the remaining allocation cannot cover the complete run. The workload is 6,900 distinct prompts per admitted weight setting, plus three timed repeats, on one RTX 3070. This single-token, cache-free measurement does not establish free-form generation, batched throughput, energy use, or generalization beyond the sampled questions and model family. Repeated views and timings do not increase the 400-question primary sample.
+
 ## Science questions with a one-token answer
 
 The [ARC protocol](arc_protocol.md) uses the same pinned Ouro model, tokenizer and INT4 weights as the arithmetic confirmation. One prompt has four options. We score the four possible answer tokens after each pass. This isolates the effect of choosing a depth on the same input, without earlier generated tokens changing the question.
