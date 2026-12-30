@@ -1,0 +1,20 @@
+{
+  "layers": 48,
+  "variant": "bf16",
+  "source": ".cache/ouro26",
+  "setup_s": 4.739536072011106,
+  "load_s": 4.739527526005986,
+  "conversion_s": 8.5460051195696e-06,
+  "warmup_s": 4.377840904009645,
+  "synchronized_trace_s": 1.79082719598955,
+  "python": "3.12.14",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.54.1",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3070",
+  "steady_peak_allocated": 5352598016,
+  "steady_peak_reserved": 5765070848,
+  "load_conversion_peak_allocated": 5344470528,
+  "load_conversion_peak_reserved": 5756682240,
+  "conversion": {}
+}

@@ -1,0 +1,29 @@
+{
+  "layers": 24,
+  "variant": "gptq",
+  "source": ".cache/ouro",
+  "setup_s": 54.03751659599948,
+  "load_s": 0.3341025240079034,
+  "conversion_s": 53.703414071991574,
+  "warmup_s": 2.622581054994953,
+  "synchronized_trace_s": 1.0727656740054954,
+  "python": "3.12.14",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.54.1",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3070",
+  "steady_peak_allocated": 1115564544,
+  "steady_peak_reserved": 3762290688,
+  "load_conversion_peak_allocated": 2884349440,
+  "load_conversion_peak_reserved": 3762290688,
+  "conversion": {
+    "variant": "gptq",
+    "projections": 168,
+    "activation_visits": 5376,
+    "oracle_count": 5376,
+    "oracle_max_error": 0.125,
+    "oracle_max_relative_l2": 0.0006604707292027918,
+    "first_layer_s": 2.0181209369911812,
+    "conversion_s": 51.68272976401204
+  }
+}
