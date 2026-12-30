@@ -1,0 +1,63 @@
+{
+  "info": {
+    "weights": {
+      "bytes": 2869305346,
+      "packed": 0,
+      "packed_hash": null
+    },
+    "load_s": 0.8248302179999882,
+    "conversion_s": 8.515999070368707e-06,
+    "conversion": {},
+    "parity": [
+      {
+        "id": "Mercury_7008435",
+        "max_error": 0.0,
+        "checked": {
+          "fixed_1": 1,
+          "fixed_2": 1,
+          "fixed_3": 1,
+          "native_4": 1,
+          "fixed_4": 3
+        },
+        "greedy": [
+          422,
+          198,
+          198
+        ]
+      }
+    ],
+    "early": [
+      {
+        "variant": "bf16",
+        "depth": 2,
+        "calls": 48,
+        "thresholds": [
+          2.0,
+          0.01031494140625,
+          2.0
+        ],
+        "error": 0.0
+      },
+      {
+        "variant": "bf16",
+        "depth": 3,
+        "calls": 72,
+        "thresholds": [
+          2.0,
+          2.0,
+          0.30859375
+        ],
+        "error": 0.0
+      }
+    ]
+  },
+  "setup_s": 2.795751283003483,
+  "trace_s": 48.43137494800612,
+  "warmup_s": 0.3222992590017384,
+  "times_s": 314.24758791399654,
+  "weights": {
+    "bytes": 2869305346,
+    "packed": 0,
+    "packed_hash": null
+  }
+}
