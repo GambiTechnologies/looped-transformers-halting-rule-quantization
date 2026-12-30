@@ -6,6 +6,8 @@
 
 **V2 is in development.** The [follow-up protocol](v2_protocol.md) asks whether the letters attached to answer choices change how quantization affects stopping. It adds Ouro-2.6B and GPTQ. The [hardware and replay checks](V2_PREFLIGHT.md) use old debug prompts. The new SciQ holdout remains unevaluated. The paper and findings below are [V1](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1). V2 keeps the original replay code and source hashes intact.
 
+The [V2 execution register](V2_REGISTRATION.md) describes how ARC calibration selects stopping thresholds and fixed-depth comparisons before the SciQ run. The [architecture guide](ARCHITECTURE.md#v2-calibration) shows how the saved timing rows let a reader reconstruct those decisions.
+
 A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 
 Research question 1.23 asks what happens to that decision when we **quantize** the model, storing many of its learned numbers (its **weights**) with fewer bits. Can we reuse the original stopping rule? Would adjusting it for the quantized model give better answers in the same amount of time?
