@@ -4,9 +4,15 @@
 
 **Preprint — Not peer reviewed**
 
-**V2 is in development.** The [follow-up protocol](v2_protocol.md) asks whether the letters attached to answer choices change how quantization affects stopping. It adds Ouro-2.6B and GPTQ. The [hardware and replay checks](V2_PREFLIGHT.md) use old debug prompts. The new SciQ holdout remains unevaluated. The paper and findings below are [V1](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1). V2 keeps the original replay code and source hashes intact.
+**[V2 results](V2_RESULTS.md) · [All measurements](V2_TABLES.md) · [Run evidence and replay](V2_AUDIT.md)**
 
-The [V2 execution register](V2_REGISTRATION.md) describes how ARC calibration selects stopping thresholds and fixed-depth comparisons. All eight configurations qualified. The [policy freeze](V2_FREEZE.md) gives the exact assignments, timing schedule and selection stability. The [architecture guide](ARCHITECTURE.md#v2-calibration) explains how to reconstruct those decisions and [audit the holdout](ARCHITECTURE.md#v2-holdout).
+On 400 fresh science questions, changing the letters beside the answers reversed how plain four-bit rounding affected Ouro-1.4B’s decision to stop after two passes. With ABCD, the model stopped early 22.25 percentage points more often than at 16 bits. Averaged over three other letter orders, it stopped early 9.54 points less often. The difference was **31.79 points** (95% interval 28.04–35.54). On Ouro-2.6B both changes were positive. In a timing study on 900 questions including those 400, five of six recalibrated policies matched the original rule’s latency. None of those five showed an accuracy gain.
+
+The [V2 protocol](v2_protocol.md) and [execution register](V2_REGISTRATION.md) define the test. The [hardware checks](V2_PREFLIGHT.md) and [policy freeze](V2_FREEZE.md) preceded evaluation. The [architecture guide](ARCHITECTURE.md#v2-calibration) explains how to reconstruct calibration and [audit the holdout](ARCHITECTURE.md#v2-holdout).
+
+## V1 preprint and experiments
+
+The linked preprint and the results below are [V1](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1). The V2 follow-up above has a separate research report.
 
 A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 

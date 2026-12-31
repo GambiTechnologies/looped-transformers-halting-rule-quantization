@@ -1,0 +1,5 @@
+          Finished with result: success
+Main processes terminated with: code=killed, status=15/TERM
+               Service runtime: 15.617s
+             CPU time consumed: 9.513s
+                   Memory peak: 4.5G (swap: 0B)
