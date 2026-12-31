@@ -1,0 +1,455 @@
+#let title = [How Weight Quantization Changes Adaptive Computation in Looped Language Models]
+#let archive = "https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization"
+#let rev = "d98729600bc1150f74935c527136b2c186810a95"
+#let rev2 = "24898deb70ba5ce14d8b090ebdf06922fca7f5ca"
+#let revfreeze = "0aaa009d100f02f0e1ea47cc8605360ca74f755d"
+#let ink = rgb("#182534")
+#let teal = rgb("#006665")
+#let slate = rgb("#42576a")
+#let rust = rgb("#a44320")
+#let mist = rgb("#edf3f4")
+#let hair = rgb("#bfcccf")
+#let small(body) = text(size: 9.75pt, fill: slate, body)
+#let source(path, body) = link(archive + "/blob/" + rev + "/" + path, body)
+#let source2(path, body) = link(archive + "/blob/" + rev2 + "/" + path, body)
+#let cite(n) = link(label("ref" + str(n)))[#box[\[#n\]]]
+#let rule = line(length: 100%, stroke: 0.5pt + hair)
+#set document(title: title, author: ("Marcus V. Lemes de Oliveira", "Yan Kaled"), date: none)
+#set text(font: "Libertinus Serif", lang: "en", size: 11.8pt, fill: ink)
+#set page(
+  paper: "a4", margin: (x: 24mm, top: 23mm, bottom: 23mm),
+  header: context if counter(page).get().first() > 1 [
+    #small[Weight quantization and adaptive computation]
+    #v(-4pt)#rule
+  ] else if counter(page).get().first() == 1 [
+    #align(center)[#text(size: 9.75pt, weight: "bold", fill: teal)[Preprint — Not peer reviewed]]
+  ],
+  footer: context [
+    #rule#v(-4pt)
+    #small[December 2026 #h(1fr) #counter(page).display() #h(1fr) Research paper]
+  ],
+)
+#set par(justify: true, leading: 0.63em, spacing: 0.92em)
+#show link: set text(fill: teal)
+#show heading: set text(fill: ink)
+#show heading.where(level: 1): set text(size: 17pt)
+#show heading.where(level: 2): set text(size: 12.5pt, fill: teal)
+#show heading: set block(above: 1.24em, below: 0.64em)
+#show raw: set text(size: 0.83em)
+#let note(body) = block(width: 100%)[
+  #set par(leading: 0.44em, justify: false)
+  #small(body)
+]
+#let caption(tag, body) = note[#text(weight: "bold", fill: ink)[#tag.] #body]
+#let data(cols, ..cells) = block(width: 100%)[
+  #set text(size: 10.45pt)
+  #set par(leading: 0.4em, justify: false)
+  #table(
+    columns: cols, align: (x, y) => if x == 0 {left} else {right},
+    stroke: none, inset: (x: 5pt, y: 5pt),
+    fill: (x, y) => if y == 0 {ink} else if calc.even(y) {mist},
+    table.header(..cells.pos().slice(0, cols.len()).map(x => text(fill: white, weight: "bold", x))),
+    ..cells.pos().slice(cols.len()),
+    table.hline(stroke: 0.6pt + hair),
+  )
+]
+#let swatch(color) = box(baseline: 0pt, width: 8pt, height: 8pt, fill: color)
+
+// Zero-centered interval plot of INT4 minus BF16 changes in two-loop exits.
+#let domain-lo = -70.0
+#let domain-hi = 40.0
+#let plot-w = 228pt
+#let label-w = 116pt
+#let xpos(v) = plot-w * ((v - domain-lo) / (domain-hi - domain-lo))
+#let num2(v) = {
+  let neg = v < 0
+  let scaled = int(calc.round(calc.abs(v) * 100))
+  let i = int(scaled / 100)
+  let f = scaled - i * 100
+  let fs = if f < 10 { "0" + str(f) } else { str(f) }
+  (if neg { "−" } else { "" }) + str(i) + "." + fs
+}
+#let cirow(lbl, est, lo, hi) = {
+  let c = if est < 0 { rust } else { teal }
+  let xl = xpos(lo)
+  let xh = xpos(hi)
+  let xe = xpos(est)
+  let val = (if est > 0 { "+" } else { "" }) + num2(est) + " [" + num2(lo) + ", " + num2(hi) + "]"
+  box(width: 100%, height: 12pt)[
+    #place(dx: 0pt, dy: 1.5pt)[#text(size: 8.8pt, fill: ink)[#lbl]]
+    #place(dx: label-w, dy: 0pt)[
+      #box(width: plot-w, height: 12pt)[
+        #place(dx: xl, dy: 5.4pt)[#line(start: (0pt, 0pt), end: ((xh - xl), 0pt), stroke: 0.9pt + c)]
+        #place(dx: xl, dy: 3.8pt)[#line(start: (0pt, 0pt), end: (0pt, 3.2pt), stroke: 0.9pt + c)]
+        #place(dx: xh, dy: 3.8pt)[#line(start: (0pt, 0pt), end: (0pt, 3.2pt), stroke: 0.9pt + c)]
+        #place(dx: xe - 1.8pt, dy: 3.6pt)[#circle(radius: 1.8pt, fill: c, stroke: none)]
+      ]
+    ]
+    #place(dx: label-w + plot-w + 5pt, dy: 1.5pt)[#text(size: 8.8pt, fill: slate)[#val]]
+  ]
+}
+#let ticks = ((-60, "−60"), (-40, "−40"), (-20, "−20"), (0, "0"), (20, "20"), (40, "40"))
+#let cipanel(heading, rows) = {
+  let n = rows.len()
+  let total = n * 12pt + (n - 1) * 2.5pt
+  block(width: 100%, breakable: false)[
+    #text(size: 10pt, weight: "bold", fill: ink)[#heading]
+    #v(2.5pt)
+    #box(width: 100%, height: total)[
+      #place(dx: label-w + xpos(0), dy: 0pt)[
+        #line(start: (0pt, 0pt), end: (0pt, total), stroke: (paint: slate, thickness: 0.7pt, dash: "dashed"))
+      ]
+      #stack(dir: ttb, spacing: 2.5pt, ..rows)
+    ]
+    #v(2pt)
+    #box(width: 100%, height: 11pt)[
+      #place(dx: label-w, dy: 0pt)[
+        #box(width: plot-w, height: 11pt)[
+          #for pair in ticks {
+            place(dx: xpos(pair.at(0)) - 11pt, dy: 0pt)[#box(width: 22pt)[#align(center)[#text(size: 8.2pt, fill: slate)[#pair.at(1)]]]]
+          }
+        ]
+      ]
+    ]
+  ]
+}
+#let ci-data-14 = (
+  ("Plain RTN · ABCD", 22.25, 17.88, 26.81),
+  ("Plain RTN · BCDA", 18.31, 14.69, 22.06),
+  ("Plain RTN · CDAB", -21.44, -25.19, -17.38),
+  ("Plain RTN · DABC", -25.50, -29.38, -21.50),
+  ("Plain RTN · pooled", -9.54, -12.75, -6.17),
+  ("Clipped · ABCD", -45.81, -49.88, -41.69),
+  ("Clipped · BCDA", -23.31, -26.25, -20.44),
+  ("Clipped · CDAB", -57.50, -61.19, -53.75),
+  ("Clipped · DABC", -61.44, -65.38, -57.44),
+  ("Clipped · pooled", -47.42, -50.58, -44.21),
+  ("GPTQ · ABCD", -28.38, -32.00, -24.81),
+  ("GPTQ · BCDA", -4.38, -7.19, -1.56),
+  ("GPTQ · CDAB", -17.63, -21.06, -14.12),
+  ("GPTQ · DABC", -37.31, -40.75, -33.88),
+  ("GPTQ · pooled", -19.77, -22.35, -17.25),
+)
+#let rows-14 = ci-data-14.map(r => cirow(..r))
+#let ci-data-48 = (
+  ("Plain RTN · ABCD", 20.56, 17.56, 23.63),
+  ("Plain RTN · BCDA", 18.00, 14.81, 21.38),
+  ("Plain RTN · CDAB", 0.88, -2.44, 4.31),
+  ("Plain RTN · DABC", 5.06, 2.06, 8.06),
+  ("Plain RTN · pooled", 7.98, 5.46, 10.54),
+  ("Clipped · ABCD", -2.81, -5.31, -0.38),
+  ("Clipped · BCDA", -12.38, -15.06, -9.69),
+  ("Clipped · CDAB", -32.63, -35.69, -29.50),
+  ("Clipped · DABC", -34.00, -37.19, -30.69),
+  ("Clipped · pooled", -26.33, -28.69, -23.96),
+  ("GPTQ · ABCD", -28.88, -32.19, -25.50),
+  ("GPTQ · BCDA", -36.25, -39.69, -32.69),
+  ("GPTQ · CDAB", -56.94, -60.50, -53.31),
+  ("GPTQ · DABC", -49.38, -52.81, -45.88),
+  ("GPTQ · pooled", -47.52, -50.31, -44.60),
+)
+#let rows-48 = ci-data-48.map(r => cirow(..r))
+
+#set par(leading: 0.56em, spacing: 0.74em)
+#align(left)[#set par(justify: false)
+#text(size: 21.3pt, weight: "bold", hyphenate: false)[#title]]
+#v(4pt)
+#let marcus_email = "marcus.lemes.oliveira@alumni.usp.br"
+#let yan_email = "yan.kaled@alumni.harvard.edu"
+#grid(
+  columns: (1fr, 1fr), align: center, gutter: 12pt,
+  [
+    #text(size: 10pt, weight: "bold")[Marcus V. Lemes de Oliveira]\
+    #text(size: 9pt)[#link("mailto:" + marcus_email, marcus_email)]
+  ],
+  [
+    #text(size: 10pt, weight: "bold")[Yan Kaled]\
+    #text(size: 9pt)[#link("mailto:" + yan_email, yan_email)]
+  ],
+)
+#v(3pt)
+#align(center)[#text(size: 9.5pt)[V2 preprint  ·  Experiment archives on GitHub   #link(archive + "/tree/" + rev2)[V2 (24898de)]  ·  #link(archive + "/tree/" + rev)[V1 (d987296)]]]
+#v(4pt)
+#rule
+== Abstract
+A looped language model can pass a question through the same layers several times before answering. We asked whether a stopping rule fitted at 16 bits still makes the same decisions after four-bit weight quantization. On Ouro-1.4B, plain rounding changed the rate of stopping after two passes by just −1.59 percentage points on average. That average concealed a reversal. With the answer labels in ABCD order, the rate rose by 22.25 points. Across three cyclic rotations it fell by 9.54 points on average. The registered difference was 31.79 points (paired 95% interval 28.04 to 35.54) across 400 SciQ questions. On Ouro-2.6B both changes were positive. The checkpoints used different cutoffs and only the smaller model could stop after three passes under the selected rule. On 900 questions including those 400, five of six recalibrated rules matched the original rule’s latency. None of the five improved observed accuracy.
+
+= 1. Which questions get another pass?
+
+Consider a model that reads four answers and estimates whether another pass is worthwhile. A four-bit copy may stop earlier on some questions and later on others. If those changes cancel, the average exit rate can look stable even when the rule allocates computation differently. We tested whether the letters beside the answers help predict the direction of that change.
+
+In our #source("ARC2_RESULTS.md")[first study], we used calibrated clipping before rounding Ouro-1.4B’s weights to four bits. We call the use of unchanged 16-bit cutoffs *transfer* and the selection of new ones on the four-bit model a *refit*. On 3,000 ARC questions, refitting the cutoffs gained two correct answers at matched latency (+0.07 points, 95% interval −0.27 to 0.43). On 900 questions from the official SciQ test split, the same cutoffs produced a #source("TRANSFER_RESULTS.md")[40.0-point drop] in two-pass exits after compression (36.9 to 43.2). Both tests were prespecified. On those SciQ questions, three fixed passes reproduced all 900 answers of the transferred rule.
+
+A separate analysis of 300 SciQ validation questions suggested a different pattern with plain rounding. The change for ABCD exceeded the mean change for the other three orders by 32.97 points (28.53 to 37.42). We chose this contrast after seeing the data, then #source2("v2_protocol.md")[registered it] for a new sample and #link(archive + "/tree/" + revfreeze)[froze the policies] before collecting predictions.
+
+== Related work
+
+LoopQ #cite(5) and LoopQuant #cite(8) address shifts in activations across passes. Kolawole et al. #cite(6) examine when rounding errors accumulate, and Li #cite(7) studies how much of a recurrent trajectory to use in calibration. Other work compares the learned gate with alternative stopping rules #cite(10)#cite(11). We hold the rule fixed and vary the prompt. Earlier work on multiple-choice bias #cite(9) motivates separating the letters from the positions of the answers. Our outcome is the pass at which the model stops, even when its choice stays the same.
+
+#pagebreak()
+#set par(leading: 0.63em, spacing: 0.92em)
+
+= 2. Models, stopping rule and quantizers
+
+ByteDance’s Ouro-1.4B and Ouro-2.6B #cite(1) repeat a stack of 24 and 48 transformer layers respectively, up to four times. Each pass processes the same prompt using the previous pass’s hidden states. Both checkpoints share a tokenizer and implementation.
+
+== A learned score and fitted cutoffs
+
+Let $h_t$ denote the sigmoid output of the released gate at the last prompt position on loop $t$. Through loops $t = 1, 2, 3$ the cumulative score is
+
+$ F_t = sum_(i=1)^t h_i product_(j < i) (1-h_j). $
+
+We disable the first exit. At pass two or three, we stop if $F_t >= tau_t$. Any remaining request ends at four. For example, a score of 0.001 at pass two clears the 1.4B source cutoff. A score of 0.0008 requires another pass. The learned gate weights stay fixed. Only its two cutoffs are fitted.
+
+#data((1fr, auto, auto),
+  [Checkpoint and policy], [Loop 2 cutoff], [Loop 3 cutoff],
+  [1.4B source, transferred to all INT4], [0.0008544922], [0.0020599365],
+  [1.4B plain RTN refit], [0.0006790161], [0.0012588501],
+  [1.4B clipped refit], [0.0000280142], [0.0050659180],
+  [1.4B GPTQ refit], [0.0006678772], [0.0010815430],
+  [2.6B source, transferred to all INT4], [0.0001239777], [2 (disabled)],
+  [2.6B plain RTN refit], [0.0010681152], [0.0064819336],
+  [2.6B clipped refit], [0.0029754639], [0.0000743675],
+  [2.6B GPTQ refit], [0.0005187988], [0.0184326172],
+)
+#caption[Table 1][Rounded cutoffs. We transfer each BF16 source pair unchanged to that checkpoint’s INT4 models. A cutoff of 2 exceeds any probability, so the 2.6B source skips the third exit. #source2("results/v2/fit-01/decisions.json")[Exact values].]
+
+== What the four-bit models store
+
+We packed seven projections per layer into four-bit integers (INT4), covering query, key, value and output in attention and the three feed-forward maps. Each group of 128 input weights in one output row shares a scale and offset. Activations, embeddings, norms, the gate, the vocabulary head and packing metadata use the 16-bit bfloat16 format (BF16). We preserved internal FP32 operations.
+
+Plain round-to-nearest (RTN) uses the full group range. For clipping and GPTQ we recorded all four passes over eight 128-token WikiText-2 windows #cite(2). Clipping selects a range factor of 1, 0.95 or 0.90 by minimizing reconstruction error weighted by input second moments.
+
+Our adaptation of GPTQ #cite(13) pools the input cross-products over all 32 visits to each shared projection. We use the original BF16 trajectory, 1% diagonal damping and sequential error feedback in 128-column blocks without reordering channels. GPTQ rounds scales and offsets to BF16 after FP32 error feedback. Plain and clipped RTN do so before choosing codes. Differences between recipes therefore include metadata rounding.
+
+#pagebreak()
+
+= 3. Separating answer labels from answer texts
+
+== Independent shifts of the same four options
+
+We drew 900 questions from the SciQ training split #cite(4). We excluded previously selected SciQ IDs, removed support passages and screened for duplicates within SciQ and against ARC at a word-trigram Jaccard similarity of 0.90. After shuffling eligible IDs with seed #raw("23123-v2-sciq"), we took the first 900 for accuracy and timing and the first 400 of those for the rotation test. We cannot rule out exposure during pretraining.
+
+We rotated the four answer texts and the four labels independently. Suppose the correct answer is iron. Moving the texts one place left and the labels two places left changes the correct letter from B to C. Only the letters and option order vary across the 16 presentations.
+
+#data((1fr, 1fr, 1fr, 1fr, 1fr),
+ [Example], [First], [Second], [Third], [Fourth],
+ [Original], [A. copper], [*B. iron*], [C. lead], [D. tin],
+ [Shifted], [*C. iron*], [D. lead], [A. tin], [B. copper],
+)
+
+Each prompt ends in #raw("Answer:"). We choose the highest logit among the single tokens for a space followed by A, B, C or D, breaking ties alphabetically. With zero-based letter index $j$, text shift $c$ and label shift $s$, the original option index is $(j-s+c) mod 4$. We checked each mapped key against the source answer text before scoring. We used SciQ’s annotations as ground truth. Each checkpoint and precision yielded 900 original prompts plus 15 additional views of each of 400 questions, or 6,900 traces.
+
+== One primary comparison
+
+For each question and label order, we subtract the BF16 two-pass exit indicator from its plain INT4 counterpart and average over the four text orders. Let $A$ be this change for ABCD and $R$ its mean across BCDA, CDAB and DABC. Our primary estimate is the mean of $A-R$ over 400 questions on Ouro-1.4B. We drew 10,000 paired bootstrap samples of whole questions (seed 23123), keeping all 16 presentations and all models together. The 95% intervals use the 2.5th and 97.5th percentiles.
+
+We required a positive lower limit for the difference to replicate the interaction. To call it a reversal, we also required the interval for the mean of $A$ to lie above zero and that for $R$ below zero. All other comparisons are secondary.
+
+== Choosing the cutoffs before testing
+
+We fit candidates on 1,800 AI2 Reasoning Challenge (ARC) questions #cite(3) and selected among them on 600 validation questions. The most accurate eligible BF16 pair had to take 65–75% of four-pass time. Each INT4 refit had to take 97–100% of transfer time and change at least one validation answer. We retained the original 1.4B BF16 and clipped selections. No SciQ data entered fitting. For each active exit we tried 50 empirical percentiles and a disabled exit, then removed pairs with identical decisions on the fit questions. The #source2("V2_REGISTRATION.md")[execution register] records selection and tie rules.
+
+#pagebreak()
+
+= 4. The primary result on Ouro-1.4B
+
+Under the original cutoffs, Ouro-1.4B stopped after two passes on 48.19% of ABCD presentations in BF16 and 70.44% after plain rounding. Changing the letter order to DABC reversed the direction. The BF16 rate was 61.44% and the four-bit rate was 35.94%.
+
+#data((1fr, auto, auto, auto, auto),
+  [Model and weights], [ABCD %], [BCDA %], [CDAB %], [DABC %],
+  [1.4B BF16], [48.19], [23.31], [57.56], [61.44],
+  [1.4B plain INT4], [70.44], [41.63], [36.13], [35.94],
+  [1.4B clipped INT4], [2.38], [0.00], [0.06], [0.00],
+  [1.4B GPTQ], [19.81], [18.94], [39.94], [24.13],
+  [2.6B BF16], [58.38], [40.31], [68.81], [66.88],
+  [2.6B plain INT4], [78.94], [58.31], [69.69], [71.94],
+  [2.6B clipped INT4], [55.56], [27.94], [36.19], [32.88],
+  [2.6B GPTQ], [29.50], [4.06], [11.88], [17.50],
+)
+#caption[Table 2][Share of presentations stopping after two loops under each checkpoint's own BF16 cutoffs, in percent. Each column averages four answer-text orders on each of 400 questions, so a column covers 1,600 presentations and the independent observations are the 400 questions.]
+
+== What the average conceals
+
+For ABCD the increase was 22.25 percentage points (95% interval 17.88 to 26.81). Across the other three orders the mean change was −9.54 points (−12.75 to −6.17). Subtracting the latter from the former gives +31.79 points (28.04 to 35.54). All three intervals cleared zero in the registered directions.
+
+With equal weight on each label order, the overall change was just −1.59 points. Figure 1 shows why. BCDA moved in the same direction as ABCD (+18.31 points), while CDAB and DABC fell by 21.44 and 25.50 points. Grouping all nonalphabetical orders together hides this split.
+
+== Does it depend on the selected cutoffs?
+
+We repeated the contrast under the other four eligible BF16 cutoff pairs on 1.4B. All five pairs gave opposite signed point estimates for A and R. Four passed all three interval checks, and the interactions ranged from 19.27 to 34.75 points. At the remaining pair the pooled interval crossed zero.
+
+== One question, two exit depths, the same choice
+
+We selected this illustration after inspection. For SciQ item #raw("train-10206"), we kept the answer texts in place and changed only the letters. With ABCD, the two-pass score crossed the cutoff of 0.00085449 after rounding. With DABC, it crossed in the opposite direction.
+
+#data((1fr, auto, auto, auto, auto),
+  [Label order], [BF16 score], [INT4 score], [Passes, BF16 → INT4], [Choice],
+  [ABCD], [0.000278], [0.003372], [3 → 2], [C → C],
+  [DABC], [0.014526], [0.000052], [2 → 3], [B → B],
+)
+#note[Both C under ABCD and B under DABC refer to the third answer. The #source2("results/v2/test-02/24-bf16/holdout-traces.jsonl")[BF16] and #source2("results/v2/test-02/24-rtn/holdout-traces.jsonl")[plain INT4] traces record the scores at pass two. This example illustrates a possible switch. The registered estimate uses all 400 questions.]
+
+#pagebreak()
+
+#block(breakable: false)[
+  #small[*Change in two-pass exits* #h(8pt) #swatch(rust) decrease #h(8pt) #swatch(teal) increase #h(1fr) Point estimate and paired 95% interval]
+  #v(4pt)
+  #cipanel([Ouro-1.4B · change in two-loop exits, INT4 minus BF16], rows-14)
+  #v(8pt)
+  #cipanel([Ouro-2.6B · change in two-loop exits, INT4 minus BF16], rows-48)
+  #v(4pt)
+  #caption[Figure 1][Change in two-loop exits, INT4 minus BF16 at unchanged cutoffs, in percentage points. Intervals use 10,000 paired resamples of whole questions. The dashed line marks no change. Pooled averages the three rotated label orders. Each panel covers the same 400 questions with four answer-text orders averaged per label order.]
+]
+
+#pagebreak()
+
+= 5. Secondary comparisons across checkpoints and quantizers
+
+All comparisons in this section are secondary and descriptive.
+
+*Ouro-2.6B showed no reversal.* Plain INT4 raised two-loop exits by 20.56 points under ABCD (17.56 to 23.63) and by 7.98 points over the pooled rotations (5.46 to 10.54). The interaction was +12.58 points (9.46 to 15.73) with both components positive, and both changes remained positive for all six eligible BF16 cutoff pairs. The paired difference between the checkpoints was +19.21 points (14.31 to 24.06) in favor of a larger interaction on 1.4B. The checkpoints use distinct cutoffs, and the selected 2.6B source gate can stop only after two or four passes, so these data cannot isolate the effect of parameter count.
+
+*The quantizer mattered.* On 1.4B the interaction was +1.60 points (−1.40 to 4.67) for clipped INT4 and −8.60 points (−11.79 to −5.42) for GPTQ. On 2.6B it was +23.52 points (20.60 to 26.38) and +18.65 points (15.21 to 22.10). Both of these methods reduced two-loop exits under ABCD and under the pooled rotations at both sizes, so a large interaction can coexist with changes in the same direction. Table 3 lists paired differences between interactions.
+
+#data((1fr, 1fr, auto, auto),
+  [First interaction], [Second interaction], [Difference], [95% interval],
+  [1.4B plain], [1.4B clipped], [30.19], [\[27.15, 33.10\]],
+  [1.4B plain], [1.4B GPTQ], [40.40], [\[36.73, 43.96\]],
+  [1.4B plain], [2.6B plain], [19.21], [\[14.31, 24.06\]],
+  [1.4B clipped], [1.4B GPTQ], [10.21], [\[7.65, 12.83\]],
+  [1.4B clipped], [2.6B clipped], [−21.92], [\[−26.19, −17.62\]],
+  [1.4B GPTQ], [2.6B GPTQ], [−27.25], [\[−31.92, −22.52\]],
+  [2.6B plain], [2.6B clipped], [−10.94], [\[−14.37, −7.40\]],
+  [2.6B plain], [2.6B GPTQ], [−6.06], [\[−9.96, −2.19\]],
+  [2.6B clipped], [2.6B GPTQ], [4.88], [\[1.25, 8.52\]],
+)
+#caption[Table 3][Paired differences between interaction estimates, in percentage points. Each row subtracts the second interaction from the first within question before resampling. The checkpoint comparison uses each model's own source cutoffs.]
+
+== Measuring inference time
+
+On one RTX 3070, we kept one checkpoint and weight setting resident at a time. Each request used a single prompt, eager attention and no key–value cache. Synchronized timing covered tokenization through decoding, including each gate check and the output projection at the chosen exit. Only untimed traces projected at every pass. We excluded setup, warmup, diagnostic traces and logging.
+
+We interleaved policies within ten-question length blocks, reversed their order on alternate questions and rotated the order of weight settings across three repeats. We report the mean of per-question median times. For time ratios we resampled whole blocks 10,000 times. Cross-precision times come from separate sessions and are descriptive.
+
+#pagebreak()
+
+= 6. How often did the answer change?
+
+We scored the original presentation of each of the 900 questions. With plain INT4 on 1.4B, the unchanged gate cutoffs produced 365 changes in exit depth and 121 changes in answer relative to BF16. A different answer can still be wrong.
+
+#data((1fr, auto, auto, auto, auto, auto),
+  [INT4 setting], [New depth], [New answer], [Full], [Gate], [Refit],
+  [1.4B plain], [365], [121], [766], [762], [761],
+  [1.4B clipped], [427], [102], [789], [764], [755],
+  [1.4B GPTQ], [325], [81], [787], [787], [787],
+  [2.6B plain], [246], [41], [834], [834], [834],
+  [2.6B clipped], [149], [35], [829], [831], [823],
+  [2.6B GPTQ], [309], [44], [831], [830], [829],
+)
+#caption[Table 4][New depth and new answer compare INT4 with BF16 under identical cutoffs. Full gives correct answers out of 900 at four loops. Gate and Refit give correct answers under the transferred and refitted cutoffs.]
+
+#data((1fr, auto, auto, auto, auto, auto, auto),
+  [Model and weights], [Policy], [Correct], [Accuracy], [ms], [Loops], [Harm / benefit],
+  [1.4B BF16], [Full], [811], [90.11%], [73.81], [4.00], [0 / 0],
+  [1.4B BF16], [Gate], [802], [89.11%], [49.73], [2.59], [19 / 10],
+  [1.4B plain INT4], [Full], [766], [85.11%], [74.00], [4.00], [0 / 0],
+  [1.4B plain INT4], [Gate], [762], [84.67%], [44.77], [2.29], [36 / 32],
+  [1.4B clipped INT4], [Full], [789], [87.67%], [74.20], [4.00], [0 / 0],
+  [1.4B clipped INT4], [Gate], [764], [84.89%], [56.91], [2.98], [43 / 18],
+  [1.4B GPTQ], [Full], [787], [87.44%], [73.76], [4.00], [0 / 0],
+  [1.4B GPTQ], [Gate], [787], [87.44%], [54.24], [2.84], [22 / 22],
+  [2.6B BF16], [Full], [838], [93.11%], [143.57], [4.00], [0 / 0],
+  [2.6B BF16], [Gate], [839], [93.22%], [104.14], [2.85], [3 / 4],
+  [2.6B plain INT4], [Full], [834], [92.67%], [144.10], [4.00], [0 / 0],
+  [2.6B plain INT4], [Gate], [834], [92.67%], [90.59], [2.45], [12 / 12],
+  [2.6B clipped INT4], [Full], [829], [92.11%], [144.18], [4.00], [0 / 0],
+  [2.6B clipped INT4], [Gate], [831], [92.33%], [107.62], [2.94], [2 / 4],
+  [2.6B GPTQ], [Full], [831], [92.33%], [143.83], [4.00], [0 / 0],
+  [2.6B GPTQ], [Gate], [830], [92.22%], [125.72], [3.46], [1 / 0],
+)
+#caption[Table 5][Full uses four loops. Gate uses the BF16 thresholds at each size. Harm counts correct full-depth answers lost to stopping, benefit counts errors corrected, both at the same precision. Accuracy regret equals (harm − benefit) / 900. Times average the median of three requests per question.]
+
+At four passes, plain rounding on 1.4B cost 45 correct answers (5.00 points). Early stopping cost four more (0.44 points) as 36 correct answers became errors and 32 errors became correct. On 1.4B GPTQ, 22 losses and 22 gains canceled exactly.
+
+#pagebreak()
+
+= 7. Accuracy costs and comparisons at matched latency
+
+#data((1fr, auto, auto, auto, auto),
+  [Model and weights], [Loss in points], [95% interval], [Wins / losses], [McNemar p],
+  [1.4B plain INT4], [5.00], [\[3.00, 7.00\]], [66 / 21], [0.00000141],
+  [1.4B clipped INT4], [2.44], [\[0.78, 4.11\]], [41 / 19], [0.00622],
+  [1.4B GPTQ], [2.67], [\[1.00, 4.33\]], [43 / 19], [0.00316],
+  [2.6B plain INT4], [0.44], [\[−0.67, 1.56\]], [16 / 12], [0.572],
+  [2.6B clipped INT4], [1.00], [\[−0.22, 2.22\]], [19 / 10], [0.136],
+  [2.6B GPTQ], [0.78], [\[−0.56, 2.22\]], [24 / 17], [0.349],
+)
+#caption[Table 6][BF16 accuracy minus INT4 accuracy at four loops, in percentage points. Paired bootstrap intervals and exact two-sided McNemar tests use the same 900 questions. Wins and losses refer to BF16.]
+
+A latency match requires the whole 95% interval for the time ratio to lie within 0.95–1.05. We treated two percentage points as the practical accuracy margin. With fewer than 20 correctness switches, we used the wider endpoint on each side from the paired bootstrap and conservative exact bounds. All comparisons here are secondary, without adjustment for multiple testing.
+
+*Refitting.* Five refits matched transfer latency. Their accuracy changes ranged from −1.00 to 0.00 points. Three intervals excluded gains or losses of two points. On 2.6B GPTQ, refitting changed 196 depths but just three answers. The 2.6B clipped refit missed the time criterion.
+
+#data((1fr, auto, auto, auto, auto),
+  [INT4 setting], [Wins / losses], [Gain (95% CI)], [Time ratio (95% CI)], [Match],
+  [1.4B plain INT4], [1 / 2], [−0.11 \[−0.90, 0.71\]], [0.9926 \[0.9888, 0.9960\]], [Yes],
+  [1.4B clipped INT4], [2 / 11], [−1.00 \[−2.33, 0.90\]], [0.9690 \[0.9631, 0.9749\]], [Yes],
+  [1.4B GPTQ], [0 / 0], [0.00 \[−0.49, 0.49\]], [0.9923 \[0.9889, 0.9954\]], [Yes],
+  [2.6B plain INT4], [9 / 9], [0.00 \[−2.03, 2.03\]], [1.0064 \[0.9918, 1.0214\]], [Yes],
+  [2.6B clipped INT4], [9 / 17], [−0.89 \[−2.00, 0.22\]], [0.9632 \[0.9476, 0.9796\]], [No],
+  [2.6B GPTQ], [1 / 2], [−0.11 \[−0.90, 0.71\]], [1.0056 \[0.9946, 1.0166\]], [Yes],
+)
+#caption[Table 7][Refit minus transferred gate on the 900 canonical questions. Gain is in percentage points. A match requires the whole 95% ratio interval inside 0.95 to 1.05. Exact McNemar values and separate sparse bounds are in the #source2("results/v2/report.json")[machine-readable report].]
+
+*Fixed controls.* We chose the most accurate fixed depth within 3% of transfer time on ARC validation, or the closest time if none qualified. A second control mixed neighboring depths in a proportion chosen to match that time. We assigned depths before testing, independently of question content.
+
+Only #source2("V2_TABLES.md")[six of 28 comparisons] matched latency. One had a positive lower bound. The transferred 2.6B clipped gate beat three passes by 13 answers (831 vs. 818), or 1.44 points (0.22 to 2.67). It took 107.62 vs. 109.25 ms, a ratio of 0.985 (0.965 to 1.005). The comparison with the mix missed the time criterion. This isolated result warrants replication. No matched comparison established a gain above two points.
+
+#pagebreak()
+
+= 8. Interpretation and limits
+
+The reversal concerns the decision to spend another pass. A deployment check based on mean depth or accuracy alone would miss which questions received that extra computation. For a multiple-choice workload, compare the same questions under several label orders and retain each exit depth alongside the answer. The resulting pairs distinguish a changed stopping decision from a changed prediction.
+
+The sign reversal held for plain rounding on one checkpoint. We tested four cyclic orders in a single template. We cannot identify a mechanism or separate model size from the choice of thresholds. The 400 rotation questions belong to the 900-question accuracy sample, so the two analyses share observations. All intervals condition on the frozen policies. Under #source2("V2_FREEZE.md")[2,000 ARC validation resamples], no 2.6B GPTQ refit qualified in 759. Another calibration sample could yield different policies.
+
+Timing covers a single constrained token. In our earlier #source("CONFIRMATION_RESULTS.md")[GSM8K generation study] #cite(12), only three questions switched correctness between transfer and refitting. Neither study establishes a benefit for long answers, batched serving or energy consumption.
+
+= 9. Reproducibility
+
+The first study is pinned at #link(archive + "/tree/" + rev)[#raw("d987296")] and this experiment at #link(archive + "/tree/" + rev2)[#raw("24898de")], with policies, assignments and schedules frozen at #link(archive + "/tree/" + revfreeze)[#raw("0aaa009")] before any new SciQ inference. The archive contains the replay instructions, environment lock, split manifests, prompt templates, hashes, weight digests and timing records. We used seed 23123, Python 3.12.14, PyTorch 2.11.0 with CUDA 12.8 and Transformers 4.54.1. The #link("https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1")[Ouro-1.4B] and #link("https://huggingface.co/ByteDance/Ouro-2.6B/tree/1ed04250da1a9936042725d302e81c8fa2ab5abd")[Ouro-2.6B] checkpoints, tokenizers and code are pinned at revisions #raw("574fa66c") and #raw("1ed04250") respectively. SciQ is used under #link("https://creativecommons.org/licenses/by-nc/3.0/")[CC BY-NC 3.0] for noncommercial research.
+
+The #source2("V2_PREFLIGHT.md")[reference checks] found zero maximum absolute logit difference across 858 comparisons and 16 additional forced exits (tolerance 0.001). During evaluation, all 102,600 timed responses matched their diagnostic traces on depth, constrained choice and unrestricted top token. An independent calculation reproduced the results for 38 policies and 76 paired comparisons.
+
+We recorded 26,870 GPU wall seconds (7.46 hours) for calibration and collection, including a launch stopped during loading. A waiting shell later exited while the GPU service completed normally. The #source2("V2_AUDIT.md")[audit record] documents both interruptions, the 55,200 full-depth traces and the CPU verification commands. Setup took 672 seconds across 24 sessions, including 24.6 seconds for loading and 578.9 for calibration and conversion. Warmups took 11.5 seconds. We used eager execution without a separate compilation stage.
+
+#note[*Study records.* The #source("arc2_protocol.md")[ARC] and #source("transfer_protocol.md")[SciQ] protocols cover the original study. The #source2("v2_protocol.md")[follow-up protocol], #source2("V2_REGISTRATION.md")[execution register] and #source2("results/v2/report.json")[scored report] document the new study. The 32.97-point contrast was exploratory.]
+
+#note[*Writing and review.* AI tools assisted with drafting, editing and checking this manuscript against the archived records. The model-based review was internal. The reported policies and thresholds were fixed before the respective test runs.]
+
+#pagebreak()
+
+= References
+
+#let bib(n, authors, year, name, id) = [
+  #block(above: 6.5pt, below: 6.5pt, width: 100%)[
+    #set text(size: 10.45pt)
+    #set par(leading: 0.42em, justify: false)
+    #grid(columns: (22pt, 1fr), [\[#n\]], [#authors (#year). #link("https://arxiv.org/abs/" + id, name). #small[arXiv:#id.]])
+  ]
+  #label("ref" + str(n))
+]
+#bib(1, "R.-J. Zhu et al.", 2025, [Scaling Latent Reasoning via Looped Language Models], "2510.25741")
+#bib(2, "S. Merity, C. Xiong, J. Bradbury and R. Socher", 2016, [Pointer Sentinel Mixture Models], "1609.07843")
+#bib(3, "P. Clark et al.", 2018, [Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge], "1803.05457")
+#bib(4, "J. Welbl, N. F. Liu and M. Gardner", 2017, [Crowdsourcing Multiple Choice Science Questions], "1707.06209")
+#bib(5, "R. Fang, H.-W. Chen, C.-M. Cheng and M.-S. Chen", 2026, [LoopQ: Quantization for Looped Language Models], "2605.16343v2")
+#bib(6, "S. Kolawole, P. Jim, O. M. Busoye, G. Bagai and V. Smith", 2026, [A Tilted Bowl Is Not a Slippery Slope: Compressing Looped Models], "2609.39277v1")
+#bib(7, "N. Li", 2026, [Quantizing Looped Transformers: Feedback Exposure and Calibration Blindness], "2609.30820")
+#bib(8, "Z. Zhao, Z. Xu, X. Hu, L. Liu, G. Sun and D. Yang", 2026, [LoopQuant: Accurate and Efficient Post-Training Quantization for Looped Transformers], "2610.16368")
+#bib(9, "C. Zheng, H. Zhou, F. Meng, J. Zhou and M. Huang", 2023, [Large Language Models Are Not Robust Multiple Choice Selectors], "2309.03882")
+#bib(10, "A. C. Popescu, H. Sáez de Ocáriz Borde and P. Liò", 2026, [Adaptive Depth in Looped Transformers: Diagnosing Learned Halting Gates and Trajectory Readouts], "2607.20519")
+#bib(11, "M. R. Pagadala", 2026, [When Does Adaptive Halting Win? Selection Rules Matter in Looped Language Models], "2611.02333")
+#bib(12, "K. Cobbe et al.", 2021, [Training Verifiers to Solve Math Word Problems], "2110.14168")
+#bib(13, "E. Frantar et al.", 2022, [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers], "2210.17323")
