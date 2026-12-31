@@ -1,6 +1,6 @@
 # Do halting rules survive quantization?
 
-[**How Weight Quantization Changes Adaptive Computation in Looped Language Models**](paper/halting.pdf) · [Editable Typst source](paper/halting.typ)
+[**V2 preprint — How Weight Quantization Changes Adaptive Computation in Looped Language Models**](paper/halting-v2.pdf) · [Editable Typst source](paper/halting-v2.typ)
 
 **Preprint — Not peer reviewed**
 
@@ -8,11 +8,11 @@
 
 On 400 fresh science questions, changing the letters beside the answers reversed how plain four-bit rounding affected Ouro-1.4B’s decision to stop after two passes. With ABCD, the model stopped early 22.25 percentage points more often than at 16 bits. Averaged over three other letter orders, it stopped early 9.54 points less often. The difference was **31.79 points** (95% interval 28.04–35.54). On Ouro-2.6B both changes were positive. In a timing study on 900 questions including those 400, five of six recalibrated policies matched the original rule’s latency. None of those five showed an accuracy gain.
 
-The [V2 protocol](v2_protocol.md) and [execution register](V2_REGISTRATION.md) define the test. The [hardware checks](V2_PREFLIGHT.md) and [policy freeze](V2_FREEZE.md) preceded evaluation. The [architecture guide](ARCHITECTURE.md#v2-calibration) explains how to reconstruct calibration and [audit the holdout](ARCHITECTURE.md#v2-holdout).
+The [V2 protocol](v2_protocol.md) and [execution register](V2_REGISTRATION.md) define the test. The [hardware checks](V2_PREFLIGHT.md) and [policy freeze](V2_FREEZE.md) preceded evaluation. The evidence is pinned at [revision `24898de`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/24898deb70ba5ce14d8b090ebdf06922fca7f5ca) with the policies frozen at [`0aaa009`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/0aaa009d100f02f0e1ea47cc8605360ca74f755d). The [architecture guide](ARCHITECTURE.md#v2-paper-and-evidence-flow) traces the evidence from registration to the paper and explains how to reconstruct [calibration](ARCHITECTURE.md#v2-calibration) and [audit the holdout](ARCHITECTURE.md#v2-holdout).
 
 ## V1 preprint and experiments
 
-The linked preprint and the results below are [V1](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1). The V2 follow-up above has a separate research report.
+The [V1 preprint](paper/halting.pdf) and its [editable source](paper/halting.typ) remain at their original paths, pinned at [tag `v1`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1). The results below are the [V1 experiments](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/d98729600bc1150f74935c527136b2c186810a95), archived at revision `d987296`. The V2 preprint above integrates this historical evidence with the follow-up report.
 
 A language model writes its answer one **token** at a time. A token can be a word, a digit or even a space. A **looped transformer** can repeat part of its computation several times before choosing each token. More passes take time. Can the model tell when it has done enough work?
 
@@ -122,7 +122,13 @@ These findings cover one model, one GPU and a short-answer format. Full-depth ac
 
 ## Reproduction
 
-To rebuild the paper alone, run the following command from the project root. The Python package `typst` 0.15.2 bundles the Typst 0.15.1 compiler. The source includes the figure and tables. The PDF links to the archived experiments at `d987296`.
+To rebuild the V2 paper alone, run the following command from the project root. The Python package `typst` 0.15.2 bundles the Typst 0.15.1 compiler. The source includes the figure and tables. The PDF links to the archived experiments at [`24898de`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/24898deb70ba5ce14d8b090ebdf06922fca7f5ca), with the frozen policies at [`0aaa009`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/0aaa009d100f02f0e1ea47cc8605360ca74f755d).
+
+```bash
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/halting-v2.typ", output="paper/halting-v2.pdf", ignore_system_fonts=True, timestamp=0)'
+```
+
+The V1 paper stays at its original paths, pinned at [tag `v1`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/v1), and links to the archived V1 experiments at [`d987296`](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/d98729600bc1150f74935c527136b2c186810a95). Rebuild it with the same pinned compiler.
 
 ```bash
 uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/halting.typ", output="paper/halting.pdf", ignore_system_fonts=True, timestamp=0)'

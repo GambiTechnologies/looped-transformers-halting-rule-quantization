@@ -2,9 +2,37 @@
 
 The main experiment runs Ouro on one local GPU and measures how quickly it answers arithmetic or multiple-choice science questions. The model can repeat the same computation up to four times before choosing each new token. A **halting rule** decides when to stop repeating. We ask whether changing the precision of the weights changes that decision, and whether adjusting the threshold helps at a similar response time. A [separate pilot](#gpu-memory-across-four-base-models) compares Ouro at full depth with three other models. A [six-domain follow-up](#comparing-loop-depths-across-six-domains) measures the cost and benefit of each depth with 16-bit weights.
 
-The [README](README.md) covers setup and source revisions. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
+The [README](README.md) covers setup and source revisions. The [V2 preprint](paper/halting-v2.pdf) is the primary paper, with [editable Typst source](paper/halting-v2.typ). It integrates the V1 evidence described below with the label-order study covered in the V2 sections. The [V1 paper](paper/halting.pdf) and its [source](paper/halting.typ) remain at their original paths. The [pilot](protocol.md), [extension](extended.md) and [confirmation](confirmation.md) protocols describe the implemented choices for each run. This is a batch experiment. It has no prediction API, online training, or external inference service.
 
 In the [confirmation](CONFIRMATION_RESULTS.md), full-depth accuracy was 14.75% in BF16 and 13.00% in INT4 on 400 GSM8K questions. The INT4 native gate scored 12.75% with the original threshold and 12.50% with a matched refit. On 160 additions, both thresholds were identical and scored 92.50%.
+
+## V2 paper and evidence flow
+
+The [V2 protocol](v2_protocol.md) specifies which change in stopping behavior counts as a reversal. The [frozen policies](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/0aaa009d100f02f0e1ea47cc8605360ca74f755d) precede the [archived measurements](https://github.com/GambiTechnologies/looped-transformers-halting-rule-quantization/tree/24898deb70ba5ce14d8b090ebdf06922fca7f5ca).
+
+```text
+Registration and hardware checks -> policies fitted on ARC and frozen
+  -> SciQ traces and timings (results/v2/test-02)
+  -> audit without answers -> offline scoring with the answer key
+  -> results/v2/report.json -> V2_TABLES.md
+  -> manually transcribed estimates in paper/halting-v2.typ
+  -> compiled paper/halting-v2.pdf
+```
+
+Typst draws the figure from values in the manuscript. When revising it, check each estimate and interval against the [measurement tables](V2_TABLES.md) and [scored report](results/v2/report.json).
+
+For example, Ouro-1.4B stopped after two loops on 48.19% of ABCD presentations in BF16 and 70.44% in plain INT4, a change of +22.25 points with a 95% interval of 17.88 to 26.81. The pooled change over the three rotated orders was −9.54 points (−12.75 to −6.17), giving an interaction of +31.79 points (28.04 to 35.54). The intervals use 10,000 paired resamples of the 400 whole questions.
+
+The [public audit](V2_AUDIT.md) checks the frozen design, file digests, traces and timings offline. It requires the pinned environment and runs on CPU without model weights or answers. Recomputing accuracy requires a separate scoring step with the answer key.
+
+```bash
+set -eu
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+.venv/bin/python -B v2_holdout.py audit results/v2/test-02
+sha256sum results/v2/report.json
+```
+
+Stop if the report digest differs from the one recorded in [V2_AUDIT.md](V2_AUDIT.md). The [freeze checks](V2_FREEZE.md#how-to-verify-the-freeze) reconstruct the ARC calibration. To rebuild the PDF, use the pinned compiler command in the [README reproduction section](README.md#reproduction).
 
 ## V2 data and hardware checks
 
