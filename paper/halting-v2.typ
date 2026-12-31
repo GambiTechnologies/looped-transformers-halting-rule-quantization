@@ -172,28 +172,188 @@
 #v(4pt)
 #rule
 == Abstract
-A looped language model can pass a question through the same layers several times before answering. We asked whether a stopping rule fitted at 16 bits still makes the same decisions after four-bit weight quantization. On Ouro-1.4B, plain rounding changed the rate of stopping after two passes by just −1.59 percentage points on average. That average concealed a reversal. With the answer labels in ABCD order, the rate rose by 22.25 points. Across three cyclic rotations it fell by 9.54 points on average. The registered difference was 31.79 points (paired 95% interval 28.04 to 35.54) across 400 SciQ questions. On Ouro-2.6B both changes were positive. The checkpoints used different cutoffs and only the smaller model could stop after three passes under the selected rule. On 900 questions including those 400, five of six recalibrated rules matched the original rule’s latency. None of the five improved observed accuracy.
+A looped language model can run the same layers several times before answering. We tested whether rounding the weights in those layers from 16 bits to four changes when the model stops. On 400 science questions, Ouro-1.4B stopped after two passes more often for two orders of the answer labels and less often for the other two. These shifts nearly canceled in the average. The difference between the standard ABCD order and the mean of the other three was 31.79 percentage points (95% interval 28.04 to 35.54). With plain rounding, the change for ABCD and the average change for the other orders had opposite signs on Ouro-1.4B. On Ouro-2.6B both were positive. In a separate comparison at similar response times, recalibrating the stopping rule yielded no observed accuracy gain.
 
-= 1. Which questions get another pass?
+= 1. Which model stops first?
 
-Consider a model that reads four answers and estimates whether another pass is worthwhile. A four-bit copy may stop earlier on some questions and later on others. If those changes cancel, the average exit rate can look stable even when the rule allocates computation differently. We tested whether the letters beside the answers help predict the direction of that change.
+On one multiple-choice science question, the original model chose the third answer after three passes. Its four-bit copy chose the same answer after two. We then changed only the letters beside the answers. Both models still chose the third answer. This time the original finished in two passes and the copy took three.
 
-In our #source("ARC2_RESULTS.md")[first study], we used calibrated clipping before rounding Ouro-1.4B’s weights to four bits. We call the use of unchanged 16-bit cutoffs *transfer* and the selection of new ones on the four-bit model a *refit*. On 3,000 ARC questions, refitting the cutoffs gained two correct answers at matched latency (+0.07 points, 95% interval −0.27 to 0.43). On 900 questions from the official SciQ test split, the same cutoffs produced a #source("TRANSFER_RESULTS.md")[40.0-point drop] in two-pass exits after compression (36.9 to 43.2). Both tests were prespecified. On those SciQ questions, three fixed passes reproduced all 900 answers of the transferred rule.
+#block(width: 100%, fill: mist, inset: 12pt, radius: 3pt)[
+  #set par(justify: false)
+  #text(size: 10pt, fill: slate)[Ouro-1.4B · Same question and answer texts in both rows]
+  #v(6pt)
+  #grid(columns: (1.24fr, 1fr, 1fr, 1.1fr), row-gutter: 7pt, align: (left, center, center, right),
+    [*Labels in order*], [*Original*], [*Four-bit copy*], [*Both chose*],
+    [A   B   #text(fill: teal, weight: "bold")[C]   D], [3 passes], [#text(fill: teal, weight: "bold")[2 passes]], [C · third answer],
+    [D   A   #text(fill: teal, weight: "bold")[B]   C], [#text(fill: teal, weight: "bold")[2 passes]], [3 passes], [B · third answer],
+  )
+]
+#note[We chose this example after inspecting the results. Appendix C gives the recorded scores for SciQ question #raw("train-10206").]
 
-A separate analysis of 300 SciQ validation questions suggested a different pattern with plain rounding. The change for ABCD exceeded the mean change for the other three orders by 32.97 points (28.53 to 37.42). We chose this contrast after seeing the data, then #source2("v2_protocol.md")[registered it] for a new sample and #link(archive + "/tree/" + revfreeze)[froze the policies] before collecting predictions.
+If we had recorded just the answers, these two versions of the model would have looked identical on this question. Counting the passes reveals what changed. The four-bit model saved one pass with the usual ABCD labels and spent one extra pass with DABC.
 
-== Related work
+== Why count passes?
 
-LoopQ #cite(5) and LoopQuant #cite(8) address shifts in activations across passes. Kolawole et al. #cite(6) examine when rounding errors accumulate, and Li #cite(7) studies how much of a recurrent trajectory to use in calibration. Other work compares the learned gate with alternative stopping rules #cite(10)#cite(11). We hold the rule fixed and vary the prompt. Earlier work on multiple-choice bias #cite(9) motivates separating the letters from the positions of the answers. Our outcome is the pass at which the model stops, even when its choice stays the same.
+Every pass costs time. A model that can stop early might save time on easy questions and spend it on harder ones. Compressing the model could change which questions receive that extra work. Even the average number of passes could miss the change if the savings on some questions offset the extra work on others.
+
+We measured how often each model stopped at its first opportunity, after two passes. We also asked whether adjusting the stopping rule after compression could improve accuracy at a similar response time.
 
 #pagebreak()
-#set par(leading: 0.63em, spacing: 0.92em)
+= 2. What changes when we compress the model?
 
-= 2. Models, stopping rule and quantizers
+== The decision to take another pass
+
+Ouro #cite(1) processes a question and its four possible answers together. Each trip through the same stack of layers is a *pass*. On the next pass, the model works with the internal representation it just produced. A small part of the model called the *gate* provides a score that the stopping rule compares with a cutoff.
+
+#block(fill: mist, width: 100%, inset: 11pt, radius: 3pt)[
+  #set text(size: 10.5pt)
+  #set par(justify: false)
+  #grid(columns: (1fr, 0.8fr, 1fr), rows: 3, align: center + horizon, row-gutter: 6pt,
+    [*After pass 2*], [*After pass 3*], [*After pass 4*],
+    [Below cutoff →], [Below cutoff →], [Always answer],
+    [#text(fill: teal)[*At or above? Answer.*]], [#text(fill: teal)[*At or above? Answer.*]], [],
+  )
+]
+#note[The first chance to stop is after pass two. Each decision uses the cumulative gate score and the cutoff for that pass. The selected rule on Ouro-2.6B disables the third exit, so a question that continues past two always gets four passes.]
+
+== The same rule can see a different score
+
+The original model uses 16-bit numbers (BF16) for its weights. For the large matrices inside each layer, we replace each weight with the nearest of 16 levels shared by a group of weights. A four-bit integer (INT4) identifies the level. We call this form of *quantization* plain rounding.
+
+#block(width: 100%, inset: 10pt, stroke: 0.5pt + hair, radius: 3pt)[
+  #set text(size: 10.5pt)
+  #grid(columns: (1fr, auto, 1fr, auto, 1fr), align: center + horizon, column-gutter: 6pt,
+    [*Two weights* \ 0.12 and 0.14], [→],
+    [*Nearest level* \ 0.10 for both], [→],
+    [*Stored value* \ Same four-bit code],
+  )
+  #v(3pt)
+  #align(center)[#small[Illustration with adjacent levels 0.10 and 0.20. Actual levels vary by weight group.]]
+]
+
+Rounding can change the signal the gate receives. For the ABCD version of the opening example, the score crossed the cutoff even though the gate and the cutoff stayed the same.
+
+#data((1fr, auto, auto),
+ [For the ABCD example on page 1], [Original], [Four-bit copy],
+ [Score after pass two], [0.000278], [0.003372],
+ [Cutoff after pass two], [0.000854], [0.000854],
+ [Decision], [Continue], [*Answer now*],
+)
+#note[Values rounded for display. These are stopping scores. A score of 0.003372 does not give the probability that the answer is correct.]
+
+We kept the gate at 16 bits. Using its original cutoffs on the compressed model is called *transfer*. Choosing new cutoffs for that model is a *refit*. We chose cutoffs on the ARC science benchmark #cite(3) before testing on a separate dataset, SciQ #cite(4).
+
+== How we isolated the letters
+
+We presented 400 questions with four label orders. For each order we also tried the same four arrangements of the answer texts. We averaged over those arrangements, so each label order faced the same set of answer positions. This gave 16 presentations per question. We kept all 16 together when estimating uncertainty.
+
+#pagebreak()
+= 3. Why the average barely changed
+
+With the labels in ABCD order, Ouro-1.4B stopped after two passes on 48.19% of presentations at 16 bits. After plain rounding, it stopped that early on 70.44%. The increase was 22.25 percentage points.
+
+Early stops also became more frequent with BCDA. They became less frequent with CDAB and DABC. Giving the four orders equal weight left an average change of just −1.59 points.
+
+#block(fill: mist, inset: 10pt, radius: 3pt)[
+#let chart-lo = -40.0
+#let chart-hi = 40.0
+#let chart-w = 190pt
+#let chart-x(v) = chart-w * ((v - chart-lo) / (chart-hi - chart-lo))
+#let chart-row(r, emphasis: false) = {
+  let label = r.at(0).split(" · ").last()
+  let weight = if emphasis { "bold" } else { "regular" }
+  let est = r.at(1)
+  let lo = r.at(2)
+  let hi = r.at(3)
+  let c = if est < 0 { rust } else { teal }
+  box(width: 100%, height: 21pt)[
+    #place(dx: 0pt, dy: 6pt)[#text(size: 10pt, weight: weight)[#label]]
+    #place(dx: 98pt, dy: 0pt)[#box(width: chart-w, height: 21pt)[
+      #place(dx: chart-x(0), dy: 0pt)[#line(start: (0pt, 0pt), end: (0pt, 21pt), stroke: 0.55pt + luma(175))]
+      #place(dx: chart-x(lo), dy: 10pt)[#line(start: (0pt, 0pt), end: (chart-x(hi) - chart-x(lo), 0pt), stroke: 1.2pt + c)]
+      #place(dx: chart-x(lo), dy: 7.5pt)[#line(start: (0pt, 0pt), end: (0pt, 5pt), stroke: 1pt + c)]
+      #place(dx: chart-x(hi), dy: 7.5pt)[#line(start: (0pt, 0pt), end: (0pt, 5pt), stroke: 1pt + c)]
+      #place(dx: chart-x(est) - 2.5pt, dy: 7.5pt)[#circle(radius: 2.5pt, fill: c, stroke: none)]
+    ]]
+    #place(dx: 303pt, dy: 6pt)[#text(size: 10pt, fill: if emphasis {teal} else {ink}, weight: weight)[#(if est > 0 { "+" } else { "" })#num2(est)  (#num2(lo) to #num2(hi))]]
+  ]
+}
+#text(size: 11pt, weight: "bold")[Figure 1. Change in the share stopping after two passes]
+#v(3pt)
+#text(size: 10pt, fill: slate)[Ouro-1.4B · Plain four-bit rounding minus 16-bit baseline · Percentage points]
+#v(3pt)
+#box(width: 100%, height: 14pt)[
+  #place(dx: 98pt, dy: 0pt)[#box(width: chart-w, height: 14pt)[
+    #for tick in (-40, -20, 0, 20, 40) {
+      place(dx: chart-x(tick) - 10pt, dy: 0pt)[#box(width: 20pt)[#align(center)[#text(size: 9pt, fill: slate)[#str(tick)]]]]
+    }
+  ]]
+  #place(dx: 0pt)[#small[Label order]]
+  #place(dx: 303pt)[#small[Change (95% interval)]]
+]
+#stack(dir: ttb, spacing: 0pt, ..ci-data-14.slice(0, 4).map(r => chart-row(r)))
+#v(2pt)
+#rule
+#v(2pt)
+#stack(dir: ttb, spacing: 0pt,
+  chart-row(("Other three", ..ci-data-14.at(4).slice(1))),
+  chart-row(("ABCD − other three", 31.79, 28.04, 35.54), emphasis: true),
+)
+#v(4pt)
+#small[“Other three” is the mean change for BCDA, CDAB and DABC. Each interval comes from paired resampling of the same 400 questions.]
+]
+
+== Why compare ABCD with the other three orders?
+
+An earlier analysis of 300 questions suggested a difference between the usual ABCD order and the average of the three rotations. We chose that comparison after seeing those results. To test whether it would hold up on new questions, we #source2("v2_protocol.md")[registered the comparison] before collecting the new predictions.
+
+The three rotations averaged −9.54 points. The gap between the ABCD change and that average was *22.25 − (−9.54) = 31.79 percentage points*. We call this gap the *interaction*. The two changes were on opposite sides of zero, as were their 95% intervals. That met our registered definition of a reversal. BCDA moved in the same direction as ABCD, so the reversal applies to the average of the three rotations.
+
+== Where the result changes
+
+On Ouro-2.6B, plain rounding increased early stops under both ABCD (+20.56 points) and the pooled rotations (+7.98). The gap was smaller and there was no reversal. The larger model also used different cutoffs, so we cannot attribute the difference to model size alone.
+
+The compression method mattered. Clipping weights before rounding nearly eliminated two-pass exits on Ouro-1.4B across all four orders. With clipping and with a second calibration method, GPTQ, early stops fell for both ABCD and the pooled rotations on both models. Appendix D compares these methods.
+
+#pagebreak()
+= 4. What did stopping early cost?
+
+The letter experiment measured when the model stopped. Whether one letter order gives faster or more accurate answers remains open. To measure accuracy and response time, we used just the original presentation of 900 SciQ questions, including the 400 from the letter experiment.
+
+With the same stopping rule, plain rounding changed the number of passes on *365 of 900* questions for Ouro-1.4B. The model chose a different answer on *121 of 900*. To find out how much accuracy we lost, we separated two changes.
+
+== First compress the model, then let it stop early
+
+#data((1fr, auto, auto, auto),
+ [Ouro-1.4B], [Correct out of 900], [Change], [Time per answer],
+ [Original, four passes], [811], [—], [73.81 ms],
+ [Four-bit, four passes], [766], [−45], [74.00 ms],
+ [Four-bit, original stopping rule], [762], [−4], [44.77 ms],
+)
+#note[Change is the difference in correct answers from the preceding row. We timed one question at a time on an RTX 3070 and averaged the median of three runs per question. Each answer was one letter.]
+
+At four passes, rounding alone cost 45 correct answers, or 5.00 percentage points. Letting the four-bit model stop early reduced mean response time from 74.00 to 44.77 milliseconds and cost another four answers, or 0.44 points. That small net loss includes 36 correct answers that became errors and 32 errors that the model corrected.
+
+== Did new cutoffs help?
+
+We compared the refitted rule with the original rule for three compression methods on each of two models. We counted times as comparable only when the entire 95% interval for their ratio fell between 0.95 and 1.05. Five of six comparisons qualified. In those five, refitting changed accuracy by −1.00 to 0.00 percentage points. Small benefits remain possible.
+
+We also compared the gate with two simpler rules. One always uses the same number of passes. The other mixes two depths assigned in advance. Only six of 28 comparisons met the timing requirement. One favored the gate. On Ouro-2.6B with clipped weights, the transferred rule answered 13 more questions correctly than three fixed passes, a gain of 1.44 points (95% interval 0.22 to 2.67). This isolated finding needs replication because we made many comparisons without adjusting for multiple testing (Appendix J).
+
+== Conclusion
+
+On Ouro-1.4B, a nearly unchanged average concealed large shifts in which questions received another pass. For a multiple-choice application, test the compressed model with several label orders. Record the answer and the stopping pass for each question. Before spending effort on new cutoffs, compare the original rule with a fixed number of passes at a similar response time. In our tests, changing the cutoffs often changed the amount of work without improving accuracy.
+
+#pagebreak()
+= Appendices
+
+= A. Models, stopping rule and quantizers
 
 ByteDance’s Ouro-1.4B and Ouro-2.6B #cite(1) repeat a stack of 24 and 48 transformer layers respectively, up to four times. Each pass processes the same prompt using the previous pass’s hidden states. Both checkpoints share a tokenizer and implementation.
 
 == A learned score and fitted cutoffs
+
+The gate estimates a stopping probability at each pass. Its cumulative score adds each pass’s contribution after weighting it by the probability of reaching that pass. We use the score to make a deterministic decision.
 
 Let $h_t$ denote the sigmoid output of the released gate at the last prompt position on loop $t$. Through loops $t = 1, 2, 3$ the cumulative score is
 
@@ -224,7 +384,7 @@ Our adaptation of GPTQ #cite(13) pools the input cross-products over all 32 visi
 
 #pagebreak()
 
-= 3. Separating answer labels from answer texts
+= B. Separating answer labels from answer texts
 
 == Independent shifts of the same four options
 
@@ -252,7 +412,7 @@ We fit candidates on 1,800 AI2 Reasoning Challenge (ARC) questions #cite(3) and 
 
 #pagebreak()
 
-= 4. The primary result on Ouro-1.4B
+= C. Full primary results on Ouro-1.4B
 
 Under the original cutoffs, Ouro-1.4B stopped after two passes on 48.19% of ABCD presentations in BF16 and 70.44% after plain rounding. Changing the letter order to DABC reversed the direction. The BF16 rate was 61.44% and the four-bit rate was 35.94%.
 
@@ -273,13 +433,13 @@ Under the original cutoffs, Ouro-1.4B stopped after two passes on 48.19% of ABCD
 
 For ABCD the increase was 22.25 percentage points (95% interval 17.88 to 26.81). Across the other three orders the mean change was −9.54 points (−12.75 to −6.17). Subtracting the latter from the former gives +31.79 points (28.04 to 35.54). All three intervals cleared zero in the registered directions.
 
-With equal weight on each label order, the overall change was just −1.59 points. Figure 1 shows why. BCDA moved in the same direction as ABCD (+18.31 points), while CDAB and DABC fell by 21.44 and 25.50 points. Grouping all nonalphabetical orders together hides this split.
+With equal weight on each label order, the overall change was just −1.59 points. The full set of changes appears in Figure 2. BCDA moved in the same direction as ABCD (+18.31 points), while CDAB and DABC fell by 21.44 and 25.50 points. Grouping all nonalphabetical orders together hides this split.
 
 == Does it depend on the selected cutoffs?
 
 We repeated the contrast under the other four eligible BF16 cutoff pairs on 1.4B. All five pairs gave opposite signed point estimates for A and R. Four passed all three interval checks, and the interactions ranged from 19.27 to 34.75 points. At the remaining pair the pooled interval crossed zero.
 
-== One question, two exit depths, the same choice
+== Gate scores for the opening example
 
 We selected this illustration after inspection. For SciQ item #raw("train-10206"), we kept the answer texts in place and changed only the letters. With ABCD, the two-pass score crossed the cutoff of 0.00085449 after rounding. With DABC, it crossed in the opposite direction.
 
@@ -299,18 +459,18 @@ We selected this illustration after inspection. For SciQ item #raw("train-10206"
   #v(8pt)
   #cipanel([Ouro-2.6B · change in two-loop exits, INT4 minus BF16], rows-48)
   #v(4pt)
-  #caption[Figure 1][Change in two-loop exits, INT4 minus BF16 at unchanged cutoffs, in percentage points. Intervals use 10,000 paired resamples of whole questions. The dashed line marks no change. Pooled averages the three rotated label orders. Each panel covers the same 400 questions with four answer-text orders averaged per label order.]
+  #caption[Figure 2][Change in two-loop exits, INT4 minus BF16 at unchanged cutoffs, in percentage points. Intervals use 10,000 paired resamples of whole questions. The dashed line marks no change. Pooled averages the three rotated label orders. Each panel covers the same 400 questions with four answer-text orders averaged per label order.]
 ]
 
 #pagebreak()
 
-= 5. Secondary comparisons across checkpoints and quantizers
+= D. Comparing models and compression methods
 
 All comparisons in this section are secondary and descriptive.
 
 *Ouro-2.6B showed no reversal.* Plain INT4 raised two-loop exits by 20.56 points under ABCD (17.56 to 23.63) and by 7.98 points over the pooled rotations (5.46 to 10.54). The interaction was +12.58 points (9.46 to 15.73) with both components positive, and both changes remained positive for all six eligible BF16 cutoff pairs. The paired difference between the checkpoints was +19.21 points (14.31 to 24.06) in favor of a larger interaction on 1.4B. The checkpoints use distinct cutoffs, and the selected 2.6B source gate can stop only after two or four passes, so these data cannot isolate the effect of parameter count.
 
-*The quantizer mattered.* On 1.4B the interaction was +1.60 points (−1.40 to 4.67) for clipped INT4 and −8.60 points (−11.79 to −5.42) for GPTQ. On 2.6B it was +23.52 points (20.60 to 26.38) and +18.65 points (15.21 to 22.10). Both of these methods reduced two-loop exits under ABCD and under the pooled rotations at both sizes, so a large interaction can coexist with changes in the same direction. Table 3 lists paired differences between interactions.
+*Comparing compression methods.* On 1.4B the interaction was +1.60 points (−1.40 to 4.67) for clipped INT4 and −8.60 points (−11.79 to −5.42) for GPTQ. On 2.6B it was +23.52 points (20.60 to 26.38) and +18.65 points (15.21 to 22.10). Both of these methods reduced two-loop exits under ABCD and under the pooled rotations at both sizes, so a large interaction can coexist with changes in the same direction. Table 3 lists paired differences between interactions.
 
 #data((1fr, 1fr, auto, auto),
   [First interaction], [Second interaction], [Difference], [95% interval],
@@ -334,7 +494,7 @@ We interleaved policies within ten-question length blocks, reversed their order 
 
 #pagebreak()
 
-= 6. How often did the answer change?
+= E. Accuracy and changed answers
 
 We scored the original presentation of each of the 900 questions. With plain INT4 on 1.4B, the unchanged gate cutoffs produced 365 changes in exit depth and 121 changes in answer relative to BF16. A different answer can still be wrong.
 
@@ -374,7 +534,7 @@ At four passes, plain rounding on 1.4B cost 45 correct answers (5.00 points). Ea
 
 #pagebreak()
 
-= 7. Accuracy costs and comparisons at matched latency
+= F. Accuracy costs and matched latency
 
 #data((1fr, auto, auto, auto, auto),
   [Model and weights], [Loss in points], [95% interval], [Wins / losses], [McNemar p],
@@ -408,15 +568,15 @@ Only #source2("V2_TABLES.md")[six of 28 comparisons] matched latency. One had a 
 
 #pagebreak()
 
-= 8. Interpretation and limits
+= G. Interpretation and limits
 
 The reversal concerns the decision to spend another pass. A deployment check based on mean depth or accuracy alone would miss which questions received that extra computation. For a multiple-choice workload, compare the same questions under several label orders and retain each exit depth alongside the answer. The resulting pairs distinguish a changed stopping decision from a changed prediction.
 
-The sign reversal held for plain rounding on one checkpoint. We tested four cyclic orders in a single template. We cannot identify a mechanism or separate model size from the choice of thresholds. The 400 rotation questions belong to the 900-question accuracy sample, so the two analyses share observations. All intervals condition on the frozen policies. Under #source2("V2_FREEZE.md")[2,000 ARC validation resamples], no 2.6B GPTQ refit qualified in 759. Another calibration sample could yield different policies.
+The sign reversal held for plain rounding on one checkpoint. We tested four cyclic orders in a single template. We cannot identify a mechanism or separate model size from the choice of thresholds. The 400 rotation questions belong to the 900-question accuracy sample, so the two analyses share observations. All intervals condition on the frozen policies. In 759 of the #source2("V2_FREEZE.md")[2,000 ARC validation resamples], none of the proposed 2.6B GPTQ refits qualified. Another calibration sample could yield different policies.
 
 Timing covers a single constrained token. In our earlier #source("CONFIRMATION_RESULTS.md")[GSM8K generation study] #cite(12), only three questions switched correctness between transfer and refitting. Neither study establishes a benefit for long answers, batched serving or energy consumption.
 
-= 9. Reproducibility
+= H. Reproducibility and provenance
 
 The first study is pinned at #link(archive + "/tree/" + rev)[#raw("d987296")] and this experiment at #link(archive + "/tree/" + rev2)[#raw("24898de")], with policies, assignments and schedules frozen at #link(archive + "/tree/" + revfreeze)[#raw("0aaa009")] before any new SciQ inference. The archive contains the replay instructions, environment lock, split manifests, prompt templates, hashes, weight digests and timing records. We used seed 23123, Python 3.12.14, PyTorch 2.11.0 with CUDA 12.8 and Transformers 4.54.1. The #link("https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1")[Ouro-1.4B] and #link("https://huggingface.co/ByteDance/Ouro-2.6B/tree/1ed04250da1a9936042725d302e81c8fa2ab5abd")[Ouro-2.6B] checkpoints, tokenizers and code are pinned at revisions #raw("574fa66c") and #raw("1ed04250") respectively. SciQ is used under #link("https://creativecommons.org/licenses/by-nc/3.0/")[CC BY-NC 3.0] for noncommercial research.
 
@@ -427,6 +587,35 @@ We recorded 26,870 GPU wall seconds (7.46 hours) for calibration and collection,
 #note[*Study records.* The #source("arc2_protocol.md")[ARC] and #source("transfer_protocol.md")[SciQ] protocols cover the original study. The #source2("v2_protocol.md")[follow-up protocol], #source2("V2_REGISTRATION.md")[execution register] and #source2("results/v2/report.json")[scored report] document the new study. The 32.97-point contrast was exploratory.]
 
 #note[*Writing and review.* AI tools assisted with drafting, editing and checking this manuscript against the archived records. The model-based review was internal. The reported policies and thresholds were fixed before the respective test runs.]
+
+#pagebreak()
+
+= I. What motivated the follow-up?
+
+== What we knew before the new test
+
+In V1 we used calibrated clipping on Ouro-1.4B. We specified both tests below before examining their respective test results. On #source("ARC2_RESULTS.md")[3,000 ARC questions], refitting the cutoffs gained two correct answers at matched latency (+0.07 points, 95% interval −0.27 to 0.43). On #source("TRANSFER_RESULTS.md")[900 questions from SciQ’s official test split], the change in two-pass exits was −40.0 points (−43.2 to −36.9). Always taking three passes gave the same 900 answers as the transferred gate. On that particular sample a simple fixed rule could reproduce every choice.
+
+In a separate exploratory analysis, we inspected 300 SciQ validation questions with plain rounding. The ABCD change exceeded the mean change for the other three orders by 32.97 points (28.53 to 37.42). We identified this comparison after inspecting the results. We then #source2("v2_protocol.md")[registered it] for the new test. Its estimate of 31.79 points (28.04 to 35.54) comes from the 400 questions drawn from the training split for V2. No question from those two V1 samples entered V2.
+
+== Related work
+
+LoopQ #cite(5) and LoopQuant #cite(8) address shifts in activations across passes. Kolawole et al. #cite(6) examine when rounding errors accumulate, and Li #cite(7) studies how much of a recurrent trajectory to use in calibration. Other work compares learned gates with alternative stopping rules #cite(10)#cite(11). Findings on multiple-choice bias #cite(9) motivated us to vary the letters independently of the answer positions and examine when the model stops.
+
+= J. Which comparisons matched response time?
+
+The two models each supplied one 16-bit rule and three four-bit settings with two rules each (transfer and refit). Comparing those 14 policies with two controls gave 28 comparisons. The six below met the time criterion. *Fixed* uses the same number of passes each time. *Mix* assigns one of two adjacent depths in advance.
+
+#data((1.25fr, auto, auto),
+ [Comparison], [Gain, points (95% CI)], [Time ratio (95% CI)],
+ [1.4B clipped · Gate − Fixed], [0.00 [−0.71, 0.71]], [1.0027 [0.9989, 1.0062]],
+ [1.4B clipped · Gate − Mix], [−0.89 [−2.03, 0.71]], [0.9588 [0.9524, 0.9652]],
+ [1.4B clipped · Refit − Fixed], [−1.00 [−2.47, 1.08]], [0.9716 [0.9644, 0.9788]],
+ [1.4B GPTQ · Gate − Fixed], [0.44 [−1.08, 1.73]], [0.9612 [0.9528, 0.9695]],
+ [2.6B clipped · Gate − Fixed], [1.44 [0.22, 2.67]], [0.9851 [0.9652, 1.0049]],
+ [2.6B clipped · Refit − Mix], [0.89 [−1.41, 2.62]], [1.0025 [0.9886, 1.0165]],
+)
+#caption[Table 8][Accuracy gain in points and time ratio for the first policy relative to the second. Gate uses transferred cutoffs. The 95% intervals have no multiple-testing adjustment. The #source2("V2_TABLES.md")[complete results] include the 22 comparisons that missed the timing requirement.]
 
 #pagebreak()
 
