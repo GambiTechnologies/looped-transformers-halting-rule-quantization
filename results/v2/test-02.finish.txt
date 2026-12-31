@@ -1,0 +1,16 @@
+Id=ouro-v2-test-02-1798674444821.service
+ActiveState=inactive
+SubState=dead
+InactiveEnterTimestampMonotonic=148686202995
+InvocationID=c5aae87ba2bc4ff7b4e0e44ae4ec6adf
+RuntimeMaxUSec=8h 53min 50s
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 20:47:24 -03
+ExecMainStartTimestampMonotonic=132926920313
+ExecMainExitTimestamp=Thu 2026-12-31 01:10:04 -03
+ExecMainExitTimestampMonotonic=148686202788
+ExecMainCode=1
+ExecMainStatus=0
+MemoryPeak=24371986432
+CPUUsageNSec=15746889671000
+CPUQuotaPerSecUSec=1.080000s

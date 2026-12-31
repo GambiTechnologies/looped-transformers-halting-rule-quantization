@@ -1,0 +1,44 @@
+{
+  "description": "Host observations for the three service launches. The observer exit code refers to the waiting shell. The systemd unit has a separate exit status.",
+  "stages": [
+    {
+      "name": "fit-01",
+      "unit": "ouro-v2-fit-01-1798661306950.service",
+      "limit_s": 18600,
+      "prelaunch_stdout": [
+        "uv.lock: OK",
+        "results/v2/preflight-01/service.log: OK",
+        "NVIDIA GeForce RTX 3070, 7276 MiB, 595.112.07, 41",
+        "Wed Dec 30 20:08:27 UTC 2026",
+        "557c8aa3502653283dc24eb82fccc89b2d7a97ac"
+      ]
+    },
+    {
+      "name": "test-01",
+      "unit": "ouro-v2-test-01-1798672695167.service",
+      "limit_s": 32046,
+      "prelaunch_stdout": [
+        "uv.lock: OK",
+        "results/v2/preflight-01/service.log: OK",
+        "NVIDIA GeForce RTX 3070, 3900 MiB, 595.112.07, 51",
+        "Wed Dec 30 23:18:15 UTC 2026",
+        "0aaa009d100f02f0e1ea47cc8605360ca74f755d"
+      ],
+      "reason_for_stop": "Manual stop during initial loading after observing a second Python task using more than 3 GiB of GPU memory. The output directory contained no files. No result was reused."
+    },
+    {
+      "name": "test-02",
+      "unit": "ouro-v2-test-02-1798674444821.service",
+      "limit_s": 32030,
+      "prelaunch_stdout": [
+        "uv.lock: OK",
+        "results/v2/preflight-01/service.log: OK",
+        "NVIDIA GeForce RTX 3070, 7273 MiB, 595.112.07, 45",
+        "Wed Dec 30 23:47:24 UTC 2026",
+        "0aaa009d100f02f0e1ea47cc8605360ca74f755d"
+      ],
+      "waiting_shell_exit_code": 143,
+      "note": "The original observer stopped while the same collector service continued. The active and final status files come from systemctl show with the unit held via D-Bus RefUnit. The log labels the derived fields. The monitor sampled GPU memory about once a minute."
+    }
+  ]
+}
